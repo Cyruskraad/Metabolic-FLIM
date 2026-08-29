@@ -1,0 +1,3670 @@
+[09:46:58] ===== MITOCHONDRIAL NETWORK ANALYSIS =====
+[09:46:59] Analysis started: 30-May-2025 09:46:59
+[09:46:59] Configuration:
+[09:46:59]   input_dir: /Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/RawData High Res
+[09:46:59]   output_timestamped: true
+[09:46:59]   show_figures: false
+[09:46:59]   save_png: true
+[09:46:59]   save_fig: true
+[09:46:59]   save_tiff: false
+[09:46:59]   dpi: Ĭ
+[09:46:59]   verbose: true
+[09:46:59]   create_log: true
+[09:46:59]   debug_mode: false
+[09:46:59]   print_results: true
+[09:46:59]   intensity_unit: a.u.
+[09:46:59]   lifetime_unit: ns
+[09:46:59]   length_unit: μm
+[09:46:59]   area_unit: μm²
+[09:46:59] Physical parameters:
+[09:46:59]   FOV size: 80μm × 80μm
+[09:46:59]   Pixel size: 0.40 μm/pixel
+[09:46:59]   Min branch length: 1.20 μm
+[09:46:59] ------------------------------------------
+[09:46:59] Loading NADH image data...
+[09:46:59] Loading FAD image data...
+[09:46:59] Found 40 image groups for processing.
+[09:46:59] Processing image 1 of 40: Control_2nd PD_40 MHz_1
+[09:46:59]   Loaded NADH intensity image: 200x200 pixels
+[09:46:59]   Loaded NADH lifetime image: 200x200 pixels
+[09:46:59]   Loaded FAD intensity image: 200x200 pixels
+[09:46:59]   Loaded FAD lifetime image: 200x200 pixels
+[09:46:59]   Performing cell, nuclei and mitochondria segmentation...
+Loaded model from /Users/cyruskazemiraad/Documents/MATLAB/MyModels/trained_unet_enhanced_1.mat
+ inputSize = [256 256 3]
+ classNames = background,cytoplasm,nucleus
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:03]   Detected 1 cells in the image
+[09:47:05]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_1_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_1_Cell1 ---
+Total Network Length: 1846.00 μm
+Mean Branch Length: 263.71 μm
+Fragmentation Index: 0.0015
+Branch Count: 7
+Junction Count: 1025
+Endpoint Count: 58
+Mitochondrial Area: 2232.00 μm²
+Cell Area: 5632.48 μm²
+Network Density: 0.3963
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_1_Cell1 ---
+Perinuclear NADH: 366.65 a.u.
+Peripheral NADH: 188.97 a.u.
+NADH Zonal Ratio: 1.9402
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.9388
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_1_Cell1 ---
+Perinuclear Mito Density: 0.5540
+Peripheral Mito Density: 0.2037
+Mito Zonal Density Ratio: 2.7199
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_1_Cell1 ---
+  pearsonCorr: 0.6468
+  mandersM1: 0.1977
+  mandersM2: 0.4892
+  tMandersM1: 0.3120
+  tMandersM2: 0.7458
+  nadhMitoEnrichment: 1.4618
+  fadMitoEnrichment: 1.4561
+  mitoPixelCount: 13950.0000
+  cellPixelCount: 35203.0000
+  nucleusPixelCount: 3836.0000
+  cytoplasmPixelCount: 31367.0000
+  nadhMaskPixelCount: 11182.0000
+  fadMaskPixelCount: 4678.0000
+  overlapPixelCount: 3489.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_1_Cell1 ---
+Pearson Correlation: 0.6468
+Manders M1 (NADH overlapping FAD): 0.1977
+Manders M2 (FAD overlapping NADH): 0.4892
+Thresholded Manders M1: 0.3120
+Thresholded Manders M2: 0.7458
+NADH Mito Enrichment: 1.4618
+FAD Mito Enrichment: 1.4561
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5274
+  NADH MetInd (NADH_free/NADH_bound) : 6.1898
+  FLIRR (NADH_bound/FAD_bound)       : 0.1852
+  Tau NADH (ns)                   : 1.0304
+  Tau FAD  (ns)                      : 0.6245
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5364
+  NADH MetInd (NADH_free/NADH_bound) : 6.3595
+  FLIRR (NADH_bound/FAD_bound)       : 0.1798
+  Tau NADH (ns)                   : 1.0309
+  Tau FAD  (ns)                      : 0.6487
+-----------------------------------------
+[09:47:09] Processing image 2 of 40: Control_2nd PD_40 MHz_10
+[09:47:09]   Loaded NADH intensity image: 200x200 pixels
+[09:47:09]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:09]   Loaded FAD intensity image: 200x200 pixels
+[09:47:09]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:09]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:10]   Detected 2 cells in the image
+[09:47:12]     Processing cell 1 of 2 (Cell ID: Control_2ndPD_40MHz_10_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_10_Cell1 ---
+Total Network Length: 263.60 μm
+Mean Branch Length: 87.87 μm
+Fragmentation Index: 0.0046
+Branch Count: 3
+Junction Count: 103
+Endpoint Count: 15
+Mitochondrial Area: 340.32 μm²
+Cell Area: 1289.60 μm²
+Network Density: 0.2639
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_10_Cell1 ---
+Perinuclear NADH: 283.87 a.u.
+Peripheral NADH: 165.74 a.u.
+NADH Zonal Ratio: 1.7127
+Perinuclear NADH Lifetime: 1.03 ns
+Peripheral NADH Lifetime: 1.15 ns
+NADH Lifetime Zonal Ratio: 0.8943
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_10_Cell1 ---
+Perinuclear Mito Density: 0.5264
+Peripheral Mito Density: 0.1003
+Mito Zonal Density Ratio: 5.2502
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_10_Cell1 ---
+  pearsonCorr: 0.5290
+  mandersM1: 0.0568
+  mandersM2: 0.4945
+  tMandersM1: 0.1056
+  tMandersM2: 0.9758
+  nadhMitoEnrichment: 1.7021
+  fadMitoEnrichment: 1.5790
+  mitoPixelCount: 2127.0000
+  cellPixelCount: 8060.0000
+  nucleusPixelCount: 895.0000
+  cytoplasmPixelCount: 7165.0000
+  nadhMaskPixelCount: 2671.0000
+  fadMaskPixelCount: 289.0000
+  overlapPixelCount: 282.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_10_Cell1 ---
+Pearson Correlation: 0.5290
+Manders M1 (NADH overlapping FAD): 0.0568
+Manders M2 (FAD overlapping NADH): 0.4945
+Thresholded Manders M1: 0.1056
+Thresholded Manders M2: 0.9758
+NADH Mito Enrichment: 1.7021
+FAD Mito Enrichment: 1.5790
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5119
+  NADH MetInd (NADH_free/NADH_bound) : 5.5029
+  FLIRR (NADH_bound/FAD_bound)       : 0.2152
+  Tau NADH (ns)                   : 1.0971
+  Tau FAD  (ns)                      : 0.6109
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5440
+  NADH MetInd (NADH_free/NADH_bound) : 6.9717
+  FLIRR (NADH_bound/FAD_bound)       : 0.1699
+  Tau NADH (ns)                   : 1.0042
+  Tau FAD  (ns)                      : 0.6458
+-----------------------------------------
+[09:47:15]     Processing cell 2 of 2 (Cell ID: Control_2ndPD_40MHz_10_Cell2)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_10_Cell2 ---
+Total Network Length: 278.80 μm
+Mean Branch Length: 39.83 μm
+Fragmentation Index: 0.0100
+Branch Count: 7
+Junction Count: 124
+Endpoint Count: 29
+Mitochondrial Area: 379.20 μm²
+Cell Area: 1610.88 μm²
+Network Density: 0.2354
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_10_Cell2 ---
+Perinuclear NADH: 271.74 a.u.
+Peripheral NADH: 164.07 a.u.
+NADH Zonal Ratio: 1.6563
+Perinuclear NADH Lifetime: 1.00 ns
+Peripheral NADH Lifetime: 1.12 ns
+NADH Lifetime Zonal Ratio: 0.8900
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_10_Cell2 ---
+Perinuclear Mito Density: 0.4737
+Peripheral Mito Density: 0.0900
+Mito Zonal Density Ratio: 5.2626
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_10_Cell2 ---
+  pearsonCorr: 0.5853
+  mandersM1: 0.9956
+  mandersM2: 0.2266
+  tMandersM1: 1.0000
+  tMandersM2: 0.1619
+  nadhMitoEnrichment: 1.5283
+  fadMitoEnrichment: 1.3601
+  mitoPixelCount: 2370.0000
+  cellPixelCount: 10068.0000
+  nucleusPixelCount: 1057.0000
+  cytoplasmPixelCount: 9011.0000
+  nadhMaskPixelCount: 1450.0000
+  fadMaskPixelCount: 8957.0000
+  overlapPixelCount: 1450.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_10_Cell2 ---
+Pearson Correlation: 0.5853
+Manders M1 (NADH overlapping FAD): 0.9956
+Manders M2 (FAD overlapping NADH): 0.2266
+Thresholded Manders M1: 1.0000
+Thresholded Manders M2: 0.1619
+NADH Mito Enrichment: 1.5283
+FAD Mito Enrichment: 1.3601
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_10_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5119
+  NADH MetInd (NADH_free/NADH_bound) : 5.5029
+  FLIRR (NADH_bound/FAD_bound)       : 0.2152
+  Tau NADH (ns)                   : 1.0971
+  Tau FAD  (ns)                      : 0.6109
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_10_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5630
+  NADH MetInd (NADH_free/NADH_bound) : 7.4128
+  FLIRR (NADH_bound/FAD_bound)       : 0.1619
+  Tau NADH (ns)                   : 0.9813
+  Tau FAD  (ns)                      : 0.6329
+-----------------------------------------
+[09:47:19] Processing image 3 of 40: Control_2nd PD_40 MHz_2
+[09:47:19]   Loaded NADH intensity image: 200x200 pixels
+[09:47:19]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:19]   Loaded FAD intensity image: 200x200 pixels
+[09:47:19]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:19]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:20]   Detected 1 cells in the image
+[09:47:22]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_2_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_2_Cell1 ---
+Total Network Length: 228.00 μm
+Mean Branch Length: 20.73 μm
+Fragmentation Index: 0.0193
+Branch Count: 11
+Junction Count: 102
+Endpoint Count: 34
+Mitochondrial Area: 356.48 μm²
+Cell Area: 1798.72 μm²
+Network Density: 0.1982
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_2_Cell1 ---
+Perinuclear NADH: 294.48 a.u.
+Peripheral NADH: 155.24 a.u.
+NADH Zonal Ratio: 1.8970
+Perinuclear NADH Lifetime: 0.95 ns
+Peripheral NADH Lifetime: 1.10 ns
+NADH Lifetime Zonal Ratio: 0.8599
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_2_Cell1 ---
+Perinuclear Mito Density: 0.4507
+Peripheral Mito Density: 0.0520
+Mito Zonal Density Ratio: 8.6591
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_2_Cell1 ---
+  pearsonCorr: 0.7161
+  mandersM1: 0.2602
+  mandersM2: 0.2676
+  tMandersM1: 0.7107
+  tMandersM2: 0.8294
+  nadhMitoEnrichment: 2.0135
+  fadMitoEnrichment: 1.6321
+  mitoPixelCount: 2228.0000
+  cellPixelCount: 11242.0000
+  nucleusPixelCount: 1185.0000
+  cytoplasmPixelCount: 10057.0000
+  nadhMaskPixelCount: 1642.0000
+  fadMaskPixelCount: 1407.0000
+  overlapPixelCount: 1167.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_2_Cell1 ---
+Pearson Correlation: 0.7161
+Manders M1 (NADH overlapping FAD): 0.2602
+Manders M2 (FAD overlapping NADH): 0.2676
+Thresholded Manders M1: 0.7107
+Thresholded Manders M2: 0.8294
+NADH Mito Enrichment: 2.0135
+FAD Mito Enrichment: 1.6321
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5330
+  NADH MetInd (NADH_free/NADH_bound) : 5.9294
+  FLIRR (NADH_bound/FAD_bound)       : 0.2054
+  Tau NADH (ns)                   : 1.0480
+  Tau FAD  (ns)                      : 0.5925
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5923
+  NADH MetInd (NADH_free/NADH_bound) : 8.6613
+  FLIRR (NADH_bound/FAD_bound)       : 0.1387
+  Tau NADH (ns)                   : 0.9160
+  Tau FAD  (ns)                      : 0.6260
+-----------------------------------------
+[09:47:26] Processing image 4 of 40: Control_2nd PD_40 MHz_3
+[09:47:26]   Loaded NADH intensity image: 200x200 pixels
+[09:47:26]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:26]   Loaded FAD intensity image: 200x200 pixels
+[09:47:26]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:26]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:27]   Detected 1 cells in the image
+[09:47:28]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_3_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_3_Cell1 ---
+Total Network Length: 352.40 μm
+Mean Branch Length: 50.34 μm
+Fragmentation Index: 0.0079
+Branch Count: 7
+Junction Count: 143
+Endpoint Count: 27
+Mitochondrial Area: 548.96 μm²
+Cell Area: 2257.76 μm²
+Network Density: 0.2431
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_3_Cell1 ---
+Perinuclear NADH: 288.40 a.u.
+Peripheral NADH: 144.83 a.u.
+NADH Zonal Ratio: 1.9914
+Perinuclear NADH Lifetime: 0.96 ns
+Peripheral NADH Lifetime: 1.14 ns
+NADH Lifetime Zonal Ratio: 0.8402
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_3_Cell1 ---
+Perinuclear Mito Density: 0.5290
+Peripheral Mito Density: 0.0446
+Mito Zonal Density Ratio: 11.8690
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_3_Cell1 ---
+  pearsonCorr: 0.5887
+  mandersM1: 0.0624
+  mandersM2: 0.3567
+  tMandersM1: 0.1470
+  tMandersM2: 0.8650
+  nadhMitoEnrichment: 1.8694
+  fadMitoEnrichment: 1.8200
+  mitoPixelCount: 3431.0000
+  cellPixelCount: 14111.0000
+  nucleusPixelCount: 1012.0000
+  cytoplasmPixelCount: 13099.0000
+  nadhMaskPixelCount: 2877.0000
+  fadMaskPixelCount: 489.0000
+  overlapPixelCount: 423.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_3_Cell1 ---
+Pearson Correlation: 0.5887
+Manders M1 (NADH overlapping FAD): 0.0624
+Manders M2 (FAD overlapping NADH): 0.3567
+Thresholded Manders M1: 0.1470
+Thresholded Manders M2: 0.8650
+NADH Mito Enrichment: 1.8694
+FAD Mito Enrichment: 1.8200
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5478
+  NADH MetInd (NADH_free/NADH_bound) : 5.9428
+  FLIRR (NADH_bound/FAD_bound)       : 0.2079
+  Tau NADH (ns)                   : 1.0500
+  Tau FAD  (ns)                      : 0.6012
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5873
+  NADH MetInd (NADH_free/NADH_bound) : 8.0430
+  FLIRR (NADH_bound/FAD_bound)       : 0.1519
+  Tau NADH (ns)                   : 0.9486
+  Tau FAD  (ns)                      : 0.6322
+-----------------------------------------
+[09:47:32] Processing image 5 of 40: Control_2nd PD_40 MHz_4
+[09:47:32]   Loaded NADH intensity image: 200x200 pixels
+[09:47:32]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:32]   Loaded FAD intensity image: 200x200 pixels
+[09:47:32]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:32]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:33]   Detected 1 cells in the image
+[09:47:35]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_4_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_4_Cell1 ---
+Total Network Length: 1020.40 μm
+Mean Branch Length: 204.08 μm
+Fragmentation Index: 0.0020
+Branch Count: 5
+Junction Count: 598
+Endpoint Count: 39
+Mitochondrial Area: 1250.24 μm²
+Cell Area: 3824.64 μm²
+Network Density: 0.3269
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_4_Cell1 ---
+Perinuclear NADH: 418.80 a.u.
+Peripheral NADH: 163.01 a.u.
+NADH Zonal Ratio: 2.5692
+Perinuclear NADH Lifetime: 1.00 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.9463
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_4_Cell1 ---
+Perinuclear Mito Density: 0.6250
+Peripheral Mito Density: 0.0514
+Mito Zonal Density Ratio: 12.1549
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_4_Cell1 ---
+  pearsonCorr: 0.6871
+  mandersM1: 0.0780
+  mandersM2: 0.5076
+  tMandersM1: 0.1273
+  tMandersM2: 0.8899
+  nadhMitoEnrichment: 1.7444
+  fadMitoEnrichment: 1.7726
+  mitoPixelCount: 7814.0000
+  cellPixelCount: 23904.0000
+  nucleusPixelCount: 2719.0000
+  cytoplasmPixelCount: 21185.0000
+  nadhMaskPixelCount: 7047.0000
+  fadMaskPixelCount: 1008.0000
+  overlapPixelCount: 897.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_4_Cell1 ---
+Pearson Correlation: 0.6871
+Manders M1 (NADH overlapping FAD): 0.0780
+Manders M2 (FAD overlapping NADH): 0.5076
+Thresholded Manders M1: 0.1273
+Thresholded Manders M2: 0.8899
+NADH Mito Enrichment: 1.7444
+FAD Mito Enrichment: 1.7726
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5709
+  NADH MetInd (NADH_free/NADH_bound) : 6.2749
+  FLIRR (NADH_bound/FAD_bound)       : 0.1851
+  Tau NADH (ns)                   : 1.0255
+  Tau FAD  (ns)                      : 0.6021
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5821
+  NADH MetInd (NADH_free/NADH_bound) : 6.6494
+  FLIRR (NADH_bound/FAD_bound)       : 0.1727
+  Tau NADH (ns)                   : 1.0252
+  Tau FAD  (ns)                      : 0.6430
+-----------------------------------------
+[09:47:38] Processing image 6 of 40: Control_2nd PD_40 MHz_5
+[09:47:38]   Loaded NADH intensity image: 200x200 pixels
+[09:47:38]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:39]   Loaded FAD intensity image: 200x200 pixels
+[09:47:39]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:39]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:39]   Detected 1 cells in the image
+[09:47:41]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_5_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_5_Cell1 ---
+Total Network Length: 1122.40 μm
+Mean Branch Length: 74.83 μm
+Fragmentation Index: 0.0053
+Branch Count: 15
+Junction Count: 667
+Endpoint Count: 53
+Mitochondrial Area: 1412.96 μm²
+Cell Area: 3837.28 μm²
+Network Density: 0.3682
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_5_Cell1 ---
+Perinuclear NADH: 356.63 a.u.
+Peripheral NADH: 161.95 a.u.
+NADH Zonal Ratio: 2.2022
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 1.10 ns
+NADH Lifetime Zonal Ratio: 0.9060
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_5_Cell1 ---
+Perinuclear Mito Density: 0.5896
+Peripheral Mito Density: 0.1573
+Mito Zonal Density Ratio: 3.7492
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_5_Cell1 ---
+  pearsonCorr: 0.6880
+  mandersM1: 0.0145
+  mandersM2: 0.5147
+  tMandersM1: 0.0134
+  tMandersM2: 1.0000
+  nadhMitoEnrichment: 1.6103
+  fadMitoEnrichment: 1.4801
+  mitoPixelCount: 8831.0000
+  cellPixelCount: 23983.0000
+  nucleusPixelCount: 2470.0000
+  cytoplasmPixelCount: 21513.0000
+  nadhMaskPixelCount: 7894.0000
+  fadMaskPixelCount: 106.0000
+  overlapPixelCount: 106.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_5_Cell1 ---
+Pearson Correlation: 0.6880
+Manders M1 (NADH overlapping FAD): 0.0145
+Manders M2 (FAD overlapping NADH): 0.5147
+Thresholded Manders M1: 0.0134
+Thresholded Manders M2: 1.0000
+NADH Mito Enrichment: 1.6103
+FAD Mito Enrichment: 1.4801
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5354
+  NADH MetInd (NADH_free/NADH_bound) : 6.1377
+  FLIRR (NADH_bound/FAD_bound)       : 0.1917
+  Tau NADH (ns)                   : 1.0421
+  Tau FAD  (ns)                      : 0.6088
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5456
+  NADH MetInd (NADH_free/NADH_bound) : 4.0806
+  FLIRR (NADH_bound/FAD_bound)       : 0.2620
+  Tau NADH (ns)                   : 1.2123
+  Tau FAD  (ns)                      : 0.6171
+-----------------------------------------
+[09:47:45] Processing image 7 of 40: Control_2nd PD_40 MHz_6
+[09:47:45]   Loaded NADH intensity image: 200x200 pixels
+[09:47:45]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:45]   Loaded FAD intensity image: 200x200 pixels
+[09:47:45]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:45]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:45]   Detected 1 cells in the image
+[09:47:47]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_6_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_6_Cell1 ---
+Total Network Length: 1497.20 μm
+Mean Branch Length: 99.81 μm
+Fragmentation Index: 0.0040
+Branch Count: 15
+Junction Count: 786
+Endpoint Count: 74
+Mitochondrial Area: 1913.92 μm²
+Cell Area: 5340.48 μm²
+Network Density: 0.3584
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_6_Cell1 ---
+Perinuclear NADH: 417.34 a.u.
+Peripheral NADH: 166.99 a.u.
+NADH Zonal Ratio: 2.4992
+Perinuclear NADH Lifetime: 1.04 ns
+Peripheral NADH Lifetime: 1.10 ns
+NADH Lifetime Zonal Ratio: 0.9514
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_6_Cell1 ---
+Perinuclear Mito Density: 0.6928
+Peripheral Mito Density: 0.1924
+Mito Zonal Density Ratio: 3.6010
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_6_Cell1 ---
+  pearsonCorr: 0.8240
+  mandersM1: 0.2099
+  mandersM2: 0.5102
+  tMandersM1: 0.5271
+  tMandersM2: 0.9783
+  nadhMitoEnrichment: 1.7237
+  fadMitoEnrichment: 2.2399
+  mitoPixelCount: 11962.0000
+  cellPixelCount: 33378.0000
+  nucleusPixelCount: 2497.0000
+  cytoplasmPixelCount: 30881.0000
+  nadhMaskPixelCount: 6331.0000
+  fadMaskPixelCount: 3411.0000
+  overlapPixelCount: 3337.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_6_Cell1 ---
+Pearson Correlation: 0.8240
+Manders M1 (NADH overlapping FAD): 0.2099
+Manders M2 (FAD overlapping NADH): 0.5102
+Thresholded Manders M1: 0.5271
+Thresholded Manders M2: 0.9783
+NADH Mito Enrichment: 1.7237
+FAD Mito Enrichment: 2.2399
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5091
+  NADH MetInd (NADH_free/NADH_bound) : 5.6305
+  FLIRR (NADH_bound/FAD_bound)       : 0.2053
+  Tau NADH (ns)                   : 1.0681
+  Tau FAD  (ns)                      : 0.6188
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5357
+  NADH MetInd (NADH_free/NADH_bound) : 5.3204
+  FLIRR (NADH_bound/FAD_bound)       : 0.1953
+  Tau NADH (ns)                   : 1.0011
+  Tau FAD  (ns)                      : 0.5099
+-----------------------------------------
+[09:47:50] Processing image 8 of 40: Control_2nd PD_40 MHz_7
+[09:47:50]   Loaded NADH intensity image: 200x200 pixels
+[09:47:50]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:50]   Loaded FAD intensity image: 200x200 pixels
+[09:47:50]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:50]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:51]   Detected 1 cells in the image
+[09:47:53]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_7_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_7_Cell1 ---
+Total Network Length: 470.00 μm
+Mean Branch Length: 47.00 μm
+Fragmentation Index: 0.0085
+Branch Count: 10
+Junction Count: 243
+Endpoint Count: 40
+Mitochondrial Area: 621.92 μm²
+Cell Area: 2328.80 μm²
+Network Density: 0.2671
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_7_Cell1 ---
+Perinuclear NADH: 298.27 a.u.
+Peripheral NADH: 167.77 a.u.
+NADH Zonal Ratio: 1.7779
+Perinuclear NADH Lifetime: 0.93 ns
+Peripheral NADH Lifetime: 1.03 ns
+NADH Lifetime Zonal Ratio: 0.9034
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_7_Cell1 ---
+Perinuclear Mito Density: 0.4219
+Peripheral Mito Density: 0.0451
+Mito Zonal Density Ratio: 9.3495
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_7_Cell1 ---
+  pearsonCorr: 0.6779
+  mandersM1: 0.0993
+  mandersM2: 0.4650
+  tMandersM1: 0.1906
+  tMandersM2: 0.9431
+  nadhMitoEnrichment: 1.6576
+  fadMitoEnrichment: 1.7239
+  mitoPixelCount: 3887.0000
+  cellPixelCount: 14555.0000
+  nucleusPixelCount: 1560.0000
+  cytoplasmPixelCount: 12995.0000
+  nadhMaskPixelCount: 3913.0000
+  fadMaskPixelCount: 791.0000
+  overlapPixelCount: 746.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_7_Cell1 ---
+Pearson Correlation: 0.6779
+Manders M1 (NADH overlapping FAD): 0.0993
+Manders M2 (FAD overlapping NADH): 0.4650
+Thresholded Manders M1: 0.1906
+Thresholded Manders M2: 0.9431
+NADH Mito Enrichment: 1.6576
+FAD Mito Enrichment: 1.7239
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5330
+  NADH MetInd (NADH_free/NADH_bound) : 6.7475
+  FLIRR (NADH_bound/FAD_bound)       : 0.1764
+  Tau NADH (ns)                   : 0.9905
+  Tau FAD  (ns)                      : 0.6101
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5603
+  NADH MetInd (NADH_free/NADH_bound) : 8.0136
+  FLIRR (NADH_bound/FAD_bound)       : 0.1514
+  Tau NADH (ns)                   : 0.9532
+  Tau FAD  (ns)                      : 0.6634
+-----------------------------------------
+[09:47:56] Processing image 9 of 40: Control_2nd PD_40 MHz_8
+[09:47:56]   Loaded NADH intensity image: 200x200 pixels
+[09:47:56]   Loaded NADH lifetime image: 200x200 pixels
+[09:47:56]   Loaded FAD intensity image: 200x200 pixels
+[09:47:56]   Loaded FAD lifetime image: 200x200 pixels
+[09:47:56]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:47:57]   Detected 1 cells in the image
+[09:47:59]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_8_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_8_Cell1 ---
+Total Network Length: 1539.60 μm
+Mean Branch Length: 139.96 μm
+Fragmentation Index: 0.0029
+Branch Count: 11
+Junction Count: 950
+Endpoint Count: 65
+Mitochondrial Area: 1912.80 μm²
+Cell Area: 4882.40 μm²
+Network Density: 0.3918
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_8_Cell1 ---
+Perinuclear NADH: 304.56 a.u.
+Peripheral NADH: 169.88 a.u.
+NADH Zonal Ratio: 1.7928
+Perinuclear NADH Lifetime: 1.02 ns
+Peripheral NADH Lifetime: 1.13 ns
+NADH Lifetime Zonal Ratio: 0.9057
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_8_Cell1 ---
+Perinuclear Mito Density: 0.5895
+Peripheral Mito Density: 0.2462
+Mito Zonal Density Ratio: 2.3945
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_8_Cell1 ---
+  pearsonCorr: 0.7987
+  mandersM1: 0.0952
+  mandersM2: 0.4451
+  tMandersM1: 0.1881
+  tMandersM2: 0.9669
+  nadhMitoEnrichment: 1.4201
+  fadMitoEnrichment: 1.4543
+  mitoPixelCount: 11955.0000
+  cellPixelCount: 30515.0000
+  nucleusPixelCount: 3522.0000
+  cytoplasmPixelCount: 26993.0000
+  nadhMaskPixelCount: 7311.0000
+  fadMaskPixelCount: 1422.0000
+  overlapPixelCount: 1375.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_8_Cell1 ---
+Pearson Correlation: 0.7987
+Manders M1 (NADH overlapping FAD): 0.0952
+Manders M2 (FAD overlapping NADH): 0.4451
+Thresholded Manders M1: 0.1881
+Thresholded Manders M2: 0.9669
+NADH Mito Enrichment: 1.4201
+FAD Mito Enrichment: 1.4543
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.4989
+  NADH MetInd (NADH_free/NADH_bound) : 5.5803
+  FLIRR (NADH_bound/FAD_bound)       : 0.2066
+  Tau NADH (ns)                   : 1.0812
+  Tau FAD  (ns)                      : 0.6245
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5055
+  NADH MetInd (NADH_free/NADH_bound) : 6.0961
+  FLIRR (NADH_bound/FAD_bound)       : 0.1888
+  Tau NADH (ns)                   : 1.0488
+  Tau FAD  (ns)                      : 0.6502
+-----------------------------------------
+[09:48:02] Processing image 10 of 40: Control_2nd PD_40 MHz_9
+[09:48:02]   Loaded NADH intensity image: 200x200 pixels
+[09:48:02]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:02]   Loaded FAD intensity image: 200x200 pixels
+[09:48:02]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:02]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:03]   Detected 1 cells in the image
+[09:48:04]     Processing cell 1 of 1 (Cell ID: Control_2ndPD_40MHz_9_Cell1)
+
+--- Cell Analysis Results: Control_2ndPD_40MHz_9_Cell1 ---
+Total Network Length: 346.80 μm
+Mean Branch Length: 38.53 μm
+Fragmentation Index: 0.0104
+Branch Count: 9
+Junction Count: 147
+Endpoint Count: 29
+Mitochondrial Area: 509.76 μm²
+Cell Area: 2410.88 μm²
+Network Density: 0.2114
+---------------------------------
+
+--- Zonal Analysis Results: Control_2ndPD_40MHz_9_Cell1 ---
+Perinuclear NADH: 355.01 a.u.
+Peripheral NADH: 137.19 a.u.
+NADH Zonal Ratio: 2.5877
+Perinuclear NADH Lifetime: 0.95 ns
+Peripheral NADH Lifetime: 1.18 ns
+NADH Lifetime Zonal Ratio: 0.8080
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_2ndPD_40MHz_9_Cell1 ---
+Perinuclear Mito Density: 0.6093
+Peripheral Mito Density: 0.0097
+Mito Zonal Density Ratio: 62.5873
+---------------------------------
+
+--- Colocalization Statistics for Control_2ndPD_40MHz_9_Cell1 ---
+  pearsonCorr: 0.7312
+  mandersM1: 0.1802
+  mandersM2: 0.3308
+  tMandersM1: 0.4067
+  tMandersM2: 0.8879
+  nadhMitoEnrichment: 1.9119
+  fadMitoEnrichment: 1.6313
+  mitoPixelCount: 3186.0000
+  cellPixelCount: 15068.0000
+  nucleusPixelCount: 1427.0000
+  cytoplasmPixelCount: 13641.0000
+  nadhMaskPixelCount: 2803.0000
+  fadMaskPixelCount: 1284.0000
+  overlapPixelCount: 1140.0000
+------------------------------------
+
+--- Colocalization Results: Control_2ndPD_40MHz_9_Cell1 ---
+Pearson Correlation: 0.7312
+Manders M1 (NADH overlapping FAD): 0.1802
+Manders M2 (FAD overlapping NADH): 0.3308
+Thresholded Manders M1: 0.4067
+Thresholded Manders M2: 0.8879
+NADH Mito Enrichment: 1.9119
+FAD Mito Enrichment: 1.6313
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_2ndPD_40MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5436
+  NADH MetInd (NADH_free/NADH_bound) : 5.6765
+  FLIRR (NADH_bound/FAD_bound)       : 0.2146
+  Tau NADH (ns)                   : 1.0771
+  Tau FAD  (ns)                      : 0.5891
+
+--- Metabolic Indexes (Mito) for Control_2ndPD_40MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.4951
+  NADH MetInd (NADH_free/NADH_bound) : 5.8767
+  FLIRR (NADH_bound/FAD_bound)       : 0.1709
+  Tau NADH (ns)                   : 0.9652
+  Tau FAD  (ns)                      : 0.5212
+-----------------------------------------
+[09:48:07] Processing image 11 of 40: Control_4th PD_80 MHz_1
+[09:48:07]   Loaded NADH intensity image: 200x200 pixels
+[09:48:07]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:07]   Loaded FAD intensity image: 200x200 pixels
+[09:48:07]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:07]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:08]   Detected 1 cells in the image
+[09:48:09]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_1_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_1_Cell1 ---
+Total Network Length: 1384.80 μm
+Mean Branch Length: 197.83 μm
+Fragmentation Index: 0.0020
+Branch Count: 7
+Junction Count: 726
+Endpoint Count: 46
+Mitochondrial Area: 1748.32 μm²
+Cell Area: 4427.04 μm²
+Network Density: 0.3949
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_1_Cell1 ---
+Perinuclear NADH: 702.00 a.u.
+Peripheral NADH: 254.10 a.u.
+NADH Zonal Ratio: 2.7627
+Perinuclear NADH Lifetime: 0.97 ns
+Peripheral NADH Lifetime: 1.03 ns
+NADH Lifetime Zonal Ratio: 0.9407
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_1_Cell1 ---
+Perinuclear Mito Density: 0.5945
+Peripheral Mito Density: 0.1654
+Mito Zonal Density Ratio: 3.5952
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_1_Cell1 ---
+  pearsonCorr: 0.8743
+  mandersM1: 0.2303
+  mandersM2: 0.6120
+  tMandersM1: 0.4181
+  tMandersM2: 0.9970
+  nadhMitoEnrichment: 1.5973
+  fadMitoEnrichment: 1.8205
+  mitoPixelCount: 10927.0000
+  cellPixelCount: 27669.0000
+  nucleusPixelCount: 2698.0000
+  cytoplasmPixelCount: 24971.0000
+  nadhMaskPixelCount: 7115.0000
+  fadMaskPixelCount: 2984.0000
+  overlapPixelCount: 2975.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_1_Cell1 ---
+Pearson Correlation: 0.8743
+Manders M1 (NADH overlapping FAD): 0.2303
+Manders M2 (FAD overlapping NADH): 0.6120
+Thresholded Manders M1: 0.4181
+Thresholded Manders M2: 0.9970
+NADH Mito Enrichment: 1.5973
+FAD Mito Enrichment: 1.8205
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5498
+  NADH MetInd (NADH_free/NADH_bound) : 4.7244
+  FLIRR (NADH_bound/FAD_bound)       : 0.2524
+  Tau NADH (ns)                   : 0.9978
+  Tau FAD  (ns)                      : 0.5848
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5379
+  NADH MetInd (NADH_free/NADH_bound) : 4.4869
+  FLIRR (NADH_bound/FAD_bound)       : 0.2602
+  Tau NADH (ns)                   : 0.9927
+  Tau FAD  (ns)                      : 0.6046
+-----------------------------------------
+[09:48:12] Processing image 12 of 40: Control_4th PD_80 MHz_10
+[09:48:12]   Loaded NADH intensity image: 200x200 pixels
+[09:48:12]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:12]   Loaded FAD intensity image: 200x200 pixels
+[09:48:12]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:12]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:13]   Detected 1 cells in the image
+[09:48:15]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_10_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_10_Cell1 ---
+Total Network Length: 1120.80 μm
+Mean Branch Length: 140.10 μm
+Fragmentation Index: 0.0029
+Branch Count: 8
+Junction Count: 556
+Endpoint Count: 40
+Mitochondrial Area: 1425.28 μm²
+Cell Area: 4349.60 μm²
+Network Density: 0.3277
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_10_Cell1 ---
+Perinuclear NADH: 623.55 a.u.
+Peripheral NADH: 270.22 a.u.
+NADH Zonal Ratio: 2.3076
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 1.01 ns
+NADH Lifetime Zonal Ratio: 0.9765
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_10_Cell1 ---
+Perinuclear Mito Density: 0.6013
+Peripheral Mito Density: 0.1015
+Mito Zonal Density Ratio: 5.9266
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_10_Cell1 ---
+  pearsonCorr: 0.7349
+  mandersM1: 0.3623
+  mandersM2: 0.5449
+  tMandersM1: 0.5592
+  tMandersM2: 0.8400
+  nadhMitoEnrichment: 1.6434
+  fadMitoEnrichment: 1.6329
+  mitoPixelCount: 8908.0000
+  cellPixelCount: 27185.0000
+  nucleusPixelCount: 4070.0000
+  cytoplasmPixelCount: 23115.0000
+  nadhMaskPixelCount: 8780.0000
+  fadMaskPixelCount: 5845.0000
+  overlapPixelCount: 4910.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_10_Cell1 ---
+Pearson Correlation: 0.7349
+Manders M1 (NADH overlapping FAD): 0.3623
+Manders M2 (FAD overlapping NADH): 0.5449
+Thresholded Manders M1: 0.5592
+Thresholded Manders M2: 0.8400
+NADH Mito Enrichment: 1.6434
+FAD Mito Enrichment: 1.6329
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5840
+  NADH MetInd (NADH_free/NADH_bound) : 4.9311
+  FLIRR (NADH_bound/FAD_bound)       : 0.2409
+  Tau NADH (ns)                   : 0.9950
+  Tau FAD  (ns)                      : 0.5675
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5874
+  NADH MetInd (NADH_free/NADH_bound) : 4.3950
+  FLIRR (NADH_bound/FAD_bound)       : 0.2604
+  Tau NADH (ns)                   : 1.0157
+  Tau FAD  (ns)                      : 0.5824
+-----------------------------------------
+[09:48:18] Processing image 13 of 40: Control_4th PD_80 MHz_2
+[09:48:18]   Loaded NADH intensity image: 200x200 pixels
+[09:48:18]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:18]   Loaded FAD intensity image: 200x200 pixels
+[09:48:18]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:18]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:19]   Detected 1 cells in the image
+[09:48:20]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_2_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_2_Cell1 ---
+Total Network Length: 459.20 μm
+Mean Branch Length: 21.87 μm
+Fragmentation Index: 0.0183
+Branch Count: 21
+Junction Count: 175
+Endpoint Count: 60
+Mitochondrial Area: 721.60 μm²
+Cell Area: 3153.44 μm²
+Network Density: 0.2288
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_2_Cell1 ---
+Perinuclear NADH: 481.07 a.u.
+Peripheral NADH: 187.10 a.u.
+NADH Zonal Ratio: 2.5713
+Perinuclear NADH Lifetime: 1.01 ns
+Peripheral NADH Lifetime: 1.11 ns
+NADH Lifetime Zonal Ratio: 0.9073
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_2_Cell1 ---
+Perinuclear Mito Density: 0.4515
+Peripheral Mito Density: 0.0761
+Mito Zonal Density Ratio: 5.9288
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_2_Cell1 ---
+  pearsonCorr: 0.7300
+  mandersM1: 0.3044
+  mandersM2: 0.2726
+  tMandersM1: 0.6645
+  tMandersM2: 0.6268
+  nadhMitoEnrichment: 1.9391
+  fadMitoEnrichment: 1.5878
+  mitoPixelCount: 4510.0000
+  cellPixelCount: 19709.0000
+  nucleusPixelCount: 1322.0000
+  cytoplasmPixelCount: 18387.0000
+  nadhMaskPixelCount: 3094.0000
+  fadMaskPixelCount: 3280.0000
+  overlapPixelCount: 2056.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_2_Cell1 ---
+Pearson Correlation: 0.7300
+Manders M1 (NADH overlapping FAD): 0.3044
+Manders M2 (FAD overlapping NADH): 0.2726
+Thresholded Manders M1: 0.6645
+Thresholded Manders M2: 0.6268
+NADH Mito Enrichment: 1.9391
+FAD Mito Enrichment: 1.5878
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5803
+  NADH MetInd (NADH_free/NADH_bound) : 4.4851
+  FLIRR (NADH_bound/FAD_bound)       : 0.2794
+  Tau NADH (ns)                   : 1.0559
+  Tau FAD  (ns)                      : 0.5641
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6539
+  NADH MetInd (NADH_free/NADH_bound) : 4.8615
+  FLIRR (NADH_bound/FAD_bound)       : 0.3591
+  Tau NADH (ns)                   : 1.0429
+  Tau FAD  (ns)                      : 0.7233
+-----------------------------------------
+[09:48:23] Processing image 14 of 40: Control_4th PD_80 MHz_3
+[09:48:23]   Loaded NADH intensity image: 200x200 pixels
+[09:48:23]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:23]   Loaded FAD intensity image: 200x200 pixels
+[09:48:23]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:23]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:24]   Detected 1 cells in the image
+[09:48:26]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_3_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_3_Cell1 ---
+Total Network Length: 603.60 μm
+Mean Branch Length: 35.51 μm
+Fragmentation Index: 0.0113
+Branch Count: 17
+Junction Count: 297
+Endpoint Count: 56
+Mitochondrial Area: 873.44 μm²
+Cell Area: 3177.12 μm²
+Network Density: 0.2749
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_3_Cell1 ---
+Perinuclear NADH: 704.26 a.u.
+Peripheral NADH: 219.05 a.u.
+NADH Zonal Ratio: 3.2151
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 1.10 ns
+NADH Lifetime Zonal Ratio: 0.9017
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_3_Cell1 ---
+Perinuclear Mito Density: 0.6490
+Peripheral Mito Density: 0.0953
+Mito Zonal Density Ratio: 6.8065
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_3_Cell1 ---
+  pearsonCorr: 0.7655
+  mandersM1: 0.2459
+  mandersM2: 0.3667
+  tMandersM1: 0.5308
+  tMandersM2: 0.8448
+  nadhMitoEnrichment: 1.8223
+  fadMitoEnrichment: 1.6596
+  mitoPixelCount: 5459.0000
+  cellPixelCount: 19857.0000
+  nucleusPixelCount: 1189.0000
+  cytoplasmPixelCount: 18668.0000
+  nadhMaskPixelCount: 3845.0000
+  fadMaskPixelCount: 2416.0000
+  overlapPixelCount: 2041.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_3_Cell1 ---
+Pearson Correlation: 0.7655
+Manders M1 (NADH overlapping FAD): 0.2459
+Manders M2 (FAD overlapping NADH): 0.3667
+Thresholded Manders M1: 0.5308
+Thresholded Manders M2: 0.8448
+NADH Mito Enrichment: 1.8223
+FAD Mito Enrichment: 1.6596
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5680
+  NADH MetInd (NADH_free/NADH_bound) : 4.4016
+  FLIRR (NADH_bound/FAD_bound)       : 0.2755
+  Tau NADH (ns)                   : 1.0536
+  Tau FAD  (ns)                      : 0.5764
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6198
+  NADH MetInd (NADH_free/NADH_bound) : 4.4936
+  FLIRR (NADH_bound/FAD_bound)       : 0.2775
+  Tau NADH (ns)                   : 1.0484
+  Tau FAD  (ns)                      : 0.5858
+-----------------------------------------
+[09:48:29] Processing image 15 of 40: Control_4th PD_80 MHz_4
+[09:48:29]   Loaded NADH intensity image: 200x200 pixels
+[09:48:29]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:29]   Loaded FAD intensity image: 200x200 pixels
+[09:48:29]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:29]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:29]   Detected 1 cells in the image
+[09:48:31]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_4_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_4_Cell1 ---
+Total Network Length: 899.20 μm
+Mean Branch Length: 89.92 μm
+Fragmentation Index: 0.0044
+Branch Count: 10
+Junction Count: 346
+Endpoint Count: 65
+Mitochondrial Area: 1106.08 μm²
+Cell Area: 3566.40 μm²
+Network Density: 0.3101
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_4_Cell1 ---
+Perinuclear NADH: 801.22 a.u.
+Peripheral NADH: 304.29 a.u.
+NADH Zonal Ratio: 2.6331
+Perinuclear NADH Lifetime: 1.02 ns
+Peripheral NADH Lifetime: 1.04 ns
+NADH Lifetime Zonal Ratio: 0.9777
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_4_Cell1 ---
+Perinuclear Mito Density: 0.6470
+Peripheral Mito Density: 0.1704
+Mito Zonal Density Ratio: 3.7979
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_4_Cell1 ---
+  pearsonCorr: 0.9174
+  mandersM1: 0.0983
+  mandersM2: 0.2566
+  tMandersM1: 0.9517
+  tMandersM2: 0.9563
+  nadhMitoEnrichment: 1.6410
+  fadMitoEnrichment: 1.7897
+  mitoPixelCount: 6913.0000
+  cellPixelCount: 22290.0000
+  nucleusPixelCount: 1827.0000
+  cytoplasmPixelCount: 20463.0000
+  nadhMaskPixelCount: 414.0000
+  fadMaskPixelCount: 412.0000
+  overlapPixelCount: 394.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_4_Cell1 ---
+Pearson Correlation: 0.9174
+Manders M1 (NADH overlapping FAD): 0.0983
+Manders M2 (FAD overlapping NADH): 0.2566
+Thresholded Manders M1: 0.9517
+Thresholded Manders M2: 0.9563
+NADH Mito Enrichment: 1.6410
+FAD Mito Enrichment: 1.7897
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5952
+  NADH MetInd (NADH_free/NADH_bound) : 4.6317
+  FLIRR (NADH_bound/FAD_bound)       : 0.2527
+  Tau NADH (ns)                   : 1.0275
+  Tau FAD  (ns)                      : 0.5768
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6024
+  NADH MetInd (NADH_free/NADH_bound) : 4.3610
+  FLIRR (NADH_bound/FAD_bound)       : 0.2603
+  Tau NADH (ns)                   : 1.0139
+  Tau FAD  (ns)                      : 0.5952
+-----------------------------------------
+[09:48:34] Processing image 16 of 40: Control_4th PD_80 MHz_5
+[09:48:34]   Loaded NADH intensity image: 200x200 pixels
+[09:48:34]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:34]   Loaded FAD intensity image: 200x200 pixels
+[09:48:34]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:34]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:34]   Detected 1 cells in the image
+[09:48:36]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_5_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_5_Cell1 ---
+Total Network Length: 1642.40 μm
+Mean Branch Length: 547.47 μm
+Fragmentation Index: 0.0007
+Branch Count: 3
+Junction Count: 848
+Endpoint Count: 37
+Mitochondrial Area: 1975.36 μm²
+Cell Area: 5159.52 μm²
+Network Density: 0.3829
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_5_Cell1 ---
+Perinuclear NADH: 797.85 a.u.
+Peripheral NADH: 294.82 a.u.
+NADH Zonal Ratio: 2.7062
+Perinuclear NADH Lifetime: 1.00 ns
+Peripheral NADH Lifetime: 1.00 ns
+NADH Lifetime Zonal Ratio: 0.9976
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_5_Cell1 ---
+Perinuclear Mito Density: 0.6563
+Peripheral Mito Density: 0.1511
+Mito Zonal Density Ratio: 4.3447
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_5_Cell1 ---
+  pearsonCorr: 0.6972
+  mandersM1: 0.3251
+  mandersM2: 0.5367
+  tMandersM1: 0.5318
+  tMandersM2: 0.8687
+  nadhMitoEnrichment: 1.6149
+  fadMitoEnrichment: 1.5243
+  mitoPixelCount: 12346.0000
+  cellPixelCount: 32247.0000
+  nucleusPixelCount: 3112.0000
+  cytoplasmPixelCount: 29135.0000
+  nadhMaskPixelCount: 10452.0000
+  fadMaskPixelCount: 6398.0000
+  overlapPixelCount: 5558.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_5_Cell1 ---
+Pearson Correlation: 0.6972
+Manders M1 (NADH overlapping FAD): 0.3251
+Manders M2 (FAD overlapping NADH): 0.5367
+Thresholded Manders M1: 0.5318
+Thresholded Manders M2: 0.8687
+NADH Mito Enrichment: 1.6149
+FAD Mito Enrichment: 1.5243
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5944
+  NADH MetInd (NADH_free/NADH_bound) : 4.9053
+  FLIRR (NADH_bound/FAD_bound)       : 0.2391
+  Tau NADH (ns)                   : 0.9939
+  Tau FAD  (ns)                      : 0.5607
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6058
+  NADH MetInd (NADH_free/NADH_bound) : 4.6159
+  FLIRR (NADH_bound/FAD_bound)       : 0.2493
+  Tau NADH (ns)                   : 0.9957
+  Tau FAD  (ns)                      : 0.5763
+-----------------------------------------
+[09:48:39] Processing image 17 of 40: Control_4th PD_80 MHz_6
+[09:48:39]   Loaded NADH intensity image: 200x200 pixels
+[09:48:39]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:39]   Loaded FAD intensity image: 200x200 pixels
+[09:48:39]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:39]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:40]   Detected 2 cells in the image
+[09:48:41]     Processing cell 1 of 2 (Cell ID: Control_4thPD_80MHz_6_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_6_Cell1 ---
+Total Network Length: 766.80 μm
+Mean Branch Length: 42.60 μm
+Fragmentation Index: 0.0094
+Branch Count: 18
+Junction Count: 387
+Endpoint Count: 53
+Mitochondrial Area: 1049.28 μm²
+Cell Area: 3613.76 μm²
+Network Density: 0.2904
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_6_Cell1 ---
+Perinuclear NADH: 547.82 a.u.
+Peripheral NADH: 229.95 a.u.
+NADH Zonal Ratio: 2.3824
+Perinuclear NADH Lifetime: 1.03 ns
+Peripheral NADH Lifetime: 1.08 ns
+NADH Lifetime Zonal Ratio: 0.9541
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_6_Cell1 ---
+Perinuclear Mito Density: 0.6313
+Peripheral Mito Density: 0.1058
+Mito Zonal Density Ratio: 5.9690
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_6_Cell1 ---
+  pearsonCorr: 0.6541
+  mandersM1: 0.0277
+  mandersM2: 0.3900
+  tMandersM1: 0.0491
+  tMandersM2: 1.0000
+  nadhMitoEnrichment: 1.6799
+  fadMitoEnrichment: 1.4862
+  mitoPixelCount: 6558.0000
+  cellPixelCount: 22586.0000
+  nucleusPixelCount: 1405.0000
+  cytoplasmPixelCount: 21181.0000
+  nadhMaskPixelCount: 5414.0000
+  fadMaskPixelCount: 266.0000
+  overlapPixelCount: 266.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_6_Cell1 ---
+Pearson Correlation: 0.6541
+Manders M1 (NADH overlapping FAD): 0.0277
+Manders M2 (FAD overlapping NADH): 0.3900
+Thresholded Manders M1: 0.0491
+Thresholded Manders M2: 1.0000
+NADH Mito Enrichment: 1.6799
+FAD Mito Enrichment: 1.4862
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5730
+  NADH MetInd (NADH_free/NADH_bound) : 4.4204
+  FLIRR (NADH_bound/FAD_bound)       : 0.2706
+  Tau NADH (ns)                   : 1.0641
+  Tau FAD  (ns)                      : 0.5711
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5857
+  NADH MetInd (NADH_free/NADH_bound) : 4.4953
+  FLIRR (NADH_bound/FAD_bound)       : 0.2189
+  Tau NADH (ns)                   : 1.1674
+  Tau FAD  (ns)                      : 0.4623
+-----------------------------------------
+[09:48:44]     Processing cell 2 of 2 (Cell ID: Control_4thPD_80MHz_6_Cell2)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_6_Cell2 ---
+Total Network Length: 110.80 μm
+Mean Branch Length: 27.70 μm
+Fragmentation Index: 0.0144
+Branch Count: 4
+Junction Count: 46
+Endpoint Count: 11
+Mitochondrial Area: 163.36 μm²
+Cell Area: 805.12 μm²
+Network Density: 0.2029
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_6_Cell2 ---
+Perinuclear NADH: 439.66 a.u.
+Peripheral NADH: 273.18 a.u.
+NADH Zonal Ratio: 1.6094
+Perinuclear NADH Lifetime: 0.97 ns
+Peripheral NADH Lifetime: 1.00 ns
+NADH Lifetime Zonal Ratio: 0.9612
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_6_Cell2 ---
+Perinuclear Mito Density: 0.5153
+Peripheral Mito Density: 0.1200
+Mito Zonal Density Ratio: 4.2938
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_6_Cell2 ---
+  pearsonCorr: 0.7019
+  mandersM1: 0.5740
+  mandersM2: 0.7676
+  tMandersM1: 0.6245
+  tMandersM2: 0.9581
+  nadhMitoEnrichment: 1.7013
+  fadMitoEnrichment: 1.5095
+  mitoPixelCount: 1021.0000
+  cellPixelCount: 5032.0000
+  nucleusPixelCount: 1115.0000
+  cytoplasmPixelCount: 3917.0000
+  nadhMaskPixelCount: 2748.0000
+  fadMaskPixelCount: 1791.0000
+  overlapPixelCount: 1716.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_6_Cell2 ---
+Pearson Correlation: 0.7019
+Manders M1 (NADH overlapping FAD): 0.5740
+Manders M2 (FAD overlapping NADH): 0.7676
+Thresholded Manders M1: 0.6245
+Thresholded Manders M2: 0.9581
+NADH Mito Enrichment: 1.7013
+FAD Mito Enrichment: 1.5095
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_6_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5730
+  NADH MetInd (NADH_free/NADH_bound) : 4.4204
+  FLIRR (NADH_bound/FAD_bound)       : 0.2706
+  Tau NADH (ns)                   : 1.0641
+  Tau FAD  (ns)                      : 0.5711
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_6_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5906
+  NADH MetInd (NADH_free/NADH_bound) : 5.0696
+  FLIRR (NADH_bound/FAD_bound)       : 0.2795
+  Tau NADH (ns)                   : 1.0130
+  Tau FAD  (ns)                      : 0.5754
+-----------------------------------------
+[09:48:47] Processing image 18 of 40: Control_4th PD_80 MHz_7
+[09:48:47]   Loaded NADH intensity image: 200x200 pixels
+[09:48:47]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:47]   Loaded FAD intensity image: 200x200 pixels
+[09:48:47]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:47]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:48]   Detected 1 cells in the image
+[09:48:49]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_7_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_7_Cell1 ---
+Total Network Length: 168.00 μm
+Mean Branch Length: 33.60 μm
+Fragmentation Index: 0.0119
+Branch Count: 5
+Junction Count: 59
+Endpoint Count: 24
+Mitochondrial Area: 244.00 μm²
+Cell Area: 1469.12 μm²
+Network Density: 0.1661
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_7_Cell1 ---
+Perinuclear NADH: 346.40 a.u.
+Peripheral NADH: 218.43 a.u.
+NADH Zonal Ratio: 1.5858
+Perinuclear NADH Lifetime: 1.00 ns
+Peripheral NADH Lifetime: 1.08 ns
+NADH Lifetime Zonal Ratio: 0.9276
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_7_Cell1 ---
+Perinuclear Mito Density: 0.3060
+Peripheral Mito Density: 0.0212
+Mito Zonal Density Ratio: 14.4163
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_7_Cell1 ---
+  pearsonCorr: 0.7443
+  mandersM1: 0.2248
+  mandersM2: 0.2868
+  tMandersM1: 0.5655
+  tMandersM2: 0.7934
+  nadhMitoEnrichment: 1.7346
+  fadMitoEnrichment: 1.4717
+  mitoPixelCount: 1525.0000
+  cellPixelCount: 9182.0000
+  nucleusPixelCount: 1252.0000
+  cytoplasmPixelCount: 7930.0000
+  nadhMaskPixelCount: 1351.0000
+  fadMaskPixelCount: 963.0000
+  overlapPixelCount: 764.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_7_Cell1 ---
+Pearson Correlation: 0.7443
+Manders M1 (NADH overlapping FAD): 0.2248
+Manders M2 (FAD overlapping NADH): 0.2868
+Thresholded Manders M1: 0.5655
+Thresholded Manders M2: 0.7934
+NADH Mito Enrichment: 1.7346
+FAD Mito Enrichment: 1.4717
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5618
+  NADH MetInd (NADH_free/NADH_bound) : 4.6956
+  FLIRR (NADH_bound/FAD_bound)       : 0.2645
+  Tau NADH (ns)                   : 1.0363
+  Tau FAD  (ns)                      : 0.5796
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6143
+  NADH MetInd (NADH_free/NADH_bound) : 4.8665
+  FLIRR (NADH_bound/FAD_bound)       : 0.2537
+  Tau NADH (ns)                   : 1.0733
+  Tau FAD  (ns)                      : 0.6142
+-----------------------------------------
+[09:48:52] Processing image 19 of 40: Control_4th PD_80 MHz_8
+[09:48:52]   Loaded NADH intensity image: 200x200 pixels
+[09:48:52]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:52]   Loaded FAD intensity image: 200x200 pixels
+[09:48:52]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:52]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:53]   Detected 1 cells in the image
+[09:48:54]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_8_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_8_Cell1 ---
+Total Network Length: 741.60 μm
+Mean Branch Length: 61.80 μm
+Fragmentation Index: 0.0065
+Branch Count: 12
+Junction Count: 313
+Endpoint Count: 42
+Mitochondrial Area: 976.64 μm²
+Cell Area: 3618.08 μm²
+Network Density: 0.2699
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_8_Cell1 ---
+Perinuclear NADH: 660.03 a.u.
+Peripheral NADH: 228.33 a.u.
+NADH Zonal Ratio: 2.8907
+Perinuclear NADH Lifetime: 0.97 ns
+Peripheral NADH Lifetime: 1.04 ns
+NADH Lifetime Zonal Ratio: 0.9345
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_8_Cell1 ---
+Perinuclear Mito Density: 0.6253
+Peripheral Mito Density: 0.0774
+Mito Zonal Density Ratio: 8.0743
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_8_Cell1 ---
+  pearsonCorr: 0.7796
+  mandersM1: 0.3163
+  mandersM2: 0.3870
+  tMandersM1: 0.6098
+  tMandersM2: 0.8078
+  nadhMitoEnrichment: 1.8381
+  fadMitoEnrichment: 1.5270
+  mitoPixelCount: 6104.0000
+  cellPixelCount: 22613.0000
+  nucleusPixelCount: 2113.0000
+  cytoplasmPixelCount: 20500.0000
+  nadhMaskPixelCount: 5203.0000
+  fadMaskPixelCount: 3928.0000
+  overlapPixelCount: 3173.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_8_Cell1 ---
+Pearson Correlation: 0.7796
+Manders M1 (NADH overlapping FAD): 0.3163
+Manders M2 (FAD overlapping NADH): 0.3870
+Thresholded Manders M1: 0.6098
+Thresholded Manders M2: 0.8078
+NADH Mito Enrichment: 1.8381
+FAD Mito Enrichment: 1.5270
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6114
+  NADH MetInd (NADH_free/NADH_bound) : 5.0479
+  FLIRR (NADH_bound/FAD_bound)       : 0.2405
+  Tau NADH (ns)                   : 0.9994
+  Tau FAD  (ns)                      : 0.5506
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6465
+  NADH MetInd (NADH_free/NADH_bound) : 5.3037
+  FLIRR (NADH_bound/FAD_bound)       : 0.2640
+  Tau NADH (ns)                   : 1.0520
+  Tau FAD  (ns)                      : 0.5615
+-----------------------------------------
+[09:48:57] Processing image 20 of 40: Control_4th PD_80 MHz_9
+[09:48:57]   Loaded NADH intensity image: 200x200 pixels
+[09:48:57]   Loaded NADH lifetime image: 200x200 pixels
+[09:48:57]   Loaded FAD intensity image: 200x200 pixels
+[09:48:57]   Loaded FAD lifetime image: 200x200 pixels
+[09:48:57]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:48:58]   Detected 1 cells in the image
+[09:48:59]     Processing cell 1 of 1 (Cell ID: Control_4thPD_80MHz_9_Cell1)
+
+--- Cell Analysis Results: Control_4thPD_80MHz_9_Cell1 ---
+Total Network Length: 1365.60 μm
+Mean Branch Length: 227.60 μm
+Fragmentation Index: 0.0018
+Branch Count: 6
+Junction Count: 713
+Endpoint Count: 47
+Mitochondrial Area: 1773.76 μm²
+Cell Area: 4051.20 μm²
+Network Density: 0.4378
+---------------------------------
+
+--- Zonal Analysis Results: Control_4thPD_80MHz_9_Cell1 ---
+Perinuclear NADH: 610.25 a.u.
+Peripheral NADH: 286.89 a.u.
+NADH Zonal Ratio: 2.1271
+Perinuclear NADH Lifetime: 1.05 ns
+Peripheral NADH Lifetime: 1.07 ns
+NADH Lifetime Zonal Ratio: 0.9761
+---------------------------------
+
+--- Mitochondrial Zonal Results: Control_4thPD_80MHz_9_Cell1 ---
+Perinuclear Mito Density: 0.5885
+Peripheral Mito Density: 0.2200
+Mito Zonal Density Ratio: 2.6757
+---------------------------------
+
+--- Colocalization Statistics for Control_4thPD_80MHz_9_Cell1 ---
+  pearsonCorr: 0.6029
+  mandersM1: 0.0149
+  mandersM2: 0.5202
+  tMandersM1: 0.0220
+  tMandersM2: 0.9860
+  nadhMitoEnrichment: 1.4563
+  fadMitoEnrichment: 1.3241
+  mitoPixelCount: 11086.0000
+  cellPixelCount: 25320.0000
+  nucleusPixelCount: 1440.0000
+  cytoplasmPixelCount: 23880.0000
+  nadhMaskPixelCount: 9639.0000
+  fadMaskPixelCount: 215.0000
+  overlapPixelCount: 212.0000
+------------------------------------
+
+--- Colocalization Results: Control_4thPD_80MHz_9_Cell1 ---
+Pearson Correlation: 0.6029
+Manders M1 (NADH overlapping FAD): 0.0149
+Manders M2 (FAD overlapping NADH): 0.5202
+Thresholded Manders M1: 0.0220
+Thresholded Manders M2: 0.9860
+NADH Mito Enrichment: 1.4563
+FAD Mito Enrichment: 1.3241
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for Control_4thPD_80MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5834
+  NADH MetInd (NADH_free/NADH_bound) : 4.4557
+  FLIRR (NADH_bound/FAD_bound)       : 0.2634
+  Tau NADH (ns)                   : 1.0568
+  Tau FAD  (ns)                      : 0.5709
+
+--- Metabolic Indexes (Mito) for Control_4thPD_80MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6014
+  NADH MetInd (NADH_free/NADH_bound) : 4.2909
+  FLIRR (NADH_bound/FAD_bound)       : 0.2678
+  Tau NADH (ns)                   : 1.0578
+  Tau FAD  (ns)                      : 0.5782
+-----------------------------------------
+[09:49:02] Processing image 21 of 40: PBM_1st PD_40 MHz_1
+[09:49:02]   Loaded NADH intensity image: 200x200 pixels
+[09:49:02]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:02]   Loaded FAD intensity image: 200x200 pixels
+[09:49:02]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:02]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:03]   Detected 1 cells in the image
+[09:49:05]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_1_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_1_Cell1 ---
+Total Network Length: 397.60 μm
+Mean Branch Length: 56.80 μm
+Fragmentation Index: 0.0070
+Branch Count: 7
+Junction Count: 133
+Endpoint Count: 31
+Mitochondrial Area: 603.04 μm²
+Cell Area: 2326.56 μm²
+Network Density: 0.2592
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_1_Cell1 ---
+Perinuclear NADH: 339.24 a.u.
+Peripheral NADH: 174.75 a.u.
+NADH Zonal Ratio: 1.9413
+Perinuclear NADH Lifetime: 0.97 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.9141
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_1_Cell1 ---
+Perinuclear Mito Density: 0.3993
+Peripheral Mito Density: 0.1311
+Mito Zonal Density Ratio: 3.0451
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_1_Cell1 ---
+  pearsonCorr: 0.5926
+  mandersM1: 0.1918
+  mandersM2: 0.3117
+  tMandersM1: 0.3764
+  tMandersM2: 0.6141
+  nadhMitoEnrichment: 1.8723
+  fadMitoEnrichment: 1.5986
+  mitoPixelCount: 3769.0000
+  cellPixelCount: 14541.0000
+  nucleusPixelCount: 966.0000
+  cytoplasmPixelCount: 13575.0000
+  nadhMaskPixelCount: 2617.0000
+  fadMaskPixelCount: 1604.0000
+  overlapPixelCount: 985.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_1_Cell1 ---
+Pearson Correlation: 0.5926
+Manders M1 (NADH overlapping FAD): 0.1918
+Manders M2 (FAD overlapping NADH): 0.3117
+Thresholded Manders M1: 0.3764
+Thresholded Manders M2: 0.6141
+NADH Mito Enrichment: 1.8723
+FAD Mito Enrichment: 1.5986
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5418
+  NADH MetInd (NADH_free/NADH_bound) : 6.2538
+  FLIRR (NADH_bound/FAD_bound)       : 0.1932
+  Tau NADH (ns)                   : 1.0103
+  Tau FAD  (ns)                      : 0.6095
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.4733
+  NADH MetInd (NADH_free/NADH_bound) : 5.9122
+  FLIRR (NADH_bound/FAD_bound)       : 0.2094
+  Tau NADH (ns)                   : 1.0789
+  Tau FAD  (ns)                      : 0.7258
+-----------------------------------------
+[09:49:07] Processing image 22 of 40: PBM_1st PD_40 MHz_10
+[09:49:07]   Loaded NADH intensity image: 200x200 pixels
+[09:49:07]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:07]   Loaded FAD intensity image: 200x200 pixels
+[09:49:07]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:07]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:08]   Detected 1 cells in the image
+[09:49:10]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_10_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_10_Cell1 ---
+Total Network Length: 515.60 μm
+Mean Branch Length: 32.23 μm
+Fragmentation Index: 0.0124
+Branch Count: 16
+Junction Count: 163
+Endpoint Count: 59
+Mitochondrial Area: 796.64 μm²
+Cell Area: 3749.28 μm²
+Network Density: 0.2125
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_10_Cell1 ---
+Perinuclear NADH: 302.78 a.u.
+Peripheral NADH: 160.91 a.u.
+NADH Zonal Ratio: 1.8817
+Perinuclear NADH Lifetime: 0.93 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.8791
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_10_Cell1 ---
+Perinuclear Mito Density: 0.4046
+Peripheral Mito Density: 0.1168
+Mito Zonal Density Ratio: 3.4648
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_10_Cell1 ---
+  pearsonCorr: 0.6222
+  mandersM1: 0.0678
+  mandersM2: 0.3359
+  tMandersM1: 0.1891
+  tMandersM2: 0.9431
+  nadhMitoEnrichment: 1.8355
+  fadMitoEnrichment: 1.7425
+  mitoPixelCount: 4979.0000
+  cellPixelCount: 23433.0000
+  nucleusPixelCount: 2073.0000
+  cytoplasmPixelCount: 21360.0000
+  nadhMaskPixelCount: 3771.0000
+  fadMaskPixelCount: 756.0000
+  overlapPixelCount: 713.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_10_Cell1 ---
+Pearson Correlation: 0.6222
+Manders M1 (NADH overlapping FAD): 0.0678
+Manders M2 (FAD overlapping NADH): 0.3359
+Thresholded Manders M1: 0.1891
+Thresholded Manders M2: 0.9431
+NADH Mito Enrichment: 1.8355
+FAD Mito Enrichment: 1.7425
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5392
+  NADH MetInd (NADH_free/NADH_bound) : 6.1989
+  FLIRR (NADH_bound/FAD_bound)       : 0.1967
+  Tau NADH (ns)                   : 1.0128
+  Tau FAD  (ns)                      : 0.5896
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5883
+  NADH MetInd (NADH_free/NADH_bound) : 7.4780
+  FLIRR (NADH_bound/FAD_bound)       : 0.1554
+  Tau NADH (ns)                   : 0.9113
+  Tau FAD  (ns)                      : 0.5944
+-----------------------------------------
+[09:49:12] Processing image 23 of 40: PBM_1st PD_40 MHz_2
+[09:49:12]   Loaded NADH intensity image: 200x200 pixels
+[09:49:12]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:12]   Loaded FAD intensity image: 200x200 pixels
+[09:49:12]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:12]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:13]   Detected 1 cells in the image
+[09:49:15]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_2_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_2_Cell1 ---
+Total Network Length: 1066.40 μm
+Mean Branch Length: 533.20 μm
+Fragmentation Index: 0.0008
+Branch Count: 2
+Junction Count: 570
+Endpoint Count: 42
+Mitochondrial Area: 1250.40 μm²
+Cell Area: 3193.60 μm²
+Network Density: 0.3915
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_2_Cell1 ---
+Perinuclear NADH: 401.87 a.u.
+Peripheral NADH: 213.33 a.u.
+NADH Zonal Ratio: 1.8838
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 0.95 ns
+NADH Lifetime Zonal Ratio: 1.0503
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_2_Cell1 ---
+Perinuclear Mito Density: 0.5461
+Peripheral Mito Density: 0.2555
+Mito Zonal Density Ratio: 2.1376
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_2_Cell1 ---
+  pearsonCorr: 0.8136
+  mandersM1: 0.0744
+  mandersM2: 0.5698
+  tMandersM1: 0.1022
+  tMandersM2: 1.0000
+  nadhMitoEnrichment: 1.5145
+  fadMitoEnrichment: 1.8701
+  mitoPixelCount: 7815.0000
+  cellPixelCount: 19960.0000
+  nucleusPixelCount: 2332.0000
+  cytoplasmPixelCount: 17628.0000
+  nadhMaskPixelCount: 6303.0000
+  fadMaskPixelCount: 644.0000
+  overlapPixelCount: 644.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_2_Cell1 ---
+Pearson Correlation: 0.8136
+Manders M1 (NADH overlapping FAD): 0.0744
+Manders M2 (FAD overlapping NADH): 0.5698
+Thresholded Manders M1: 0.1022
+Thresholded Manders M2: 1.0000
+NADH Mito Enrichment: 1.5145
+FAD Mito Enrichment: 1.8701
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5361
+  NADH MetInd (NADH_free/NADH_bound) : 6.5606
+  FLIRR (NADH_bound/FAD_bound)       : 0.1778
+  Tau NADH (ns)                   : 0.9938
+  Tau FAD  (ns)                      : 0.6462
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5276
+  NADH MetInd (NADH_free/NADH_bound) : 6.3848
+  FLIRR (NADH_bound/FAD_bound)       : 0.1828
+  Tau NADH (ns)                   : 1.0199
+  Tau FAD  (ns)                      : 0.6898
+-----------------------------------------
+[09:49:18] Processing image 24 of 40: PBM_1st PD_40 MHz_3
+[09:49:18]   Loaded NADH intensity image: 200x200 pixels
+[09:49:18]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:18]   Loaded FAD intensity image: 200x200 pixels
+[09:49:18]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:18]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:18]   Detected 1 cells in the image
+[09:49:20]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_3_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_3_Cell1 ---
+Total Network Length: 1367.60 μm
+Mean Branch Length: 151.96 μm
+Fragmentation Index: 0.0026
+Branch Count: 9
+Junction Count: 716
+Endpoint Count: 53
+Mitochondrial Area: 1728.64 μm²
+Cell Area: 4566.40 μm²
+Network Density: 0.3786
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_3_Cell1 ---
+Perinuclear NADH: 421.97 a.u.
+Peripheral NADH: 189.01 a.u.
+NADH Zonal Ratio: 2.2325
+Perinuclear NADH Lifetime: 1.01 ns
+Peripheral NADH Lifetime: 0.98 ns
+NADH Lifetime Zonal Ratio: 1.0297
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_3_Cell1 ---
+Perinuclear Mito Density: 0.5838
+Peripheral Mito Density: 0.2124
+Mito Zonal Density Ratio: 2.7486
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_3_Cell1 ---
+  pearsonCorr: 0.7344
+  mandersM1: 0.1333
+  mandersM2: 0.5523
+  tMandersM1: 0.2343
+  tMandersM2: 0.9414
+  nadhMitoEnrichment: 1.5591
+  fadMitoEnrichment: 1.8831
+  mitoPixelCount: 10804.0000
+  cellPixelCount: 28540.0000
+  nucleusPixelCount: 2726.0000
+  cytoplasmPixelCount: 25814.0000
+  nadhMaskPixelCount: 8715.0000
+  fadMaskPixelCount: 2169.0000
+  overlapPixelCount: 2042.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_3_Cell1 ---
+Pearson Correlation: 0.7344
+Manders M1 (NADH overlapping FAD): 0.1333
+Manders M2 (FAD overlapping NADH): 0.5523
+Thresholded Manders M1: 0.2343
+Thresholded Manders M2: 0.9414
+NADH Mito Enrichment: 1.5591
+FAD Mito Enrichment: 1.8831
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5427
+  NADH MetInd (NADH_free/NADH_bound) : 6.5601
+  FLIRR (NADH_bound/FAD_bound)       : 0.1783
+  Tau NADH (ns)                   : 0.9872
+  Tau FAD  (ns)                      : 0.6197
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5322
+  NADH MetInd (NADH_free/NADH_bound) : 6.5252
+  FLIRR (NADH_bound/FAD_bound)       : 0.1776
+  Tau NADH (ns)                   : 1.0089
+  Tau FAD  (ns)                      : 0.6636
+-----------------------------------------
+[09:49:23] Processing image 25 of 40: PBM_1st PD_40 MHz_4
+[09:49:23]   Loaded NADH intensity image: 200x200 pixels
+[09:49:23]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:23]   Loaded FAD intensity image: 200x200 pixels
+[09:49:23]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:23]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:24]   Detected 1 cells in the image
+[09:49:25]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_4_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_4_Cell1 ---
+Total Network Length: 680.80 μm
+Mean Branch Length: 226.93 μm
+Fragmentation Index: 0.0018
+Branch Count: 3
+Junction Count: 414
+Endpoint Count: 24
+Mitochondrial Area: 820.00 μm²
+Cell Area: 2645.12 μm²
+Network Density: 0.3100
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_4_Cell1 ---
+Perinuclear NADH: 351.39 a.u.
+Peripheral NADH: 186.88 a.u.
+NADH Zonal Ratio: 1.8803
+Perinuclear NADH Lifetime: 1.02 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.9629
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_4_Cell1 ---
+Perinuclear Mito Density: 0.5509
+Peripheral Mito Density: 0.0816
+Mito Zonal Density Ratio: 6.7513
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_4_Cell1 ---
+  pearsonCorr: 0.5632
+  mandersM1: 0.2776
+  mandersM2: 0.5760
+  tMandersM1: 0.3731
+  tMandersM2: 0.7336
+  nadhMitoEnrichment: 1.7690
+  fadMitoEnrichment: 1.6957
+  mitoPixelCount: 5125.0000
+  cellPixelCount: 16532.0000
+  nucleusPixelCount: 3086.0000
+  cytoplasmPixelCount: 13446.0000
+  nadhMaskPixelCount: 5602.0000
+  fadMaskPixelCount: 2849.0000
+  overlapPixelCount: 2090.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_4_Cell1 ---
+Pearson Correlation: 0.5632
+Manders M1 (NADH overlapping FAD): 0.2776
+Manders M2 (FAD overlapping NADH): 0.5760
+Thresholded Manders M1: 0.3731
+Thresholded Manders M2: 0.7336
+NADH Mito Enrichment: 1.7690
+FAD Mito Enrichment: 1.6957
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5808
+  NADH MetInd (NADH_free/NADH_bound) : 6.1256
+  FLIRR (NADH_bound/FAD_bound)       : 0.1913
+  Tau NADH (ns)                   : 1.0391
+  Tau FAD  (ns)                      : 0.6294
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5935
+  NADH MetInd (NADH_free/NADH_bound) : 6.4076
+  FLIRR (NADH_bound/FAD_bound)       : 0.1788
+  Tau NADH (ns)                   : 1.0348
+  Tau FAD  (ns)                      : 0.6640
+-----------------------------------------
+[09:49:28] Processing image 26 of 40: PBM_1st PD_40 MHz_5
+[09:49:28]   Loaded NADH intensity image: 200x200 pixels
+[09:49:28]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:28]   Loaded FAD intensity image: 200x200 pixels
+[09:49:28]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:28]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:29]   Detected 1 cells in the image
+[09:49:31]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_5_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_5_Cell1 ---
+Total Network Length: 631.60 μm
+Mean Branch Length: 45.11 μm
+Fragmentation Index: 0.0089
+Branch Count: 14
+Junction Count: 269
+Endpoint Count: 51
+Mitochondrial Area: 900.64 μm²
+Cell Area: 3532.00 μm²
+Network Density: 0.2550
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_5_Cell1 ---
+Perinuclear NADH: 382.56 a.u.
+Peripheral NADH: 150.53 a.u.
+NADH Zonal Ratio: 2.5414
+Perinuclear NADH Lifetime: 0.97 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.9207
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_5_Cell1 ---
+Perinuclear Mito Density: 0.5502
+Peripheral Mito Density: 0.0940
+Mito Zonal Density Ratio: 5.8510
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_5_Cell1 ---
+  pearsonCorr: 0.6954
+  mandersM1: 0.1830
+  mandersM2: 0.4005
+  tMandersM1: 0.3786
+  tMandersM2: 0.8574
+  nadhMitoEnrichment: 1.9410
+  fadMitoEnrichment: 1.7474
+  mitoPixelCount: 5629.0000
+  cellPixelCount: 22075.0000
+  nucleusPixelCount: 1577.0000
+  cytoplasmPixelCount: 20498.0000
+  nadhMaskPixelCount: 4670.0000
+  fadMaskPixelCount: 2062.0000
+  overlapPixelCount: 1768.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_5_Cell1 ---
+Pearson Correlation: 0.6954
+Manders M1 (NADH overlapping FAD): 0.1830
+Manders M2 (FAD overlapping NADH): 0.4005
+Thresholded Manders M1: 0.3786
+Thresholded Manders M2: 0.8574
+NADH Mito Enrichment: 1.9410
+FAD Mito Enrichment: 1.7474
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5577
+  NADH MetInd (NADH_free/NADH_bound) : 5.9257
+  FLIRR (NADH_bound/FAD_bound)       : 0.2057
+  Tau NADH (ns)                   : 1.0255
+  Tau FAD  (ns)                      : 0.5944
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6136
+  NADH MetInd (NADH_free/NADH_bound) : 7.0630
+  FLIRR (NADH_bound/FAD_bound)       : 0.1784
+  Tau NADH (ns)                   : 0.9197
+  Tau FAD  (ns)                      : 0.6463
+-----------------------------------------
+[09:49:33] Processing image 27 of 40: PBM_1st PD_40 MHz_6
+[09:49:33]   Loaded NADH intensity image: 200x200 pixels
+[09:49:33]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:33]   Loaded FAD intensity image: 200x200 pixels
+[09:49:33]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:33]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:34]   Detected 1 cells in the image
+[09:49:36]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_6_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_6_Cell1 ---
+Total Network Length: 1674.00 μm
+Mean Branch Length: 239.14 μm
+Fragmentation Index: 0.0017
+Branch Count: 7
+Junction Count: 1002
+Endpoint Count: 54
+Mitochondrial Area: 2002.40 μm²
+Cell Area: 4875.04 μm²
+Network Density: 0.4107
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_6_Cell1 ---
+Perinuclear NADH: 425.77 a.u.
+Peripheral NADH: 181.61 a.u.
+NADH Zonal Ratio: 2.3444
+Perinuclear NADH Lifetime: 1.00 ns
+Peripheral NADH Lifetime: 1.01 ns
+NADH Lifetime Zonal Ratio: 0.9918
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_6_Cell1 ---
+Perinuclear Mito Density: 0.6246
+Peripheral Mito Density: 0.1964
+Mito Zonal Density Ratio: 3.1799
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_6_Cell1 ---
+  pearsonCorr: 0.7327
+  mandersM1: 0.1244
+  mandersM2: 0.6111
+  tMandersM1: 0.1945
+  tMandersM2: 0.9931
+  nadhMitoEnrichment: 1.5950
+  fadMitoEnrichment: 1.8067
+  mitoPixelCount: 12515.0000
+  cellPixelCount: 30469.0000
+  nucleusPixelCount: 2788.0000
+  cytoplasmPixelCount: 27681.0000
+  nadhMaskPixelCount: 10417.0000
+  fadMaskPixelCount: 2040.0000
+  overlapPixelCount: 2026.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_6_Cell1 ---
+Pearson Correlation: 0.7327
+Manders M1 (NADH overlapping FAD): 0.1244
+Manders M2 (FAD overlapping NADH): 0.6111
+Thresholded Manders M1: 0.1945
+Thresholded Manders M2: 0.9931
+NADH Mito Enrichment: 1.5950
+FAD Mito Enrichment: 1.8067
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5511
+  NADH MetInd (NADH_free/NADH_bound) : 6.5028
+  FLIRR (NADH_bound/FAD_bound)       : 0.1785
+  Tau NADH (ns)                   : 0.9965
+  Tau FAD  (ns)                      : 0.6143
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5499
+  NADH MetInd (NADH_free/NADH_bound) : 6.4911
+  FLIRR (NADH_bound/FAD_bound)       : 0.1772
+  Tau NADH (ns)                   : 1.0145
+  Tau FAD  (ns)                      : 0.6481
+-----------------------------------------
+[09:49:38] Processing image 28 of 40: PBM_1st PD_40 MHz_7
+[09:49:38]   Loaded NADH intensity image: 200x200 pixels
+[09:49:38]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:38]   Loaded FAD intensity image: 200x200 pixels
+[09:49:38]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:38]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:39]   Detected 1 cells in the image
+[09:49:41]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_7_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_7_Cell1 ---
+Total Network Length: 923.60 μm
+Mean Branch Length: 92.36 μm
+Fragmentation Index: 0.0043
+Branch Count: 10
+Junction Count: 512
+Endpoint Count: 45
+Mitochondrial Area: 1180.96 μm²
+Cell Area: 2958.40 μm²
+Network Density: 0.3992
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_7_Cell1 ---
+Perinuclear NADH: 305.97 a.u.
+Peripheral NADH: 168.07 a.u.
+NADH Zonal Ratio: 1.8205
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 1.08 ns
+NADH Lifetime Zonal Ratio: 0.9220
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_7_Cell1 ---
+Perinuclear Mito Density: 0.6340
+Peripheral Mito Density: 0.2700
+Mito Zonal Density Ratio: 2.3478
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_7_Cell1 ---
+  pearsonCorr: 0.7219
+  mandersM1: 0.1362
+  mandersM2: 0.4970
+  tMandersM1: 0.2631
+  tMandersM2: 0.9664
+  nadhMitoEnrichment: 1.4464
+  fadMitoEnrichment: 1.5514
+  mitoPixelCount: 7381.0000
+  cellPixelCount: 18490.0000
+  nucleusPixelCount: 1403.0000
+  cytoplasmPixelCount: 17087.0000
+  nadhMaskPixelCount: 5682.0000
+  fadMaskPixelCount: 1547.0000
+  overlapPixelCount: 1495.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_7_Cell1 ---
+Pearson Correlation: 0.7219
+Manders M1 (NADH overlapping FAD): 0.1362
+Manders M2 (FAD overlapping NADH): 0.4970
+Thresholded Manders M1: 0.2631
+Thresholded Manders M2: 0.9664
+NADH Mito Enrichment: 1.4464
+FAD Mito Enrichment: 1.5514
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.4807
+  NADH MetInd (NADH_free/NADH_bound) : 5.8386
+  FLIRR (NADH_bound/FAD_bound)       : 0.1998
+  Tau NADH (ns)                   : 1.0359
+  Tau FAD  (ns)                      : 0.6174
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.4827
+  NADH MetInd (NADH_free/NADH_bound) : 6.2941
+  FLIRR (NADH_bound/FAD_bound)       : 0.1846
+  Tau NADH (ns)                   : 1.0165
+  Tau FAD  (ns)                      : 0.6486
+-----------------------------------------
+[09:49:44] Processing image 29 of 40: PBM_1st PD_40 MHz_8
+[09:49:44]   Loaded NADH intensity image: 200x200 pixels
+[09:49:44]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:44]   Loaded FAD intensity image: 200x200 pixels
+[09:49:44]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:44]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:44]   Detected 2 cells in the image
+[09:49:46]     Processing cell 1 of 2 (Cell ID: PBM_1stPD_40MHz_8_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_8_Cell1 ---
+Total Network Length: 244.00 μm
+Mean Branch Length: 61.00 μm
+Fragmentation Index: 0.0066
+Branch Count: 4
+Junction Count: 115
+Endpoint Count: 17
+Mitochondrial Area: 340.16 μm²
+Cell Area: 1306.56 μm²
+Network Density: 0.2603
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_8_Cell1 ---
+Perinuclear NADH: 311.81 a.u.
+Peripheral NADH: 148.41 a.u.
+NADH Zonal Ratio: 2.1011
+Perinuclear NADH Lifetime: 0.98 ns
+Peripheral NADH Lifetime: 1.08 ns
+NADH Lifetime Zonal Ratio: 0.9060
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_8_Cell1 ---
+Perinuclear Mito Density: 0.5560
+Peripheral Mito Density: 0.0742
+Mito Zonal Density Ratio: 7.4985
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_8_Cell1 ---
+  pearsonCorr: 0.6946
+  mandersM1: 0.1524
+  mandersM2: 0.4613
+  tMandersM1: 0.2987
+  tMandersM2: 0.9266
+  nadhMitoEnrichment: 1.8339
+  fadMitoEnrichment: 1.9184
+  mitoPixelCount: 2126.0000
+  cellPixelCount: 8166.0000
+  nucleusPixelCount: 1107.0000
+  cytoplasmPixelCount: 7059.0000
+  nadhMaskPixelCount: 1945.0000
+  fadMaskPixelCount: 627.0000
+  overlapPixelCount: 581.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_8_Cell1 ---
+Pearson Correlation: 0.6946
+Manders M1 (NADH overlapping FAD): 0.1524
+Manders M2 (FAD overlapping NADH): 0.4613
+Thresholded Manders M1: 0.2987
+Thresholded Manders M2: 0.9266
+NADH Mito Enrichment: 1.8339
+FAD Mito Enrichment: 1.9184
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5321
+  NADH MetInd (NADH_free/NADH_bound) : 5.7997
+  FLIRR (NADH_bound/FAD_bound)       : 0.2064
+  Tau NADH (ns)                   : 1.0330
+  Tau FAD  (ns)                      : 0.6021
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5395
+  NADH MetInd (NADH_free/NADH_bound) : 6.9573
+  FLIRR (NADH_bound/FAD_bound)       : 0.1720
+  Tau NADH (ns)                   : 0.9771
+  Tau FAD  (ns)                      : 0.6489
+-----------------------------------------
+[09:49:49]     Processing cell 2 of 2 (Cell ID: PBM_1stPD_40MHz_8_Cell2)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_8_Cell2 ---
+Total Network Length: 206.00 μm
+Mean Branch Length: 18.73 μm
+Fragmentation Index: 0.0214
+Branch Count: 11
+Junction Count: 61
+Endpoint Count: 28
+Mitochondrial Area: 301.28 μm²
+Cell Area: 1503.68 μm²
+Network Density: 0.2004
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_8_Cell2 ---
+Perinuclear NADH: 308.72 a.u.
+Peripheral NADH: 166.48 a.u.
+NADH Zonal Ratio: 1.8543
+Perinuclear NADH Lifetime: 0.95 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.8972
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_8_Cell2 ---
+Perinuclear Mito Density: 0.4799
+Peripheral Mito Density: 0.1229
+Mito Zonal Density Ratio: 3.9056
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_8_Cell2 ---
+  pearsonCorr: 0.6616
+  mandersM1: 0.1835
+  mandersM2: 0.3122
+  tMandersM1: 0.4337
+  tMandersM2: 0.7562
+  nadhMitoEnrichment: 1.8194
+  fadMitoEnrichment: 1.6975
+  mitoPixelCount: 1883.0000
+  cellPixelCount: 9398.0000
+  nucleusPixelCount: 1101.0000
+  cytoplasmPixelCount: 8297.0000
+  nadhMaskPixelCount: 1538.0000
+  fadMaskPixelCount: 882.0000
+  overlapPixelCount: 667.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_8_Cell2 ---
+Pearson Correlation: 0.6616
+Manders M1 (NADH overlapping FAD): 0.1835
+Manders M2 (FAD overlapping NADH): 0.3122
+Thresholded Manders M1: 0.4337
+Thresholded Manders M2: 0.7562
+NADH Mito Enrichment: 1.8194
+FAD Mito Enrichment: 1.6975
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_8_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5321
+  NADH MetInd (NADH_free/NADH_bound) : 5.7997
+  FLIRR (NADH_bound/FAD_bound)       : 0.2064
+  Tau NADH (ns)                   : 1.0330
+  Tau FAD  (ns)                      : 0.6021
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_8_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6007
+  NADH MetInd (NADH_free/NADH_bound) : 7.3815
+  FLIRR (NADH_bound/FAD_bound)       : 0.1573
+  Tau NADH (ns)                   : 0.9832
+  Tau FAD  (ns)                      : 0.5407
+-----------------------------------------
+[09:49:51] Processing image 30 of 40: PBM_1st PD_40 MHz_9
+[09:49:51]   Loaded NADH intensity image: 200x200 pixels
+[09:49:51]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:51]   Loaded FAD intensity image: 200x200 pixels
+[09:49:51]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:51]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:52]   Detected 1 cells in the image
+[09:49:53]     Processing cell 1 of 1 (Cell ID: PBM_1stPD_40MHz_9_Cell1)
+
+--- Cell Analysis Results: PBM_1stPD_40MHz_9_Cell1 ---
+Total Network Length: 385.20 μm
+Mean Branch Length: 77.04 μm
+Fragmentation Index: 0.0052
+Branch Count: 5
+Junction Count: 111
+Endpoint Count: 29
+Mitochondrial Area: 545.12 μm²
+Cell Area: 2214.72 μm²
+Network Density: 0.2461
+---------------------------------
+
+--- Zonal Analysis Results: PBM_1stPD_40MHz_9_Cell1 ---
+Perinuclear NADH: 388.88 a.u.
+Peripheral NADH: 191.75 a.u.
+NADH Zonal Ratio: 2.0281
+Perinuclear NADH Lifetime: 0.99 ns
+Peripheral NADH Lifetime: 1.04 ns
+NADH Lifetime Zonal Ratio: 0.9593
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_1stPD_40MHz_9_Cell1 ---
+Perinuclear Mito Density: 0.3733
+Peripheral Mito Density: 0.1698
+Mito Zonal Density Ratio: 2.1990
+---------------------------------
+
+--- Colocalization Statistics for PBM_1stPD_40MHz_9_Cell1 ---
+  pearsonCorr: 0.6704
+  mandersM1: 0.1836
+  mandersM2: 0.3777
+  tMandersM1: 0.3345
+  tMandersM2: 0.7563
+  nadhMitoEnrichment: 1.7668
+  fadMitoEnrichment: 1.4663
+  mitoPixelCount: 3407.0000
+  cellPixelCount: 13842.0000
+  nucleusPixelCount: 1476.0000
+  cytoplasmPixelCount: 12366.0000
+  nadhMaskPixelCount: 2849.0000
+  fadMaskPixelCount: 1260.0000
+  overlapPixelCount: 953.0000
+------------------------------------
+
+--- Colocalization Results: PBM_1stPD_40MHz_9_Cell1 ---
+Pearson Correlation: 0.6704
+Manders M1 (NADH overlapping FAD): 0.1836
+Manders M2 (FAD overlapping NADH): 0.3777
+Thresholded Manders M1: 0.3345
+Thresholded Manders M2: 0.7563
+NADH Mito Enrichment: 1.7668
+FAD Mito Enrichment: 1.4663
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_1stPD_40MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5699
+  NADH MetInd (NADH_free/NADH_bound) : 6.3875
+  FLIRR (NADH_bound/FAD_bound)       : 0.1857
+  Tau NADH (ns)                   : 1.0184
+  Tau FAD  (ns)                      : 0.6008
+
+--- Metabolic Indexes (Mito) for PBM_1stPD_40MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6278
+  NADH MetInd (NADH_free/NADH_bound) : 6.9696
+  FLIRR (NADH_bound/FAD_bound)       : 0.1616
+  Tau NADH (ns)                   : 0.9771
+  Tau FAD  (ns)                      : 0.5950
+-----------------------------------------
+[09:49:56] Processing image 31 of 40: PBM_3rd PD_80 MHz_1
+[09:49:56]   Loaded NADH intensity image: 200x200 pixels
+[09:49:56]   Loaded NADH lifetime image: 200x200 pixels
+[09:49:56]   Loaded FAD intensity image: 200x200 pixels
+[09:49:56]   Loaded FAD lifetime image: 200x200 pixels
+[09:49:56]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:49:57]   Detected 1 cells in the image
+[09:49:58]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_1_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_1_Cell1 ---
+Total Network Length: 1160.40 μm
+Mean Branch Length: 165.77 μm
+Fragmentation Index: 0.0024
+Branch Count: 7
+Junction Count: 523
+Endpoint Count: 46
+Mitochondrial Area: 1496.32 μm²
+Cell Area: 4231.84 μm²
+Network Density: 0.3536
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_1_Cell1 ---
+Perinuclear NADH: 630.98 a.u.
+Peripheral NADH: 281.58 a.u.
+NADH Zonal Ratio: 2.2409
+Perinuclear NADH Lifetime: 0.96 ns
+Peripheral NADH Lifetime: 1.01 ns
+NADH Lifetime Zonal Ratio: 0.9515
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_1_Cell1 ---
+Perinuclear Mito Density: 0.5988
+Peripheral Mito Density: 0.1317
+Mito Zonal Density Ratio: 4.5476
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_1_Cell1 ---
+  pearsonCorr: 0.7393
+  mandersM1: 0.1484
+  mandersM2: 0.4972
+  tMandersM1: 0.2737
+  tMandersM2: 0.8758
+  nadhMitoEnrichment: 1.5671
+  fadMitoEnrichment: 1.6464
+  mitoPixelCount: 9352.0000
+  cellPixelCount: 26449.0000
+  nucleusPixelCount: 2417.0000
+  cytoplasmPixelCount: 24032.0000
+  nadhMaskPixelCount: 7242.0000
+  fadMaskPixelCount: 2263.0000
+  overlapPixelCount: 1982.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_1_Cell1 ---
+Pearson Correlation: 0.7393
+Manders M1 (NADH overlapping FAD): 0.1484
+Manders M2 (FAD overlapping NADH): 0.4972
+Thresholded Manders M1: 0.2737
+Thresholded Manders M2: 0.8758
+NADH Mito Enrichment: 1.5671
+FAD Mito Enrichment: 1.6464
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5135
+  NADH MetInd (NADH_free/NADH_bound) : 4.7093
+  FLIRR (NADH_bound/FAD_bound)       : 0.2512
+  Tau NADH (ns)                   : 0.9941
+  Tau FAD  (ns)                      : 0.5849
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_1_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5160
+  NADH MetInd (NADH_free/NADH_bound) : 4.4983
+  FLIRR (NADH_bound/FAD_bound)       : 0.2594
+  Tau NADH (ns)                   : 0.9907
+  Tau FAD  (ns)                      : 0.6017
+-----------------------------------------
+[09:50:01] Processing image 32 of 40: PBM_3rd PD_80 MHz_10
+[09:50:01]   Loaded NADH intensity image: 200x200 pixels
+[09:50:01]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:01]   Loaded FAD intensity image: 200x200 pixels
+[09:50:01]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:01]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:02]   Detected 2 cells in the image
+[09:50:03]     Processing cell 1 of 2 (Cell ID: PBM_3rdPD_80MHz_10_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_10_Cell1 ---
+Total Network Length: 416.40 μm
+Mean Branch Length: 41.64 μm
+Fragmentation Index: 0.0096
+Branch Count: 10
+Junction Count: 249
+Endpoint Count: 33
+Mitochondrial Area: 515.52 μm²
+Cell Area: 1676.16 μm²
+Network Density: 0.3076
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_10_Cell1 ---
+Perinuclear NADH: 571.07 a.u.
+Peripheral NADH: 329.88 a.u.
+NADH Zonal Ratio: 1.7312
+Perinuclear NADH Lifetime: 0.98 ns
+Peripheral NADH Lifetime: 1.00 ns
+NADH Lifetime Zonal Ratio: 0.9768
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_10_Cell1 ---
+Perinuclear Mito Density: 0.3179
+Peripheral Mito Density: 0.1428
+Mito Zonal Density Ratio: 2.2260
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_10_Cell1 ---
+  pearsonCorr: 0.7949
+  mandersM1: 0.2158
+  mandersM2: 0.6343
+  tMandersM1: 0.3428
+  tMandersM2: 0.9690
+  nadhMitoEnrichment: 1.6354
+  fadMitoEnrichment: 1.8588
+  mitoPixelCount: 3222.0000
+  cellPixelCount: 10476.0000
+  nucleusPixelCount: 1139.0000
+  cytoplasmPixelCount: 9337.0000
+  nadhMaskPixelCount: 3375.0000
+  fadMaskPixelCount: 1194.0000
+  overlapPixelCount: 1157.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_10_Cell1 ---
+Pearson Correlation: 0.7949
+Manders M1 (NADH overlapping FAD): 0.2158
+Manders M2 (FAD overlapping NADH): 0.6343
+Thresholded Manders M1: 0.3428
+Thresholded Manders M2: 0.9690
+NADH Mito Enrichment: 1.6354
+FAD Mito Enrichment: 1.8588
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5505
+  NADH MetInd (NADH_free/NADH_bound) : 4.5654
+  FLIRR (NADH_bound/FAD_bound)       : 0.2586
+  Tau NADH (ns)                   : 1.0091
+  Tau FAD  (ns)                      : 0.5741
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_10_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6259
+  NADH MetInd (NADH_free/NADH_bound) : 3.5642
+  FLIRR (NADH_bound/FAD_bound)       : 0.2908
+  Tau NADH (ns)                   : 1.0717
+  Tau FAD  (ns)                      : 0.4930
+-----------------------------------------
+[09:50:06]     Processing cell 2 of 2 (Cell ID: PBM_3rdPD_80MHz_10_Cell2)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_10_Cell2 ---
+Total Network Length: 333.20 μm
+Mean Branch Length: 55.53 μm
+Fragmentation Index: 0.0072
+Branch Count: 6
+Junction Count: 195
+Endpoint Count: 20
+Mitochondrial Area: 449.92 μm²
+Cell Area: 1395.52 μm²
+Network Density: 0.3224
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_10_Cell2 ---
+Perinuclear NADH: 574.62 a.u.
+Peripheral NADH: 304.50 a.u.
+NADH Zonal Ratio: 1.8871
+Perinuclear NADH Lifetime: 1.00 ns
+Peripheral NADH Lifetime: 1.02 ns
+NADH Lifetime Zonal Ratio: 0.9844
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_10_Cell2 ---
+Perinuclear Mito Density: 0.4495
+Peripheral Mito Density: 0.1446
+Mito Zonal Density Ratio: 3.1091
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_10_Cell2 ---
+  pearsonCorr: 0.7600
+  mandersM1: 0.9998
+  mandersM2: 0.4011
+  tMandersM1: 1.0000
+  tMandersM2: 0.2826
+  nadhMitoEnrichment: 1.8867
+  fadMitoEnrichment: 1.4444
+  mitoPixelCount: 2812.0000
+  cellPixelCount: 8722.0000
+  nucleusPixelCount: 1262.0000
+  cytoplasmPixelCount: 7460.0000
+  nadhMaskPixelCount: 2107.0000
+  fadMaskPixelCount: 7457.0000
+  overlapPixelCount: 2107.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_10_Cell2 ---
+Pearson Correlation: 0.7600
+Manders M1 (NADH overlapping FAD): 0.9998
+Manders M2 (FAD overlapping NADH): 0.4011
+Thresholded Manders M1: 1.0000
+Thresholded Manders M2: 0.2826
+NADH Mito Enrichment: 1.8867
+FAD Mito Enrichment: 1.4444
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_10_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5505
+  NADH MetInd (NADH_free/NADH_bound) : 4.5654
+  FLIRR (NADH_bound/FAD_bound)       : 0.2586
+  Tau NADH (ns)                   : 1.0091
+  Tau FAD  (ns)                      : 0.5741
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_10_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5943
+  NADH MetInd (NADH_free/NADH_bound) : 4.9273
+  FLIRR (NADH_bound/FAD_bound)       : 0.2701
+  Tau NADH (ns)                   : 1.0102
+  Tau FAD  (ns)                      : 0.5017
+-----------------------------------------
+[09:50:09] Processing image 33 of 40: PBM_3rd PD_80 MHz_2
+[09:50:09]   Loaded NADH intensity image: 200x200 pixels
+[09:50:09]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:09]   Loaded FAD intensity image: 200x200 pixels
+[09:50:09]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:09]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:09]   Detected 1 cells in the image
+[09:50:11]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_2_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_2_Cell1 ---
+Total Network Length: 696.80 μm
+Mean Branch Length: 116.13 μm
+Fragmentation Index: 0.0034
+Branch Count: 6
+Junction Count: 268
+Endpoint Count: 39
+Mitochondrial Area: 1001.76 μm²
+Cell Area: 3038.40 μm²
+Network Density: 0.3297
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_2_Cell1 ---
+Perinuclear NADH: 689.52 a.u.
+Peripheral NADH: 300.35 a.u.
+NADH Zonal Ratio: 2.2957
+Perinuclear NADH Lifetime: 1.01 ns
+Peripheral NADH Lifetime: 1.06 ns
+NADH Lifetime Zonal Ratio: 0.9498
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_2_Cell1 ---
+Perinuclear Mito Density: 0.6698
+Peripheral Mito Density: 0.2070
+Mito Zonal Density Ratio: 3.2357
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_2_Cell1 ---
+  pearsonCorr: 0.7774
+  mandersM1: 0.2700
+  mandersM2: 0.4878
+  tMandersM1: 0.5625
+  tMandersM2: 0.9145
+  nadhMitoEnrichment: 1.7119
+  fadMitoEnrichment: 1.8399
+  mitoPixelCount: 6261.0000
+  cellPixelCount: 18990.0000
+  nucleusPixelCount: 1363.0000
+  cytoplasmPixelCount: 17627.0000
+  nadhMaskPixelCount: 4585.0000
+  fadMaskPixelCount: 2820.0000
+  overlapPixelCount: 2579.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_2_Cell1 ---
+Pearson Correlation: 0.7774
+Manders M1 (NADH overlapping FAD): 0.2700
+Manders M2 (FAD overlapping NADH): 0.4878
+Thresholded Manders M1: 0.5625
+Thresholded Manders M2: 0.9145
+NADH Mito Enrichment: 1.7119
+FAD Mito Enrichment: 1.8399
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5394
+  NADH MetInd (NADH_free/NADH_bound) : 4.2103
+  FLIRR (NADH_bound/FAD_bound)       : 0.2754
+  Tau NADH (ns)                   : 1.0511
+  Tau FAD  (ns)                      : 0.5747
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_2_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5391
+  NADH MetInd (NADH_free/NADH_bound) : 4.0126
+  FLIRR (NADH_bound/FAD_bound)       : 0.2820
+  Tau NADH (ns)                   : 1.0396
+  Tau FAD  (ns)                      : 0.5951
+-----------------------------------------
+[09:50:14] Processing image 34 of 40: PBM_3rd PD_80 MHz_3
+[09:50:14]   Loaded NADH intensity image: 200x200 pixels
+[09:50:14]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:14]   Loaded FAD intensity image: 200x200 pixels
+[09:50:14]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:14]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:14]   Detected 1 cells in the image
+[09:50:16]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_3_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_3_Cell1 ---
+Total Network Length: 847.20 μm
+Mean Branch Length: 169.44 μm
+Fragmentation Index: 0.0024
+Branch Count: 5
+Junction Count: 447
+Endpoint Count: 29
+Mitochondrial Area: 1008.16 μm²
+Cell Area: 3100.48 μm²
+Network Density: 0.3252
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_3_Cell1 ---
+Perinuclear NADH: 518.74 a.u.
+Peripheral NADH: 291.68 a.u.
+NADH Zonal Ratio: 1.7785
+Perinuclear NADH Lifetime: 1.02 ns
+Peripheral NADH Lifetime: 1.03 ns
+NADH Lifetime Zonal Ratio: 0.9865
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_3_Cell1 ---
+Perinuclear Mito Density: 0.4867
+Peripheral Mito Density: 0.0881
+Mito Zonal Density Ratio: 5.5222
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_3_Cell1 ---
+  pearsonCorr: 0.7085
+  mandersM1: 0.1610
+  mandersM2: 0.6601
+  tMandersM1: 0.2378
+  tMandersM2: 0.9877
+  nadhMitoEnrichment: 1.6860
+  fadMitoEnrichment: 1.8267
+  mitoPixelCount: 6301.0000
+  cellPixelCount: 19378.0000
+  nucleusPixelCount: 3751.0000
+  cytoplasmPixelCount: 15627.0000
+  nadhMaskPixelCount: 7098.0000
+  fadMaskPixelCount: 1709.0000
+  overlapPixelCount: 1688.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_3_Cell1 ---
+Pearson Correlation: 0.7085
+Manders M1 (NADH overlapping FAD): 0.1610
+Manders M2 (FAD overlapping NADH): 0.6601
+Thresholded Manders M1: 0.2378
+Thresholded Manders M2: 0.9877
+NADH Mito Enrichment: 1.6860
+FAD Mito Enrichment: 1.8267
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5674
+  NADH MetInd (NADH_free/NADH_bound) : 4.5313
+  FLIRR (NADH_bound/FAD_bound)       : 0.2573
+  Tau NADH (ns)                   : 1.0186
+  Tau FAD  (ns)                      : 0.5723
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_3_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6559
+  NADH MetInd (NADH_free/NADH_bound) : 3.8840
+  FLIRR (NADH_bound/FAD_bound)       : 0.4587
+  Tau NADH (ns)                   : 1.1964
+  Tau FAD  (ns)                      : 0.6976
+-----------------------------------------
+[09:50:19] Processing image 35 of 40: PBM_3rd PD_80 MHz_4
+[09:50:19]   Loaded NADH intensity image: 200x200 pixels
+[09:50:19]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:19]   Loaded FAD intensity image: 200x200 pixels
+[09:50:19]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:19]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:19]   Detected 2 cells in the image
+[09:50:21]     Processing cell 1 of 2 (Cell ID: PBM_3rdPD_80MHz_4_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_4_Cell1 ---
+Total Network Length: 254.00 μm
+Mean Branch Length: 50.80 μm
+Fragmentation Index: 0.0079
+Branch Count: 5
+Junction Count: 121
+Endpoint Count: 22
+Mitochondrial Area: 351.04 μm²
+Cell Area: 1233.60 μm²
+Network Density: 0.2846
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_4_Cell1 ---
+Perinuclear NADH: 553.15 a.u.
+Peripheral NADH: 271.43 a.u.
+NADH Zonal Ratio: 2.0379
+Perinuclear NADH Lifetime: 0.92 ns
+Peripheral NADH Lifetime: 1.02 ns
+NADH Lifetime Zonal Ratio: 0.9059
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_4_Cell1 ---
+Perinuclear Mito Density: 0.5425
+Peripheral Mito Density: 0.0747
+Mito Zonal Density Ratio: 7.2581
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_4_Cell1 ---
+  pearsonCorr: 0.7122
+  mandersM1: 0.3355
+  mandersM2: 0.3843
+  tMandersM1: 0.6124
+  tMandersM2: 0.7349
+  nadhMitoEnrichment: 1.7936
+  fadMitoEnrichment: 1.5217
+  mitoPixelCount: 2194.0000
+  cellPixelCount: 7710.0000
+  nucleusPixelCount: 955.0000
+  cytoplasmPixelCount: 6755.0000
+  nadhMaskPixelCount: 1788.0000
+  fadMaskPixelCount: 1490.0000
+  overlapPixelCount: 1095.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_4_Cell1 ---
+Pearson Correlation: 0.7122
+Manders M1 (NADH overlapping FAD): 0.3355
+Manders M2 (FAD overlapping NADH): 0.3843
+Thresholded Manders M1: 0.6124
+Thresholded Manders M2: 0.7349
+NADH Mito Enrichment: 1.7936
+FAD Mito Enrichment: 1.5217
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5749
+  NADH MetInd (NADH_free/NADH_bound) : 5.1567
+  FLIRR (NADH_bound/FAD_bound)       : 0.2354
+  Tau NADH (ns)                   : 0.9719
+  Tau FAD  (ns)                      : 0.5693
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_4_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6176
+  NADH MetInd (NADH_free/NADH_bound) : 5.1862
+  FLIRR (NADH_bound/FAD_bound)       : 0.2150
+  Tau NADH (ns)                   : 0.9598
+  Tau FAD  (ns)                      : 0.5227
+-----------------------------------------
+[09:50:24]     Processing cell 2 of 2 (Cell ID: PBM_3rdPD_80MHz_4_Cell2)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_4_Cell2 ---
+Total Network Length: 187.60 μm
+Mean Branch Length: 37.52 μm
+Fragmentation Index: 0.0107
+Branch Count: 5
+Junction Count: 53
+Endpoint Count: 21
+Mitochondrial Area: 313.60 μm²
+Cell Area: 1529.12 μm²
+Network Density: 0.2051
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_4_Cell2 ---
+Perinuclear NADH: 484.73 a.u.
+Peripheral NADH: 244.24 a.u.
+NADH Zonal Ratio: 1.9847
+Perinuclear NADH Lifetime: 0.91 ns
+Peripheral NADH Lifetime: 1.02 ns
+NADH Lifetime Zonal Ratio: 0.8940
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_4_Cell2 ---
+Perinuclear Mito Density: 0.5169
+Peripheral Mito Density: 0.0627
+Mito Zonal Density Ratio: 8.2476
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_4_Cell2 ---
+  pearsonCorr: 0.7379
+  mandersM1: 0.3328
+  mandersM2: 0.4677
+  tMandersM1: 0.5640
+  tMandersM2: 0.9555
+  nadhMitoEnrichment: 1.9168
+  fadMitoEnrichment: 1.5332
+  mitoPixelCount: 1960.0000
+  cellPixelCount: 9557.0000
+  nucleusPixelCount: 1165.0000
+  cytoplasmPixelCount: 8392.0000
+  nadhMaskPixelCount: 2970.0000
+  fadMaskPixelCount: 1753.0000
+  overlapPixelCount: 1675.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_4_Cell2 ---
+Pearson Correlation: 0.7379
+Manders M1 (NADH overlapping FAD): 0.3328
+Manders M2 (FAD overlapping NADH): 0.4677
+Thresholded Manders M1: 0.5640
+Thresholded Manders M2: 0.9555
+NADH Mito Enrichment: 1.9168
+FAD Mito Enrichment: 1.5332
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_4_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5749
+  NADH MetInd (NADH_free/NADH_bound) : 5.1567
+  FLIRR (NADH_bound/FAD_bound)       : 0.2354
+  Tau NADH (ns)                   : 0.9719
+  Tau FAD  (ns)                      : 0.5693
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_4_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6179
+  NADH MetInd (NADH_free/NADH_bound) : 5.0277
+  FLIRR (NADH_bound/FAD_bound)       : 0.2146
+  Tau NADH (ns)                   : 0.9961
+  Tau FAD  (ns)                      : 0.5649
+-----------------------------------------
+[09:50:27] Processing image 36 of 40: PBM_3rd PD_80 MHz_5
+[09:50:27]   Loaded NADH intensity image: 200x200 pixels
+[09:50:27]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:27]   Loaded FAD intensity image: 200x200 pixels
+[09:50:27]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:27]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:27]   Detected 1 cells in the image
+[09:50:29]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_5_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_5_Cell1 ---
+Total Network Length: 574.00 μm
+Mean Branch Length: 114.80 μm
+Fragmentation Index: 0.0035
+Branch Count: 5
+Junction Count: 314
+Endpoint Count: 21
+Mitochondrial Area: 753.60 μm²
+Cell Area: 2705.28 μm²
+Network Density: 0.2786
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_5_Cell1 ---
+Perinuclear NADH: 609.02 a.u.
+Peripheral NADH: 255.65 a.u.
+NADH Zonal Ratio: 2.3822
+Perinuclear NADH Lifetime: 0.88 ns
+Peripheral NADH Lifetime: 0.96 ns
+NADH Lifetime Zonal Ratio: 0.9213
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_5_Cell1 ---
+Perinuclear Mito Density: 0.5360
+Peripheral Mito Density: 0.0904
+Mito Zonal Density Ratio: 5.9257
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_5_Cell1 ---
+  pearsonCorr: 0.7139
+  mandersM1: 0.2575
+  mandersM2: 0.4232
+  tMandersM1: 0.4933
+  tMandersM2: 0.8459
+  nadhMitoEnrichment: 1.8416
+  fadMitoEnrichment: 1.7486
+  mitoPixelCount: 4710.0000
+  cellPixelCount: 16908.0000
+  nucleusPixelCount: 2579.0000
+  cytoplasmPixelCount: 14329.0000
+  nadhMaskPixelCount: 3683.0000
+  fadMaskPixelCount: 2148.0000
+  overlapPixelCount: 1817.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_5_Cell1 ---
+Pearson Correlation: 0.7139
+Manders M1 (NADH overlapping FAD): 0.2575
+Manders M2 (FAD overlapping NADH): 0.4232
+Thresholded Manders M1: 0.4933
+Thresholded Manders M2: 0.8459
+NADH Mito Enrichment: 1.8416
+FAD Mito Enrichment: 1.7486
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6228
+  NADH MetInd (NADH_free/NADH_bound) : 5.8737
+  FLIRR (NADH_bound/FAD_bound)       : 0.2121
+  Tau NADH (ns)                   : 0.9213
+  Tau FAD  (ns)                      : 0.5467
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_5_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.3861
+  NADH MetInd (NADH_free/NADH_bound) : 5.7642
+  FLIRR (NADH_bound/FAD_bound)       : 0.2163
+  Tau NADH (ns)                   : 0.8310
+  Tau FAD  (ns)                      : 0.5552
+-----------------------------------------
+[09:50:31] Processing image 37 of 40: PBM_3rd PD_80 MHz_6
+[09:50:31]   Loaded NADH intensity image: 200x200 pixels
+[09:50:31]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:32]   Loaded FAD intensity image: 200x200 pixels
+[09:50:32]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:32]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:32]   Detected 1 cells in the image
+[09:50:34]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_6_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_6_Cell1 ---
+Total Network Length: 487.20 μm
+Mean Branch Length: 69.60 μm
+Fragmentation Index: 0.0057
+Branch Count: 7
+Junction Count: 212
+Endpoint Count: 29
+Mitochondrial Area: 716.16 μm²
+Cell Area: 2123.04 μm²
+Network Density: 0.3373
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_6_Cell1 ---
+Perinuclear NADH: 816.09 a.u.
+Peripheral NADH: 297.03 a.u.
+NADH Zonal Ratio: 2.7475
+Perinuclear NADH Lifetime: 0.96 ns
+Peripheral NADH Lifetime: 1.04 ns
+NADH Lifetime Zonal Ratio: 0.9227
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_6_Cell1 ---
+Perinuclear Mito Density: 0.6440
+Peripheral Mito Density: 0.2042
+Mito Zonal Density Ratio: 3.1535
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_6_Cell1 ---
+  pearsonCorr: 0.7167
+  mandersM1: 0.4365
+  mandersM2: 0.4165
+  tMandersM1: 0.7367
+  tMandersM2: 0.7122
+  nadhMitoEnrichment: 1.8390
+  fadMitoEnrichment: 1.5341
+  mitoPixelCount: 4476.0000
+  cellPixelCount: 13269.0000
+  nucleusPixelCount: 1326.0000
+  cytoplasmPixelCount: 11943.0000
+  nadhMaskPixelCount: 3301.0000
+  fadMaskPixelCount: 3415.0000
+  overlapPixelCount: 2432.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_6_Cell1 ---
+Pearson Correlation: 0.7167
+Manders M1 (NADH overlapping FAD): 0.4365
+Manders M2 (FAD overlapping NADH): 0.4165
+Thresholded Manders M1: 0.7367
+Thresholded Manders M2: 0.7122
+NADH Mito Enrichment: 1.8390
+FAD Mito Enrichment: 1.5341
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5992
+  NADH MetInd (NADH_free/NADH_bound) : 4.6903
+  FLIRR (NADH_bound/FAD_bound)       : 0.2535
+  Tau NADH (ns)                   : 1.0060
+  Tau FAD  (ns)                      : 0.5614
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_6_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6317
+  NADH MetInd (NADH_free/NADH_bound) : 4.7805
+  FLIRR (NADH_bound/FAD_bound)       : 0.2460
+  Tau NADH (ns)                   : 0.9704
+  Tau FAD  (ns)                      : 0.5763
+-----------------------------------------
+[09:50:36] Processing image 38 of 40: PBM_3rd PD_80 MHz_7
+[09:50:36]   Loaded NADH intensity image: 200x200 pixels
+[09:50:36]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:36]   Loaded FAD intensity image: 200x200 pixels
+[09:50:36]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:36]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:37]   Detected 2 cells in the image
+[09:50:39]     Processing cell 1 of 2 (Cell ID: PBM_3rdPD_80MHz_7_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_7_Cell1 ---
+Total Network Length: 162.40 μm
+Mean Branch Length: 81.20 μm
+Fragmentation Index: 0.0049
+Branch Count: 2
+Junction Count: 49
+Endpoint Count: 13
+Mitochondrial Area: 246.72 μm²
+Cell Area: 855.20 μm²
+Network Density: 0.2885
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_7_Cell1 ---
+Perinuclear NADH: 469.06 a.u.
+Peripheral NADH: 311.57 a.u.
+NADH Zonal Ratio: 1.5055
+Perinuclear NADH Lifetime: 0.94 ns
+Peripheral NADH Lifetime: 0.97 ns
+NADH Lifetime Zonal Ratio: 0.9717
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_7_Cell1 ---
+Perinuclear Mito Density: 0.4123
+Peripheral Mito Density: 0.2623
+Mito Zonal Density Ratio: 1.5722
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_7_Cell1 ---
+  pearsonCorr: 0.7055
+  mandersM1: 0.5846
+  mandersM2: 0.7475
+  tMandersM1: 0.6397
+  tMandersM2: 0.9496
+  nadhMitoEnrichment: 1.7625
+  fadMitoEnrichment: 1.2968
+  mitoPixelCount: 1542.0000
+  cellPixelCount: 5345.0000
+  nucleusPixelCount: 885.0000
+  cytoplasmPixelCount: 4460.0000
+  nadhMaskPixelCount: 3003.0000
+  fadMaskPixelCount: 2023.0000
+  overlapPixelCount: 1921.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_7_Cell1 ---
+Pearson Correlation: 0.7055
+Manders M1 (NADH overlapping FAD): 0.5846
+Manders M2 (FAD overlapping NADH): 0.7475
+Thresholded Manders M1: 0.6397
+Thresholded Manders M2: 0.9496
+NADH Mito Enrichment: 1.7625
+FAD Mito Enrichment: 1.2968
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6349
+  NADH MetInd (NADH_free/NADH_bound) : 5.5061
+  FLIRR (NADH_bound/FAD_bound)       : 0.2238
+  Tau NADH (ns)                   : 0.9544
+  Tau FAD  (ns)                      : 0.5482
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_7_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6868
+  NADH MetInd (NADH_free/NADH_bound) : 5.8985
+  FLIRR (NADH_bound/FAD_bound)       : 0.2117
+  Tau NADH (ns)                   : 0.9168
+  Tau FAD  (ns)                      : 0.5626
+-----------------------------------------
+[09:50:41]     Processing cell 2 of 2 (Cell ID: PBM_3rdPD_80MHz_7_Cell2)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_7_Cell2 ---
+Total Network Length: 142.80 μm
+Mean Branch Length: 11.90 μm
+Fragmentation Index: 0.0336
+Branch Count: 12
+Junction Count: 39
+Endpoint Count: 30
+Mitochondrial Area: 221.12 μm²
+Cell Area: 1305.76 μm²
+Network Density: 0.1693
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_7_Cell2 ---
+Perinuclear NADH: 473.81 a.u.
+Peripheral NADH: 299.18 a.u.
+NADH Zonal Ratio: 1.5837
+Perinuclear NADH Lifetime: 0.94 ns
+Peripheral NADH Lifetime: 0.98 ns
+NADH Lifetime Zonal Ratio: 0.9685
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_7_Cell2 ---
+Perinuclear Mito Density: 0.2184
+Peripheral Mito Density: 0.1001
+Mito Zonal Density Ratio: 2.1812
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_7_Cell2 ---
+  pearsonCorr: 0.7310
+  mandersM1: 0.4065
+  mandersM2: 0.2104
+  tMandersM1: 0.9302
+  tMandersM2: 0.4194
+  nadhMitoEnrichment: 1.6662
+  fadMitoEnrichment: 1.4820
+  mitoPixelCount: 1382.0000
+  cellPixelCount: 8161.0000
+  nucleusPixelCount: 1562.0000
+  cytoplasmPixelCount: 6599.0000
+  nadhMaskPixelCount: 716.0000
+  fadMaskPixelCount: 1588.0000
+  overlapPixelCount: 666.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_7_Cell2 ---
+Pearson Correlation: 0.7310
+Manders M1 (NADH overlapping FAD): 0.4065
+Manders M2 (FAD overlapping NADH): 0.2104
+Thresholded Manders M1: 0.9302
+Thresholded Manders M2: 0.4194
+NADH Mito Enrichment: 1.6662
+FAD Mito Enrichment: 1.4820
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_7_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6349
+  NADH MetInd (NADH_free/NADH_bound) : 5.5061
+  FLIRR (NADH_bound/FAD_bound)       : 0.2238
+  Tau NADH (ns)                   : 0.9544
+  Tau FAD  (ns)                      : 0.5482
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_7_Cell2 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.6402
+  NADH MetInd (NADH_free/NADH_bound) : 4.3578
+  FLIRR (NADH_bound/FAD_bound)       : 0.2731
+  Tau NADH (ns)                   : 0.9395
+  Tau FAD  (ns)                      : 0.4752
+-----------------------------------------
+[09:50:44] Processing image 39 of 40: PBM_3rd PD_80 MHz_8
+[09:50:44]   Loaded NADH intensity image: 200x200 pixels
+[09:50:44]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:44]   Loaded FAD intensity image: 200x200 pixels
+[09:50:44]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:44]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:45]   Detected 1 cells in the image
+[09:50:46]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_8_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_8_Cell1 ---
+Total Network Length: 495.60 μm
+Mean Branch Length: 49.56 μm
+Fragmentation Index: 0.0081
+Branch Count: 10
+Junction Count: 165
+Endpoint Count: 46
+Mitochondrial Area: 703.36 μm²
+Cell Area: 2508.96 μm²
+Network Density: 0.2803
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_8_Cell1 ---
+Perinuclear NADH: 587.27 a.u.
+Peripheral NADH: 297.59 a.u.
+NADH Zonal Ratio: 1.9734
+Perinuclear NADH Lifetime: 1.03 ns
+Peripheral NADH Lifetime: 1.09 ns
+NADH Lifetime Zonal Ratio: 0.9445
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_8_Cell1 ---
+Perinuclear Mito Density: 0.5673
+Peripheral Mito Density: 0.1502
+Mito Zonal Density Ratio: 3.7776
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_8_Cell1 ---
+  pearsonCorr: 0.7757
+  mandersM1: 0.3565
+  mandersM2: 0.3733
+  tMandersM1: 0.7175
+  tMandersM2: 0.8179
+  nadhMitoEnrichment: 1.6607
+  fadMitoEnrichment: 1.3801
+  mitoPixelCount: 4396.0000
+  cellPixelCount: 15681.0000
+  nucleusPixelCount: 1420.0000
+  cytoplasmPixelCount: 14261.0000
+  nadhMaskPixelCount: 3826.0000
+  fadMaskPixelCount: 3356.0000
+  overlapPixelCount: 2745.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_8_Cell1 ---
+Pearson Correlation: 0.7757
+Manders M1 (NADH overlapping FAD): 0.3565
+Manders M2 (FAD overlapping NADH): 0.3733
+Thresholded Manders M1: 0.7175
+Thresholded Manders M2: 0.8179
+NADH Mito Enrichment: 1.6607
+FAD Mito Enrichment: 1.3801
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5090
+  NADH MetInd (NADH_free/NADH_bound) : 4.1926
+  FLIRR (NADH_bound/FAD_bound)       : 0.2809
+  Tau NADH (ns)                   : 1.0690
+  Tau FAD  (ns)                      : 0.5960
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_8_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5248
+  NADH MetInd (NADH_free/NADH_bound) : 3.5146
+  FLIRR (NADH_bound/FAD_bound)       : 0.3164
+  Tau NADH (ns)                   : 1.1353
+  Tau FAD  (ns)                      : 0.6147
+-----------------------------------------
+[09:50:50] Processing image 40 of 40: PBM_3rd PD_80 MHz_9
+[09:50:50]   Loaded NADH intensity image: 200x200 pixels
+[09:50:50]   Loaded NADH lifetime image: 200x200 pixels
+[09:50:50]   Loaded FAD intensity image: 200x200 pixels
+[09:50:50]   Loaded FAD lifetime image: 200x200 pixels
+[09:50:50]   Performing cell, nuclei and mitochondria segmentation...
+Converted to RGB.
+Channel order: background,cytoplasm,nucleus
+Swapped mapping: cytoplasm→3, nucleus→2
+[09:50:50]   Detected 1 cells in the image
+[09:50:52]     Processing cell 1 of 1 (Cell ID: PBM_3rdPD_80MHz_9_Cell1)
+
+--- Cell Analysis Results: PBM_3rdPD_80MHz_9_Cell1 ---
+Total Network Length: 1358.80 μm
+Mean Branch Length: 194.11 μm
+Fragmentation Index: 0.0021
+Branch Count: 7
+Junction Count: 721
+Endpoint Count: 53
+Mitochondrial Area: 1736.32 μm²
+Cell Area: 4186.24 μm²
+Network Density: 0.4148
+---------------------------------
+
+--- Zonal Analysis Results: PBM_3rdPD_80MHz_9_Cell1 ---
+Perinuclear NADH: 688.11 a.u.
+Peripheral NADH: 278.88 a.u.
+NADH Zonal Ratio: 2.4674
+Perinuclear NADH Lifetime: 1.04 ns
+Peripheral NADH Lifetime: 1.05 ns
+NADH Lifetime Zonal Ratio: 0.9887
+---------------------------------
+
+--- Mitochondrial Zonal Results: PBM_3rdPD_80MHz_9_Cell1 ---
+Perinuclear Mito Density: 0.6611
+Peripheral Mito Density: 0.1853
+Mito Zonal Density Ratio: 3.5680
+---------------------------------
+
+--- Colocalization Statistics for PBM_3rdPD_80MHz_9_Cell1 ---
+  pearsonCorr: 0.6805
+  mandersM1: 0.1243
+  mandersM2: 0.4962
+  tMandersM1: 0.2219
+  tMandersM2: 0.8979
+  nadhMitoEnrichment: 1.5200
+  fadMitoEnrichment: 1.4770
+  mitoPixelCount: 10852.0000
+  cellPixelCount: 26164.0000
+  nucleusPixelCount: 1466.0000
+  cytoplasmPixelCount: 24698.0000
+  nadhMaskPixelCount: 8088.0000
+  fadMaskPixelCount: 1999.0000
+  overlapPixelCount: 1795.0000
+------------------------------------
+
+--- Colocalization Results: PBM_3rdPD_80MHz_9_Cell1 ---
+Pearson Correlation: 0.6805
+Manders M1 (NADH overlapping FAD): 0.1243
+Manders M2 (FAD overlapping NADH): 0.4962
+Thresholded Manders M1: 0.2219
+Thresholded Manders M2: 0.8979
+NADH Mito Enrichment: 1.5200
+FAD Mito Enrichment: 1.4770
+---------------------------------
+
+--- Metabolic Indexes (Cyto) for PBM_3rdPD_80MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5425
+  NADH MetInd (NADH_free/NADH_bound) : 4.4708
+  FLIRR (NADH_bound/FAD_bound)       : 0.2600
+  Tau NADH (ns)                   : 1.0388
+  Tau FAD  (ns)                      : 0.5764
+
+--- Metabolic Indexes (Mito) for PBM_3rdPD_80MHz_9_Cell1 ---
+  ORR (I_NADH/(I_NADH+I_FAD)         : 0.5546
+  NADH MetInd (NADH_free/NADH_bound) : 4.2814
+  FLIRR (NADH_bound/FAD_bound)       : 0.2674
+  Tau NADH (ns)                   : 1.0405
+  Tau FAD  (ns)                      : 0.5860
+-----------------------------------------
+[09:50:55] Performing group-based analysis on cell-level data...
+[09:50:55] ERROR: Error in grouping data: The RowNames property must contain one name for each row in the table.
+[Warning: Error in grouping data: The RowNames property must contain one name for each row in the table.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final>logError', '/Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final.m', 868)" style="font-weight:bold">Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final>logError</a> (<a href="matlab: opentoline('/Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final.m',868,0)">line 868</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final', '/Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final.m', 725)" style="font-weight:bold">Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final</a> (<a href="matlab: opentoline('/Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final.m',725,0)">line 725</a>)] 
+[09:50:55] Calculating mean of all cells as fallback
+[09:50:56] Mitochondrial network analysis complete!
+[09:50:56] Total analysis time: 10276.47 seconds (171.27 minutes)
+[09:50:56] Total cells analyzed: 46
+[09:50:56] Results saved to: /Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/MitoResults_30-May-2025_09h46m58s
+[09:50:56] Starting PCA analysis on combined cell network metrics...
+[Warning: Columns of X are linearly dependent to within machine precision.
+Using only the first 43 components to compute TSQUARED.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pca>localTSquared', '/Applications/MATLAB_R2024b.app/toolbox/stats/stats/pca.m', 515)" style="font-weight:bold">pca>localTSquared</a> (<a href="matlab: opentoline('/Applications/MATLAB_R2024b.app/toolbox/stats/stats/pca.m',515,0)">line 515</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('pca', '/Applications/MATLAB_R2024b.app/toolbox/stats/stats/pca.m', 361)" style="font-weight:bold">pca</a> (<a href="matlab: opentoline('/Applications/MATLAB_R2024b.app/toolbox/stats/stats/pca.m',361,0)">line 361</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final', '/Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final.m', 782)" style="font-weight:bold">Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final</a> (<a href="matlab: opentoline('/Volumes/Drive (C)/Experiments analysis data /Perfromed and Reported experiments in the thesis/High Resolution/HighRes_Organized_Data/HUVEC_HighResolution_Data/Experimental results cell confluency expeirment/V1/HUVEC-P6-90P-00h/Mitochondrial_Net_Ana_11May2025_V4_3_Updated_Final.m',782,0)">line 782</a>)] 
+[09:50:56] PC1 explains 24.03% of variance
+[09:50:56] PC2 explains 20.37% of variance
+[09:50:57] PCA_Scores saved to workspace variable 'PCA_Scores'.
+[09:50:57] PC1 captures 24.03% of total variance, driven primarily by: MitoNetworkLength_um, MitoArea_um2, MitoJunctionCount, MitoDensity_cellArea, CellArea_um2
+[09:50:57] PC2 captures 20.37% of total variance, driven primarily by: NADH_Mito_Perinuclear_intensity_au, NADH_Peripheral_intensity_au, NADH_Mito_Peripheral_intensity_au, NADH_Perinuclear_intensity_au, FAD_Lifetime_Avg_Cyto_ns
