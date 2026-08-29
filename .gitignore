@@ -1,0 +1,28 @@
+# This project checkout contains large local data alongside the publishable
+# source snapshot. Only src/ and compact text traces are versioned.
+*
+!.gitignore
+!README.md
+!src/
+!src/**
+!traces/
+!traces/**
+
+# Never add generated or binary research artifacts to the lightweight repo.
+*.tif
+*.tiff
+*.nd2
+*.mat
+*.h5
+*.hdf5
+*.onnx
+*.fig
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.xlsx
+*.xls
+MitoResults*/
+Results_*/
+output*/
