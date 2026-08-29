@@ -1,0 +1,43 @@
+# Raw FLIM image data and acquisition exports
+*.tif
+*.tiff
+*.ome.tif
+*.ome.tiff
+*.nd2
+
+# Trained models and MATLAB binary workspaces
+*.mat
+*.h5
+*.hdf5
+*.onnx
+
+# Rendered and generated artifacts
+*.fig
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.xlsx
+*.xls
+MitoResults*/
+Results_*/
+output*/
+
+# Local data/model staging
+data/
+models/
+checkpoints/
+predictions/
+
+# MATLAB editor and autosave files
+*.asv
+*.autosave
+
+# Keep the vetted, text-only archival traces in version control.
+!traces/
+!traces/**/
+!traces/**/*.csv
+!traces/**/*.json
+!traces/**/*.txt
+!traces/**/*.log
+!traces/**/*.md
