@@ -1,0 +1,39 @@
+function selected = selectStatisticsVariableNames(variableNames, mode, config)
+%SELECTSTATISTICSVARIABLENAMES Apply the confirmatory-analysis variable policy.
+%
+% The historical OMI implementation normalizes each image by its own
+% cell means.  Its image mean is therefore constrained to approximately
+% one, so its scientific interpretation must remain within-image. It is
+% included in this project's original-compatible cell-level default and
+% can be excluded from automatic inference with
+% includeLegacyWithinImageOmiInInference=false.
+
+selected = cellstr(variableNames);
+
+diagnostic = {};
+diagnostic = [diagnostic, {'NADH_FAD_ThresholdedBinaryOverlapFraction', ...
+    'FAD_NADH_ThresholdedBinaryOverlapFraction', ...
+    'ColocalizationValidPixelCount', 'ColocalizationCytoplasmPixelCount', ...
+    'ColocalizationValidCoverage', 'ColocalizationNADHThreshold_au', ...
+    'ColocalizationFADThreshold_au', 'ColocalizationRegistrationVerified'}];
+if config.qc.enabled
+    if strcmp(mode, 'lowres')
+        diagnostic = [diagnostic, {'NADH_Events_mean', 'FAD_Events_mean'}];
+    else
+        diagnostic = [diagnostic, {'NADH_X2', 'FAD_X2', 'NADH_Events_mean', ...
+            'FAD_Events_mean', 'FitQualityDataAvailable'}];
+    end
+end
+if config.phasor.enabled
+    diagnostic = [diagnostic, ...
+        {'NADH_Phasor_G', 'NADH_Phasor_S', 'FAD_Phasor_G', 'FAD_Phasor_S'}];
+end
+
+if strcmp(mode, 'lowres') && ...
+        ~config.stats.includeLegacyWithinImageOmiInInference
+    diagnostic = [diagnostic, {'OMI_Index', 'OMI_WithinImageNormalized'}];
+end
+
+selected = setdiff(selected, diagnostic, 'stable');
+
+end

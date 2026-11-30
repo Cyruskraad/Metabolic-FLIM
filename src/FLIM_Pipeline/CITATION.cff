@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: >-
+  Cite the exact Git commit for the Metabolic FLIM Pipeline version used.
+title: Metabolic FLIM Pipeline
+type: software
+authors:
+  - family-names: Kazemiraad
+    given-names: Cyrus
+license: MIT
+repository-code: https://github.com/Cyruskraad/Metabolic-FLIM

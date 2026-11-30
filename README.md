@@ -31,3 +31,15 @@ The root folder intentionally remains a usable project directory even though
 only the lightweight publication/archive snapshot is synchronized to GitHub.
 Use `git status --short --ignored` to distinguish tracked source from local
 data and generated artifacts.
+
+## Modular pipeline review candidate
+
+The current MATLAB command-line pipeline is in
+[`src/FLIM_Pipeline`](src/FLIM_Pipeline/README.md). Its programmatic API
+defaults to scale-aware segmentation and records run provenance. The
+[synthetic fixture generator](src/SyntheticDataGenerator/README.md) supplies
+an independent way to exercise the fitted-TIFF input contract.
+
+The modular code is staged for review. The manuscript's results reference a
+separate archived source freeze from 31 August 2026. See the pipeline README
+for reproduction requirements and the scope of the candidate.
