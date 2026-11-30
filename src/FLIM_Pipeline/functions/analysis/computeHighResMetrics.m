@@ -29,7 +29,7 @@ function metricsRow = computeHighResMetrics(nadh, fad, thisCellMask, ...
 %   baseline on real data - see VALIDATION_REPORT.md).
 %
 %   CONFIRMED BUG FIX - PER-CELL CYTO/MITO METRICS (read carefully): the
-%   original script computed RedoxRatio_Cyto / NADHMetabolicIndex_Cyto /
+%   original script computed NADHMetabolicIndex_Cyto /
 %   FLIRR_Cyto / *_Lifetime_Avg_Cyto_ns (and the parallel _Mito fields)
 %   from the WHOLE-IMAGE cytoplasm/mito mask, not from the current cell's
 %   own cytoplasm/mito region - so every cell segmented from the same
@@ -124,8 +124,6 @@ function metricsRow = computeHighResMetrics(nadh, fad, thisCellMask, ...
 %       NADH_intensity_ZonalRatio_PeriNuc_to_Periph,
 %       NADH_Perinuclear_lifetime_ns, NADH_Peripheral_lifetime_ns,
 %       NADH_Lifetime_ZonalRatio_PeriNuc_to_Periph,
-%       RedoxRatio_Perinuclear, RedoxRatio_Peripheral,
-%       RedoxRatio_ZonalIndex_PeriNuc_to_Periph,
 %       ZonalPerinuclearPixelCount, ZonalPeripheralPixelCount,
 %       ZonalOverlapPixelCount, ZonalPerinuclearCoverage_Cytoplasm,
 %       ZonalPeripheralCoverage_Cytoplasm, ZonalHasPerinuclearSupport,
@@ -136,15 +134,13 @@ function metricsRow = computeHighResMetrics(nadh, fad, thisCellMask, ...
 %       NADH_Mito_ZonalRatio,
 %       NADH_Mito_Perinuclear_lifetime_ns, NADH_Mito_Peripheral_lifetime_ns,
 %       NADH_Mito_Lifetime_ZonalRatio,
-%       RedoxRatio_Mito_Perinuclear, RedoxRatio_Mito_Peripheral,
-%       RedoxRatio_Mito_ZonalIndex,
 %       NADH_FAD_PearsonCorrelation, NADH_overlapping_FAD_MandersM1,
 %       FAD_overlapping_NADH_MandersM2, NADH_overlapping_FAD_tMandersM1,
 %       FAD_overlapping_NADH_tMandersM2, NADH_Mito_EnrichmentRatio,
 %       FAD_Mito_EnrichmentRatio,
-%       RedoxRatio_Cyto, NADHMetabolicIndex_Cyto, FLIRR_Cyto,
+%       NADHMetabolicIndex_Cyto, FLIRR_Cyto,
 %       NADH_Lifetime_Avg_Cyto_ns, FAD_Lifetime_Avg_Cyto_ns,
-%       RedoxRatio_Mito, NADHMetabolicIndex_Mito, FLIRR_Mito,
+%       NADHMetabolicIndex_Mito, FLIRR_Mito,
 %       NADH_Lifetime_Avg_Mito_ns, FAD_Lifetime_Avg_Mito_ns,
 %       FLIRR_Perinuclear, FLIRR_Peripheral,
 %       FLIRR_ZonalRatio_PeriNuc_to_Periph,  (restored, see bug fix above)
@@ -152,8 +148,7 @@ function metricsRow = computeHighResMetrics(nadh, fad, thisCellMask, ...
 %           "GRACEFUL DEGRADATION" below)
 %
 %   GRACEFUL DEGRADATION (2026-08-30): when CAPABILITIES lacks 'mito', every
-%   mitochondrial-network and mito-zonal metric (Mito*, *_Mito_*,
-%   RedoxRatio_Mito_*) is set to NaN rather than computed on an all-false
+%   mitochondrial-network and mito-zonal metric (Mito*, *_Mito_*) is set to NaN rather than computed on an all-false
 %   mask - an all-false mito mask would otherwise silently produce
 %   misleading ZEROS for density/branch-count-style fields (a real,
 %   confirmed footgun: sum/count over an empty mask is legitimately 0, not
@@ -167,7 +162,7 @@ function metricsRow = computeHighResMetrics(nadh, fad, thisCellMask, ...
 %   genuinely nucleus-less CELL within an otherwise nucleus-capable run,
 %   but must not be allowed to silently stand in for "this entire run
 %   never had nucleus data to begin with"). The Cyto-suffixed metrics
-%   (RedoxRatio_Cyto etc.) degrade to NaN automatically without a separate
+%   (NADHMetabolicIndex_Cyto etc.) degrade to NaN automatically without a separate
 %   flag, since MEAN(...,'omitnan') over an empty cytoplasm mask is
 %   already unambiguously NaN, not a misleading zero.
 %
@@ -209,18 +204,15 @@ end
 %% caller - see PERFORMANCE note above - not recomputed here per cell).
 %% NADH.tauAvAmp/FAD.tauAvAmp are likewise already unit-scaled by the
 %% caller before this function is ever called.
-ORR = wholeImageFormulas.ORR;
 NADH_MetInd = wholeImageFormulas.NADH_MetInd;
 FLIRR = wholeImageFormulas.FLIRR;
 
 %% Cyto/mito metabolic indices (BUG FIX: per-cell masks, see header above)
-RedoxRatio_Cyto = mean(ORR(thisCytoplasmMask), 'omitnan');
 NADHMetabolicIndex_Cyto = mean(NADH_MetInd(thisCytoplasmMask), 'omitnan');
 FLIRR_Cyto = mean(FLIRR(thisCytoplasmMask), 'omitnan');
 NADH_Lifetime_Avg_Cyto_ns = mean(nadh.tauAvAmp(thisCytoplasmMask), 'omitnan');
 FAD_Lifetime_Avg_Cyto_ns = mean(fad.tauAvAmp(thisCytoplasmMask), 'omitnan');
 
-RedoxRatio_Mito = mean(ORR(thisMitoMask), 'omitnan');
 NADHMetabolicIndex_Mito = mean(NADH_MetInd(thisMitoMask), 'omitnan');
 FLIRR_Mito = mean(FLIRR(thisMitoMask), 'omitnan');
 NADH_Lifetime_Avg_Mito_ns = mean(nadh.tauAvAmp(thisMitoMask), 'omitnan');
@@ -249,9 +241,8 @@ end
 % NADH.ISUM/FAD.ISUM are the actual fitted fluorophore INTENSITY images -
 % confirmed against the original script's own inline comment
 % ("NADH{2}="I_Sum", NAD(P)H fluorophore instensity" -
-% High_resolution_FLIM_Analysis_Code.m line 206) and its own ORR formula
-% (NADH{2}./(NADH{2}+FAD{2}), matching this pipeline's already-correct
-% wholeImageFormulas.ORR = nadh.iSum./(nadh.iSum+fad.iSum) above).
+% High_resolution_FLIM_Analysis_Code.m line 206). The historical bounded
+% redox derivatives are retired; active ORR is now NAD(P)H/FAD.
 % The three calls below previously passed NADH.EVENTS/FAD.EVENTS into
 % *_intensity_au zonal columns, EnrichmentRatio, PearsonCorrelation, and
 % Manders M1/M2/tM1/tM2 - genuinely intensity-based metrics that need the
@@ -264,7 +255,7 @@ end
 % full evidence and disclosed impact.
 if ZonalDataAvailable
     zonalStats = analyzeZonalMetabolism(nadh.iSum, nadh.tauAvAmp, fad.iSum, ...
-        ORR, NADH_MetInd, FLIRR, fad.tauAvAmp, thisCellMask, thisNucleiMask, ...
+        NADH_MetInd, FLIRR, fad.tauAvAmp, thisCellMask, thisNucleiMask, ...
         pixelSize_um, config);
 else
     zonalStats = nanZonalStats();
@@ -339,9 +330,6 @@ metricsRow.NADH_intensity_ZonalRatio_PeriNuc_to_Periph = zonalStats.NADHRatio;
 metricsRow.NADH_Perinuclear_lifetime_ns = zonalStats.perinuclearNADHLifetime;
 metricsRow.NADH_Peripheral_lifetime_ns = zonalStats.peripheralNADHLifetime;
 metricsRow.NADH_Lifetime_ZonalRatio_PeriNuc_to_Periph = zonalStats.NADHLifetimeRatio;
-metricsRow.RedoxRatio_Perinuclear = zonalStats.perinuclearRedoxRatio;
-metricsRow.RedoxRatio_Peripheral = zonalStats.peripheralRedoxRatio;
-metricsRow.RedoxRatio_ZonalIndex_PeriNuc_to_Periph = zonalStats.redoxRatioZonalIndex;
 metricsRow.ZonalPerinuclearPixelCount = zonalStats.perinuclearPixelCount;
 metricsRow.ZonalPeripheralPixelCount = zonalStats.peripheralPixelCount;
 metricsRow.ZonalOverlapPixelCount = zonalStats.overlapPixelCount;
@@ -361,9 +349,6 @@ metricsRow.NADH_Mito_ZonalRatio = mitoZonalStats.NADH_Mito_ZonalRatio;
 metricsRow.NADH_Mito_Perinuclear_lifetime_ns = mitoZonalStats.NADH_Mito_Perinuclear_lifetime_ns;
 metricsRow.NADH_Mito_Peripheral_lifetime_ns = mitoZonalStats.NADH_Mito_Peripheral_lifetime_ns;
 metricsRow.NADH_Mito_Lifetime_ZonalRatio = mitoZonalStats.NADH_Mito_Lifetime_ZonalRatio;
-metricsRow.RedoxRatio_Mito_Perinuclear = mitoZonalStats.RedoxRatio_Mito_Perinuclear;
-metricsRow.RedoxRatio_Mito_Peripheral = mitoZonalStats.RedoxRatio_Mito_Peripheral;
-metricsRow.RedoxRatio_Mito_ZonalIndex = mitoZonalStats.RedoxRatio_Mito_ZonalIndex;
 
 % -- Colocalization (colocStats fields already use final schema names) --
 metricsRow.NADH_FAD_PearsonCorrelation = colocStats.NADH_FAD_PearsonCorrelation;
@@ -383,12 +368,10 @@ metricsRow.NADH_Mito_EnrichmentRatio = colocStats.NADH_Mito_EnrichmentRatio;
 metricsRow.FAD_Mito_EnrichmentRatio = colocStats.FAD_Mito_EnrichmentRatio;
 
 % -- Cyto/mito metabolic indices (BUG FIX: per-cell, see header above) --
-metricsRow.RedoxRatio_Cyto = RedoxRatio_Cyto;
 metricsRow.NADHMetabolicIndex_Cyto = NADHMetabolicIndex_Cyto;
 metricsRow.FLIRR_Cyto = FLIRR_Cyto;
 metricsRow.NADH_Lifetime_Avg_Cyto_ns = NADH_Lifetime_Avg_Cyto_ns;
 metricsRow.FAD_Lifetime_Avg_Cyto_ns = FAD_Lifetime_Avg_Cyto_ns;
-metricsRow.RedoxRatio_Mito = RedoxRatio_Mito;
 metricsRow.NADHMetabolicIndex_Mito = NADHMetabolicIndex_Mito;
 metricsRow.FLIRR_Mito = FLIRR_Mito;
 metricsRow.NADH_Lifetime_Avg_Mito_ns = NADH_Lifetime_Avg_Mito_ns;
@@ -450,9 +433,6 @@ zonalStats.NADHRatio = NaN;
 zonalStats.perinuclearNADHLifetime = NaN;
 zonalStats.peripheralNADHLifetime = NaN;
 zonalStats.NADHLifetimeRatio = NaN;
-zonalStats.perinuclearRedoxRatio = NaN;
-zonalStats.peripheralRedoxRatio = NaN;
-zonalStats.redoxRatioZonalIndex = NaN;
 zonalStats.perinuclearFLIRR = NaN;
 zonalStats.peripheralFLIRR = NaN;
 zonalStats.FLIRRRatio = NaN;
@@ -481,7 +461,4 @@ mitoZonalStats.NADH_Mito_ZonalRatio = NaN;
 mitoZonalStats.NADH_Mito_Perinuclear_lifetime_ns = NaN;
 mitoZonalStats.NADH_Mito_Peripheral_lifetime_ns = NaN;
 mitoZonalStats.NADH_Mito_Lifetime_ZonalRatio = NaN;
-mitoZonalStats.RedoxRatio_Mito_Perinuclear = NaN;
-mitoZonalStats.RedoxRatio_Mito_Peripheral = NaN;
-mitoZonalStats.RedoxRatio_Mito_ZonalIndex = NaN;
 end

@@ -21,12 +21,41 @@ classdef testSyntheticDataGenerator < matlab.unittest.TestCase
 
     methods (Test)
 
+        function testHistoricalSyntheticOrrIsNotComparedToCurrentRatio(testCase)
+            root = tempname();
+            mkdir(fullfile(root, 'GroundTruth'));
+            mkdir(fullfile(root, 'PipelineOutput'));
+            testCase.addTeardown(@() rmdir(root, 's'));
+            config = getSyntheticConfig('lowres');
+            config.effect = rmfield(config.effect, 'orrConvention');
+            samples = struct('label', {'Control', 'PBM'}, 'condition', {'Control', 'Treated'}, 'numCells', {1, 1});
+            save(fullfile(root, 'GroundTruth', 'ground_truth.mat'), 'config', 'samples');
+            MainTable = table({.4; .5}, {[.7]; [1]}, {[1]; [1]}, {[1]; [1]}, ...
+                'VariableNames', {'ORR', 'ORR_0', 'NADH_MetInd', 'OMI_Index'}, ...
+                'RowNames', {'Control', 'PBM'});
+            save(fullfile(root, 'PipelineOutput', 'MainTable.mat'), 'MainTable');
+            report = evaluatePipelineOutput(root, fullfile(root, 'PipelineOutput'));
+            index = find(strcmp({report.checks.name}, 'ORR'), 1);
+            testCase.verifyEqual(report.checks(index).verdict, 'SKIP');
+            testCase.verifyTrue(contains(report.checks(index).notes, 'Historical synthetic'));
+            % Even with a current target marker, a legacy output table must
+            % not be interpreted as current ORR values.
+            config.effect.orrConvention = 'NAD(P)H/FAD';
+            save(fullfile(root, 'GroundTruth', 'ground_truth.mat'), 'config', 'samples');
+            report = evaluatePipelineOutput(root, fullfile(root, 'PipelineOutput'));
+            index = find(strcmp({report.checks.name}, 'ORR'), 1);
+            testCase.verifyEqual(report.checks(index).verdict, 'SKIP');
+        end
+
         function testRequiredTokensOnlyWhenExtrasDisabled(testCase)
             config = testCase.smallConfig('highres');
             config.includeExtraAcquisitionTokens = false;
             summary = generateSyntheticDataset(config);
 
             label = summary.samples(1).label;
+            maskPath = fullfile(config.outputRoot, summary.samples(1).cellMaskRelativePath);
+            testCase.assertTrue(isfile(maskPath));
+            testCase.verifyEqual(double(max(imread(maskPath), [], 'all')), summary.samples(1).numCells);
             nadhDir = fullfile(config.outputRoot, 'RawData', 'NADH', label);
             files = dir(fullfile(nadhDir, '*.tiff'));
             testCase.verifyEqual(numel(files), 5, ...

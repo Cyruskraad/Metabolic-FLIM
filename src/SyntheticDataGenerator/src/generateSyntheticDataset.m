@@ -51,7 +51,7 @@ conditions = struct('label', {config.controlKeyword, config.treatmentKeyword}, .
 
 tokenPlan = buildTokenPlan(config);
 
-samples = struct('label', {}, 'condition', {}, 'numCells', {}, ...
+samples = struct('label', {}, 'condition', {}, 'numCells', {}, 'cellMaskRelativePath', {}, ...
     'nadhCellTruth', {}, 'fadCellTruth', {});
 
 for c = 1:numel(conditions)
@@ -71,9 +71,20 @@ for c = 1:numel(conditions)
         writeChannelTokens(fullfile(nadhRoot, label), label, nadhData, tokenPlan, config.pixelSize_um);
         writeChannelTokens(fullfile(fadRoot, label), label, fadData, tokenPlan, config.pixelSize_um);
 
+        % Preserve synthetic cell interiors for direct map validation. No
+        % nucleus is programmed by this generator; these are not AI masks.
+        maskDir = fullfile(config.outputRoot, 'GroundTruth', 'Masks');
+        if ~isfolder(maskDir); mkdir(maskDir); end
+        if cellField.numCells > intmax('uint16')
+            error('generateSyntheticDataset:TooManyCells', 'Synthetic mask exceeds uint16 labels.');
+        end
+        maskRelativePath = fullfile('GroundTruth', 'Masks', [label, '_cell_labels.tiff']);
+        imwrite(uint16(cellField.labeledMask), fullfile(config.outputRoot, maskRelativePath));
+
         samples(end + 1) = struct( ...                                    %#ok<AGROW>
             'label', label, 'condition', conditions(c).kind, ...
             'numCells', cellField.numCells, ...
+            'cellMaskRelativePath', maskRelativePath, ...
             'nadhCellTruth', nadhTruth, 'fadCellTruth', fadTruth);
     end
 end

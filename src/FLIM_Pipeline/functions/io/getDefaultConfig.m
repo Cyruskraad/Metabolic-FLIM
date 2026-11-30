@@ -305,7 +305,7 @@ config.qc = struct( ...
     'xi2FailThreshold',        3.0, ...
     'minPhotonCount',          100, ...
     'flagOnly',                true, ...
-    'declaredOrrConvention',   'NADH/(NADH+FAD)');
+    'declaredOrrConvention',   'NAD(P)H/FAD');
     % ^ enabled: opt-in; running QC/compliance reporting never happens
     %   unless a researcher explicitly turns it on.
     % ^ xi2WarnThreshold: 1.3 - a commonly cited soft threshold in TCSPC
@@ -327,7 +327,7 @@ config.qc = struct( ...
     %   opt-in behavior change a researcher must choose explicitly.
     % ^ declaredOrrConvention: records, verbatim, which ORR formula this
     %   pipeline already uses in code (computeLowResMetrics.m/
-    %   computeHighResMetrics.m: NADH_iSum/(NADH_iSum+FAD_iSum)) so
+    %   computeMetabolicFormulaImages.m: NADH_iSum/FAD_iSum) so
     %   the auto-generated compliance report can state it without
     %   re-deriving it from source - a documentation field, not a
     %   computational one; do not change this without also changing the

@@ -8,8 +8,8 @@ private GitHub repository:
 
 ## Repository scope
 
-The tracked repository contains the lightweight `src/` source snapshot and
-text-based `traces/` provenance. Large local microscopy datasets, generated
+The tracked repository contains the `src/` source snapshot, two small paired
+example acquisitions, and text-based `traces/` provenance. Large microscopy datasets, generated
 results, trained model weights, MATLAB workspaces, rendered figures,
 spreadsheets, PDFs, and other binary artifacts remain in the controlled local
 project storage and are excluded by `.gitignore`.
@@ -37,7 +37,7 @@ data and generated artifacts.
 The current MATLAB command-line pipeline is in
 [`src/FLIM_Pipeline`](src/FLIM_Pipeline/README.md). Its programmatic API
 defaults to scale-aware segmentation and records run provenance. The
-[synthetic fixture generator](src/SyntheticDataGenerator/README.md) supplies
+[synthetic fixture generator](src/SyntheticDataGenerator/) supplies
 an independent way to exercise the fitted-TIFF input contract.
 
 The modular code is staged for review. The manuscript's results reference a

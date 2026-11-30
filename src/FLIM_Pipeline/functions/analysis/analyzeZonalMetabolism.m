@@ -1,19 +1,18 @@
 function zonalStats = analyzeZonalMetabolism(nadhIntensity, nadhLifetime, ...
-    fadIntensity, ORR, NADH_MetInd, FLIRR, fadLifetime, cellMask, ...
+    fadIntensity, NADH_MetInd, FLIRR, fadLifetime, cellMask, ...
     nucleiMask, pixelSize_um, config)
 %ANALYZEZONALMETABOLISM Per-cell perinuclear-vs-peripheral zonal metabolism.
 %
 %   ZONALSTATS = ANALYZEZONALMETABOLISM(NADHINTENSITY, NADHLIFETIME,
-%   FADINTENSITY, ORR, NADH_METIND, FLIRR, FADLIFETIME, CELLMASK,
+%   FADINTENSITY, NADH_METIND, FLIRR, FADLIFETIME, CELLMASK,
 %   NUCLEIMASK, PIXELSIZE_UM, CONFIG) partitions the cytoplasm of ONE cell
 %   into a perinuclear zone (cytoplasm within
 %   CONFIG.highRes.perinuclearZoneWidth_um of the nucleus) and a
 %   peripheral zone (cytoplasm within CONFIG.highRes.peripheralZoneWidth_um
 %   of the cell boundary), then computes the zonal mean and
-%   perinuclear:peripheral ratio for seven channel/metric images: NADH
-%   intensity, NADH lifetime, FAD intensity, FAD lifetime, ORR,
-%   NADH_MetInd, and FLIRR. Also computes a separate, NADH/FAD-intensity-
-%   based cell-level redox zonal index.
+%   perinuclear:peripheral ratio for six channel/metric images: NADH
+%   intensity and lifetime, FAD intensity and lifetime, NADH_MetInd and
+%   FLIRR. Historical bounded redox derivatives are retired.
 %
 %   Zone definitions (verified, exact): the two zones are defined
 %   independently from the nucleus and from the cell boundary
@@ -58,9 +57,6 @@ function zonalStats = analyzeZonalMetabolism(nadhIntensity, nadhLifetime, ...
 %       fadIntensity  - 2-D numeric, whole-image FAD fitted-intensity
 %                       image (fad.iSum - same bug fix as nadhIntensity
 %                       above).
-%       ORR           - 2-D numeric, whole-image bounded optical redox
-%                       ratio image (nadh.iSum ./ (nadh.iSum+fad.iSum)),
-%                       computed once by the caller.
 %       NADH_MetInd   - 2-D numeric, whole-image free/bound NADH
 %                       amplitude ratio image, computed once by the
 %                       caller.
@@ -84,10 +80,8 @@ function zonalStats = analyzeZonalMetabolism(nadhIntensity, nadhLifetime, ...
 %       perinuclearNADHLifetime, peripheralNADHLifetime, NADHLifetimeRatio  (ns)
 %       perinuclearFAD, peripheralFAD, FADRatio
 %       perinuclearFADLifetime, peripheralFADLifetime, FADLifetimeRatio    (ns)
-%       perinuclearORR, peripheralORR, ORRRatio
 %       perinuclearNMI, peripheralNMI, NMIRatio
 %       perinuclearFLIRR, peripheralFLIRR, FLIRRRatio   (see bug-fix note above)
-%       perinuclearRedoxRatio, peripheralRedoxRatio, redoxRatioZonalIndex
 %       perinuclearPixelCount, peripheralPixelCount, overlapPixelCount
 %       perinuclearCoverage_cytoplasm, peripheralCoverage_cytoplasm
 %       hasPerinuclearSupport, hasPeripheralSupport,
@@ -99,15 +93,6 @@ function zonalStats = analyzeZonalMetabolism(nadhIntensity, nadhLifetime, ...
 %   retain the original independent definitions and can overlap. An
 %   overlap is not silently removed; overlapPixelCount and
 %   hasNonOverlappingPairedSupport expose it to downstream analysis.
-%   The cell-level redoxRatioZonalIndex is computed directly from NADH/FAD
-%   intensity as mean(NADH)/mean(NADH+FAD) within each zone (the SAME
-%   numerator convention as the main-loop ORR, i.e. the CORRECT
-%   convention) rather than by sampling the already-computed ORR image -
-%   this is a separate, intentionally slightly different calculation
-%   preserved exactly from the original. Contrast with
-%   ANALYZEMITOZONALDISTRIBUTION.m, which has a confirmed
-%   numerator-swap convention bug that must NOT be copied here.
-%
 %   Units: zone widths (perinuclearZoneWidth_um, peripheralZoneWidth_um)
 %   are in micrometers, converted to pixel-distance thresholds via
 %   PIXELSIZE_UM; lifetime fields are in nanoseconds; all ratio/index
@@ -157,10 +142,6 @@ zonalStats.hasNonOverlappingPairedSupport = ...
 [zonalStats.perinuclearFADLifetime, zonalStats.peripheralFADLifetime, zonalStats.FADLifetimeRatio] = ...
     zonalMeanAndRatio(fadLifetime, perinuclearMask, peripheralMask);
 
-% ORR
-[zonalStats.perinuclearORR, zonalStats.peripheralORR, zonalStats.ORRRatio] = ...
-    zonalMeanAndRatio(ORR, perinuclearMask, peripheralMask);
-
 % NADH metabolic index
 [zonalStats.perinuclearNMI, zonalStats.peripheralNMI, zonalStats.NMIRatio] = ...
     zonalMeanAndRatio(NADH_MetInd, perinuclearMask, peripheralMask);
@@ -168,16 +149,6 @@ zonalStats.hasNonOverlappingPairedSupport = ...
 % FLIRR - BUG FIX: correctly-spelled field names, see header above.
 [zonalStats.perinuclearFLIRR, zonalStats.peripheralFLIRR, zonalStats.FLIRRRatio] = ...
     zonalMeanAndRatio(FLIRR, perinuclearMask, peripheralMask);
-
-% Cell-level (non-mitochondrial) redox zonal index, computed directly
-% from paired NADH/FAD intensity means (NADH/(NADH+FAD) convention - same
-% as the main-loop ORR). Pairwise finite support prevents a NaN in one
-% channel from being silently ignored in the other.
-perinuclearRedoxRatio = zonalRedoxRatio(nadhIntensity, fadIntensity, perinuclearMask);
-peripheralRedoxRatio = zonalRedoxRatio(nadhIntensity, fadIntensity, peripheralMask);
-zonalStats.perinuclearRedoxRatio = perinuclearRedoxRatio;
-zonalStats.peripheralRedoxRatio = peripheralRedoxRatio;
-zonalStats.redoxRatioZonalIndex = safeRatio(perinuclearRedoxRatio, peripheralRedoxRatio);
 
 end
 
@@ -207,20 +178,3 @@ end
 end
 
 % -------------------------------------------------------------------
-function ratio = zonalRedoxRatio(nadhIntensity, fadIntensity, mask)
-%ZONALREDOXRATIO Ratio of paired finite NADH/FAD zonal intensity means.
-
-valid = mask & isfinite(nadhIntensity) & isfinite(fadIntensity);
-if ~any(valid(:))
-    ratio = NaN;
-    return;
-end
-
-% Convert before addition so uint16 TIFF values cannot saturate.
-nadhValues = double(nadhIntensity(valid));
-fadValues = double(fadIntensity(valid));
-meanNadh = mean(nadhValues);
-meanTotal = mean(nadhValues + fadValues);
-ratio = safeRatio(meanNadh, meanTotal);
-
-end

@@ -3,7 +3,7 @@ function formulaImages = computeMetabolicFormulaImages(nadh, fad)
 %
 %   FORMULAIMAGES = COMPUTEMETABOLICFORMULAIMAGES(NADH, FAD) returns the
 %   three formula images shared by all cells in one high-resolution field:
-%       ORR          = NADH.iSum  / (NADH.iSum + FAD.iSum)
+%       ORR          = NADH.iSum  / FAD.iSum
 %       NADH_MetInd  = NADH.aRel0 / NADH.aRel1
 %       FLIRR        = NADH.aRel1 / FAD.aRel0
 %
@@ -29,8 +29,7 @@ for i = 1:numel(requiredFad)
     end
 end
 
-% Convert before addition: TIFF-derived numeric classes can be uint16, and
-% uint16 addition saturates instead of producing the physical sum.
+% Convert TIFF-derived numeric classes before computing ratios.
 nadhISum = double(nadh.iSum);
 fadISum = double(fad.iSum);
 nadhARel0 = double(nadh.aRel0);
@@ -38,7 +37,7 @@ nadhARel1 = double(nadh.aRel1);
 fadARel0 = double(fad.aRel0);
 
 formulaImages = struct();
-formulaImages.ORR = safeRatio(nadhISum, nadhISum + fadISum);
+formulaImages.ORR = safeRatio(nadhISum, fadISum);
 formulaImages.NADH_MetInd = safeRatio(nadhARel0, nadhARel1);
 formulaImages.FLIRR = safeRatio(nadhARel1, fadARel0);
 

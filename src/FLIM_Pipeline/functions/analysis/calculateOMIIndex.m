@@ -1,18 +1,18 @@
-function omi = calculateOMIIndex(orr0Values, tauNadhValues, tauFadValues)
+function omi = calculateOMIIndex(orrValues, tauNadhValues, tauFadValues)
 %CALCULATEOMIINDEX Per-cell Optical Metabolic Imaging (OMI) index.
 %
-%   OMI = CALCULATEOMIINDEX(ORR0VALUES, TAUNADHVALUES, TAUFADVALUES)
-%   computes the OMI index for every cell in ORR0VALUES/TAUNADHVALUES/
+%   OMI = CALCULATEOMIINDEX(ORRVALUES, TAUNADHVALUES, TAUFADVALUES)
+%   computes the OMI index for every cell in ORRVALUES/TAUNADHVALUES/
 %   TAUFADVALUES (equal-length row vectors, one value per cell, as
-%   produced by COMPUTELOWRESMETRICS for the ORR_0, TauAvAmp_NADH, and
+%   produced by COMPUTELOWRESMETRICS for the ORR, TauAvAmp_NADH, and
 %   TauAvAmp_FAD columns of a single image).
 %
 %   Formula (ported exactly from Low_resolution_FLIM_Analysis_Code.m):
 %
-%       meanRR      = mean(orr0Values,    'omitnan');
+%       meanRR      = mean(orrValues,    'omitnan');
 %       meanTauNadh = mean(tauNadhValues, 'omitnan');
 %       meanTauFad  = mean(tauFadValues,  'omitnan');
-%       omi = (orr0Values    ./ meanRR)      ...
+%       omi = (orrValues    ./ meanRR)      ...
 %           + (tauNadhValues ./ meanTauNadh) ...
 %           - (tauFadValues  ./ meanTauFad);
 %
@@ -31,14 +31,14 @@ function omi = calculateOMIIndex(orr0Values, tauNadhValues, tauFadValues)
 %   (e.g. zero valid cells, or a degenerate fit) would divide by zero.
 %
 %   Inputs:
-%       orr0Values    - 1xN numeric row vector, per-cell ORR_0
+%       orrValues    - 1xN numeric row vector, per-cell ORR
 %                       (unbounded NADH:FAD intensity ratio), N = number
 %                       of cells in the current image.
 %       tauNadhValues - 1xN numeric row vector, per-cell TauAvAmp_NADH.
 %       tauFadValues  - 1xN numeric row vector, per-cell TauAvAmp_FAD.
 %
 %       These three inputs must already be computed per-cell for the SAME
-%       image (see COMPUTELOWRESMETRICS, which computes ORR_0,
+%       image (see COMPUTELOWRESMETRICS, which computes ORR,
 %       TauAvAmp_NADH, and TauAvAmp_FAD before calling this function).
 %
 %   Output:
@@ -51,11 +51,11 @@ function omi = calculateOMIIndex(orr0Values, tauNadhValues, tauFadValues)
 %
 %   See also COMPUTELOWRESMETRICS.
 
-meanRR      = mean(orr0Values,    'omitnan');
+meanRR      = mean(orrValues,    'omitnan');
 meanTauNadh = mean(tauNadhValues, 'omitnan');
 meanTauFad  = mean(tauFadValues,  'omitnan');
 
-omi = (orr0Values    ./ (meanRR      + eps)) ...
+omi = (orrValues    ./ (meanRR      + eps)) ...
     + (tauNadhValues ./ (meanTauNadh + eps)) ...
     - (tauFadValues  ./ (meanTauFad  + eps));
 

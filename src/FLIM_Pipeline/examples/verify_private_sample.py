@@ -38,6 +38,7 @@ EXPECTED = {
         "historical_label": "PBM-PD2-50%-20h_5",
         "shape": (300, 300),
         "pixel_um": 10_000 / 3000,
+        "orr_pixel_median": 1.7680975870488265,
         "tokens": LOW_TOKENS,
         "consumed_tokens": LOW_TOKENS,
         "pixel_medians": {
@@ -53,6 +54,7 @@ EXPECTED = {
         "historical_label": "HUVEC_PBM2",
         "shape": (200, 200),
         "pixel_um": 10_000 / 25000,
+        "orr_pixel_median": 1.1561531100136917,
         "tokens": HIGH_CORE_TOKENS | HIGH_AUXILIARY_TOKENS,
         "consumed_tokens": HIGH_CORE_TOKENS,
         "pixel_medians": {
@@ -158,6 +160,7 @@ def main() -> None:
             "calibrated_pixel_um": expected["pixel_um"],
             "channels": {},
         }
+        intensity_maps: dict[str, np.ndarray] = {}
         for channel in ("NADH", "FAD"):
             channel_rows = by_branch_channel.get((branch, channel), [])
             token_rows = {row["token"]: row for row in channel_rows}
@@ -194,6 +197,7 @@ def main() -> None:
                             f"Y calibration mismatch for {path.name}: {y_um}")
                 array, _ = image_stats(path)
                 images[token] = array
+            intensity_maps[channel] = images["I_Sum"].astype(np.float64)
 
             fraction_sum = images["A_rel(0)"].astype(np.float64) + images["A_rel(1)"].astype(np.float64)
             max_fraction_error = float(np.max(np.abs(fraction_sum - 1.0)))
@@ -236,6 +240,17 @@ def main() -> None:
                 "A_rel_fraction_sum_max_abs_error": max_fraction_error,
                 "event_min_max": [float(images["Events"].min()), float(images["Events"].max())],
             }
+        nadh_intensity = intensity_maps["NADH"]
+        fad_intensity = intensity_maps["FAD"]
+        supported = np.isfinite(nadh_intensity) & np.isfinite(fad_intensity) & (fad_intensity > 0)
+        require(supported.any(), f"No supported ORR pixels for {branch}")
+        orr_median = float(np.median(nadh_intensity[supported] / fad_intensity[supported]))
+        require(math.isclose(orr_median, expected["orr_pixel_median"], rel_tol=2e-6),
+                f"Pixelwise NAD(P)H/FAD ORR changed for {branch}: {orr_median}")
+        branch_summary["pixelwise_orr"] = {
+            "formula": "NAD(P)H I_Sum / FAD I_Sum", "median": orr_median,
+            "scope": "full input grid; not a segmented-cell measurement",
+        }
         report["branches"][branch] = branch_summary
 
     print(json.dumps(report, indent=2, sort_keys=True))

@@ -311,12 +311,14 @@ classdef testSegmentationFallback < matlab.unittest.TestCase
             testCase.verifyFalse(row.MitoNetworkHasEdges);
             testCase.verifyEqual(row.MitoNetworkInvalidReason, ...
                 "mitochondrial_segmentation_unavailable");
-            testCase.verifyTrue(isnan(row.RedoxRatio_Mito_Perinuclear));
-            testCase.verifyTrue(isnan(row.RedoxRatio_Perinuclear));
+            testCase.verifyFalse(isfield(row, 'RedoxRatio_Mito_Perinuclear'));
+            testCase.verifyFalse(isfield(row, 'RedoxRatio_Perinuclear'));
+            testCase.verifyTrue(isnan(row.NADH_Mito_Perinuclear_lifetime_ns));
+            testCase.verifyTrue(isnan(row.NADH_Perinuclear_lifetime_ns));
             testCase.verifyTrue(isnan(row.ZonalPerinuclearPixelCount));
             testCase.verifyFalse(row.ZonalHasPerinuclearSupport);
             testCase.verifyFalse(row.ZonalHasNonOverlappingPairedSupport);
-            testCase.verifyTrue(isnan(row.RedoxRatio_Cyto), ...
+            testCase.verifyTrue(isnan(row.NADHMetabolicIndex_Cyto), ...
                 'Cyto-suffixed metrics must be NaN (not 0) when no cytoplasm data exists.');
             % CellArea_um2 does not depend on mito/nucleus - must still be
             % a real, non-NaN measurement.
@@ -350,7 +352,8 @@ classdef testSegmentationFallback < matlab.unittest.TestCase
             testCase.verifyTrue(row.MitoNetworkHasEdges);
             testCase.verifyTrue(isfield(row, 'MitoFragmentCount'));
             testCase.verifyTrue(isfield(row, 'MitoNetworkLength_legacy_um'));
-            testCase.verifyFalse(isnan(row.RedoxRatio_Cyto));
+            testCase.verifyFalse(isfield(row, 'RedoxRatio_Cyto'));
+            testCase.verifyFalse(isnan(row.NADHMetabolicIndex_Cyto));
         end
 
         %% validateConfiguration - new fields
@@ -523,7 +526,7 @@ function wholeImageFormulas = makeWholeImageFormulas(nadh, fad)
 % note) - tests that call COMPUTEHIGHRESMETRICS directly must supply the
 % same struct shape.
 wholeImageFormulas = struct();
-wholeImageFormulas.ORR = nadh.iSum ./ (nadh.iSum + fad.iSum + eps);
+wholeImageFormulas.ORR = nadh.iSum ./ fad.iSum;
 wholeImageFormulas.NADH_MetInd = nadh.aRel0 ./ (nadh.aRel1 + eps);
 wholeImageFormulas.FLIRR = nadh.aRel1 ./ (fad.aRel0 + eps);
 end
