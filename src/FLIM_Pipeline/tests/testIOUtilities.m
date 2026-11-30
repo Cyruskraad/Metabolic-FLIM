@@ -331,7 +331,7 @@ classdef testIOUtilities < matlab.unittest.TestCase
         function testDeclaredOrrConventionCannotDisagreeWithImplementation(testCase)
             config = getDefaultConfig();
             config.datasetRoot = tempdir;
-            config.qc.declaredOrrConvention = 'FAD/(NADH+FAD)';
+            config.qc.declaredOrrConvention = 'NADH/(NADH+FAD)';
             testCase.verifyError(@() validateConfiguration(config), ...
                 'validateConfiguration:OrrConventionMismatch');
         end

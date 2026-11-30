@@ -19,9 +19,10 @@ function evalReport = evaluatePipelineOutput(runOutputDir, pipelineOutputDir)
 %   fractions - not just "did it run without crashing."
 %
 %   CHECKS COMPUTED
-%     - ORR effect: NADH_iSum/(NADH_iSum+FAD_iSum)-type metric
-%       ('ORR' for lowres, 'RedoxRatio_Cyto' for highres) - target vs
-%       observed Control/Treated group means, Welch t-test, Cohen's d.
+%     - ORR effect: NADH_iSum/FAD_iSum. Low-res uses the exported cell
+%       values; high-res checks the shared input map over programmed cell
+%       interiors (no nuclei are simulated), not an exported compartment
+%       endpoint. Older synthetic datasets without mask files are skipped.
 %     - NADH free/bound amplitude ratio effect: 'NADH_MetInd' (lowres) /
 %       'NADHMetabolicIndex_Cyto' (highres) - same treatment, with an
 %       EXACT target computed from config.effect's free-fraction
@@ -80,8 +81,12 @@ switch branch
         [miLabels, miValues]   = flattenLowResColumn(mainTable, 'NADH_MetInd');
         [omiLabels, omiValues] = flattenLowResColumn(mainTable, 'OMI_Index'); %#ok<ASGLU>
 
-        checks(end+1) = compareEffect('ORR', 'effect', orrLabels, orrValues, labelToCondition, ...
-            config.effect.baselineOrr, config.effect.baselineOrr + config.effect.orrShift);
+        if hasCurrentOrrConvention(config.effect) && ~ismember('ORR_0', mainTable.Properties.VariableNames)
+            checks(end+1) = compareEffect('ORR', 'effect', orrLabels, orrValues, labelToCondition, ...
+                config.effect.baselineOrr, config.effect.baselineOrr + config.effect.orrShift);
+        else
+            checks(end+1) = historicalOrrSkip(labelToCondition);
+        end
 
         targetMiControl = freeFracToRatio(config.effect.nadhBaselineFreeFraction);
         targetMiTreated = freeFracToRatio(config.effect.nadhBaselineFreeFraction + config.effect.nadhFreeFractionShift);
@@ -107,8 +112,7 @@ switch branch
 
         cellLabels = cellstr(string(cellTable.ImageLabel));
 
-        checks(end+1) = compareEffect('RedoxRatio_Cyto', 'effect', cellLabels, cellTable.RedoxRatio_Cyto, ...
-            labelToCondition, config.effect.baselineOrr, config.effect.baselineOrr + config.effect.orrShift);
+        checks(end+1) = programmedOrrCheck(runOutputDir, samples, labelToCondition, config.effect);
 
         targetMiControl = freeFracToRatio(config.effect.nadhBaselineFreeFraction);
         targetMiTreated = freeFracToRatio(config.effect.nadhBaselineFreeFraction + config.effect.nadhFreeFractionShift);
@@ -148,6 +152,60 @@ function ratio = freeFracToRatio(freeFraction)
 % simulateChannelParameters.m uses to turn a target free fraction into an
 % amplitude ratio (NADH convention: aRel0 = free, aRel1 = bound).
 ratio = freeFraction / (1 - freeFraction);
+end
+
+%% ==========================================================================
+function current = hasCurrentOrrConvention(effect)
+current = isfield(effect, 'orrConvention') && strcmp(effect.orrConvention, 'NAD(P)H/FAD');
+end
+
+function check = historicalOrrSkip(labelToCondition)
+check = compareEffect('ORR', 'effect', {}, [], labelToCondition, NaN, NaN);
+check.notes = ['Historical synthetic ORR targets or output fields use a different convention; ', ...
+               'regenerate synthetic data and output before evaluating the current ratio.'];
+end
+
+%% ==========================================================================
+function check = programmedOrrCheck(runOutputDir, samples, labelToCondition, effect)
+% Verify the shared map directly against N/F on known synthetic interiors;
+% the generator does not model nuclei or retain pipeline-predicted masks.
+labels = {};
+values = [];
+targetControl = effect.baselineOrr;
+targetTreated = effect.baselineOrr + effect.orrShift;
+if ~hasCurrentOrrConvention(effect)
+    check = historicalOrrSkip(labelToCondition);
+    return;
+end
+if ~isfield(samples, 'cellMaskRelativePath') || ...
+        any(arrayfun(@(s) ~isfile(fullfile(runOutputDir, s.cellMaskRelativePath)), samples))
+    check = compareEffect('ORR_programmed_cell_mask', 'programmed_input', labels, values, ...
+        labelToCondition, targetControl, targetTreated);
+    check.notes = 'Historical synthetic run has no saved programmed cell masks; direct ORR map check skipped.';
+    return;
+end
+for i = 1:numel(samples)
+    label = samples(i).label;
+    nadh = loadChannelImages(fullfile(runOutputDir, 'RawData', 'NADH', label), 'highres');
+    fad = loadChannelImages(fullfile(runOutputDir, 'RawData', 'FAD', label), 'highres');
+    mask = double(imread(fullfile(runOutputDir, samples(i).cellMaskRelativePath)));
+    maps = computeMetabolicFormulaImages(nadh, fad);
+    valid = mask > 0 & isfinite(nadh.iSum) & isfinite(fad.iSum) & fad.iSum > 0;
+    expected = double(nadh.iSum(valid)) ./ double(fad.iSum(valid));
+    observed = double(maps.ORR(valid));
+    if ~isequaln(observed, expected)
+        error('evaluatePipelineOutput:OrrMapMismatch', 'ORR map differs from pixelwise NAD(P)H/FAD.');
+    end
+    ids = unique(mask(valid));
+    for k = reshape(ids, 1, [])
+        cellValues = maps.ORR(mask == k & valid);
+        values(end + 1) = mean(cellValues); %#ok<AGROW>
+        labels{end + 1} = label; %#ok<AGROW>
+    end
+end
+check = compareEffect('ORR_programmed_cell_mask', 'programmed_input', labels, values, ...
+    labelToCondition, targetControl, targetTreated);
+check.notes = ['Shared input ORR map on programmed cell interiors (no simulated nuclei); ', check.notes];
 end
 
 %% ==========================================================================
@@ -258,7 +316,7 @@ if abs(observedMean - 1) < 0.05
     check.notes = 'mean(OMI_Index) is close to 1, as guaranteed by its per-image normalization.';
 else
     check.verdict = 'FAIL';
-    check.notes = 'mean(OMI_Index) deviates from 1 by more than expected - check ORR_0/TauAvAmp columns for NaN/Inf contamination.';
+    check.notes = 'mean(OMI_Index) deviates from 1 by more than expected - check ORR/TauAvAmp columns for NaN/Inf contamination.';
 end
 end
 

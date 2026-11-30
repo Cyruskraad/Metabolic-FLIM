@@ -63,10 +63,8 @@ function metricsRow = computeLowResMetrics(nadh, fad, segResult, config) %#ok<IN
 %   an image with no valid segmented cells is a normal input), except
 %   CellIDs which is a 1xN cellstr:
 %
-%       ORR_0           - nadh.iSum ./ fad.iSum. Unbounded
-%                          NADH:FAD intensity ratio.
-%       ORR             - nadh.iSum ./ (nadh.iSum + fad.iSum).
-%                          Bounded optical redox ratio.
+%       ORR             - nadh.iSum ./ fad.iSum, an unbounded fitted
+%                          NAD(P)H-to-flavin intensity ratio.
 %       NADH_MetInd     - nadh.aRel0 ./ nadh.aRel1. Free/bound
 %                          NADH amplitude ratio.
 %       FLIRR1          - nadh.aRel1 ./ fad.aRel0.
@@ -101,7 +99,7 @@ function metricsRow = computeLowResMetrics(nadh, fad, segResult, config) %#ok<IN
 %                          explicitly skip 'CellIDs' by name (fix for a
 %                          confirmed original bug where a CellIDs-like
 %                          column was accidentally averaged into NaN).
-%       OMI_Index       - CALCULATEOMIINDEX(metricsRow.ORR_0,
+%       OMI_Index       - CALCULATEOMIINDEX(metricsRow.ORR,
 %                          metricsRow.TauAvAmp_NADH,
 %                          metricsRow.TauAvAmp_FAD); per-image-normalized
 %                          Optical Metabolic Imaging index (see
@@ -114,7 +112,7 @@ function metricsRow = computeLowResMetrics(nadh, fad, segResult, config) %#ok<IN
 %   image over that cell's pixels, exactly matching the original script's
 %   FColor/processAndSaveImage extraction.
 %
-%   Units: ORR/ORR_0/NADH_MetInd/FLIRR1/FLIRR2/OMI_Index are dimensionless
+%   Units: ORR/NADH_MetInd/FLIRR1/FLIRR2/OMI_Index are dimensionless
 %   ratios; TauAvInt_*/TauAvAmp_*/*_t_free/*_t_bound are lifetimes in the
 %   same units as the source TIFFs (typically nanoseconds); *_a_free/
 %   *_a_bound are dimensionless relative amplitudes; *_X2 is a
@@ -144,11 +142,8 @@ fadARel1 = double(fad.aRel1);
 % units after they were accidentally omitted by the refactor.
 metricsRow.NADH_Intensity_au = extractPerCellMean(labeledMask, nadhISum);
 metricsRow.FAD_Intensity_au = extractPerCellMean(labeledMask, fadISum);
-metricsRow.ORR_0 = extractPerCellMean(labeledMask, ...
-    safeRatio(nadhISum, fadISum));
-
 metricsRow.ORR = extractPerCellMean(labeledMask, ...
-    safeRatio(nadhISum, nadhISum + fadISum));
+    safeRatio(nadhISum, fadISum));
 
 %% Amplitude ratios
 metricsRow.NADH_MetInd = extractPerCellMean(labeledMask, ...
@@ -220,7 +215,7 @@ else
 end
 
 %% Derived composite index (per-image normalized - see CALCULATEOMIINDEX)
-metricsRow.OMI_Index = calculateOMIIndex(metricsRow.ORR_0, ...
+metricsRow.OMI_Index = calculateOMIIndex(metricsRow.ORR, ...
     metricsRow.TauAvAmp_NADH, metricsRow.TauAvAmp_FAD);
 % Explicit semantic alias. OMI_Index is retained as the historical output
 % contract; this name prevents accidental interpretation as a globally or

@@ -86,9 +86,16 @@ targetOrr = effectConfig.baselineOrr;
 if strcmpi(conditionLabel, 'Treated')
     targetOrr = targetOrr + effectConfig.orrShift;
 end
-% Equal-mean-events assumption between channels -> the I_Sum gain ratio
-% that reproduces the target ORR = NADH_iSum / (NADH_iSum + FAD_iSum).
-fadGainRelativeToNadh = (1 - targetOrr) / targetOrr;
+if ~isfield(effectConfig, 'orrConvention') || ~strcmp(effectConfig.orrConvention, 'NAD(P)H/FAD')
+    error('simulateChannelParameters:OrrConventionMismatch', ...
+        'Synthetic ORR targets must declare NAD(P)H/FAD; historical targets are not relabeled.');
+end
+% Equal-mean-events assumption between channels: choose the gain ratio for
+% the target ORR = NADH_iSum / FAD_iSum. The target is not bounded by one.
+if ~isscalar(targetOrr) || ~isfinite(targetOrr) || targetOrr <= 0
+    error('simulateChannelParameters:InvalidOrrTarget', 'The ORR target must be positive and finite.');
+end
+fadGainRelativeToNadh = 1 / targetOrr;
 if isNadh
     isumGain = 1.0;
 else

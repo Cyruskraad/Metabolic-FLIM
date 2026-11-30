@@ -79,10 +79,9 @@ classdef testCoreCalculations < matlab.unittest.TestCase
 
             metrics = computeLowResMetrics(nadh, fad, segResult, getDefaultConfig());
 
-            testCase.verifyTrue(all(isnan(metrics.ORR_0(1:2))));
-            testCase.verifyEqual(metrics.ORR_0(3:4), [0, 1], 'AbsTol', 1e-12);
-            testCase.verifyTrue(isnan(metrics.ORR(1)));
-            testCase.verifyEqual(metrics.ORR(2:4), [1, 0, 0.5], 'AbsTol', 1e-12);
+            testCase.verifyFalse(isfield(metrics, 'ORR_0'));
+            testCase.verifyTrue(all(isnan(metrics.ORR(1:2))));
+            testCase.verifyEqual(metrics.ORR(3:4), [0, 1], 'AbsTol', 1e-12);
             testCase.verifyTrue(all(isnan(metrics.NADH_MetInd(1:2))));
             testCase.verifyEqual(metrics.NADH_MetInd(3:4), [0, 1], 'AbsTol', 1e-12);
             testCase.verifyEqual(metrics.FLIRR1(1), 0, 'AbsTol', 1e-12);
@@ -102,8 +101,8 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             formulas = computeMetabolicFormulaImages(nadh, fad);
 
             testCase.verifyTrue(isnan(formulas.ORR(1, 1)));
-            testCase.verifyEqual(formulas.ORR(1, 2), 1, 'AbsTol', 1e-12);
-            testCase.verifyEqual(formulas.ORR(2, :), [0, 0.5], 'AbsTol', 1e-12);
+            testCase.verifyTrue(isnan(formulas.ORR(1, 2)));
+            testCase.verifyEqual(formulas.ORR(2, :), [0, 1], 'AbsTol', 1e-12);
             testCase.verifyTrue(isnan(formulas.NADH_MetInd(1, 1)));
             testCase.verifyTrue(isnan(formulas.NADH_MetInd(1, 2)));
             testCase.verifyEqual(formulas.NADH_MetInd(2, :), [0, 1], 'AbsTol', 1e-12);
@@ -112,14 +111,27 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             testCase.verifyEqual(formulas.FLIRR(2, :), [1, 1], 'AbsTol', 1e-12);
         end
 
+        function testHistoricalComparisonMapsOrr0ToCurrentOrr(testCase)
+            original = table({{'c1', 'c2'}}, {[2, 3]}, {[.66, .75]}, ...
+                'VariableNames', {'CellIDs', 'ORR_0', 'ORR'}, 'RowNames', {'field'});
+            candidate = table({{'c1', 'c2'}}, {[2, 3]}, ...
+                'VariableNames', {'CellIDs', 'ORR'}, 'RowNames', {'field'});
+            report = compareLowResHistoricalResults(original, candidate);
+            comparisons = report.metricComparisons;
+            selected = comparisons.OriginalVariable == "ORR_0" & comparisons.RefVariable == "ORR";
+            testCase.verifyEqual(sum(selected), 1);
+            testCase.verifyEqual(comparisons.NPairs(selected), 2);
+            testCase.verifyEqual(comparisons.MeanAbsoluteError(selected), 0, 'AbsTol', 1e-12);
+            testCase.verifyFalse(any(comparisons.OriginalVariable == "ORR" & comparisons.RefVariable == "ORR"));
+        end
+
         function testRatioFormulasDoNotSaturateIntegerTiffValues(testCase)
-            % uint16 addition saturates at 65535 in MATLAB. A 50,000 +
-            % 50,000 intensity pair therefore detects whether the code
-            % converts to double before forming the ORR denominator.
+            % Large integer inputs must produce the same unbounded ratio
+            % without integer arithmetic or the previous bounded formula.
             nadh = struct('iSum', uint16(50000), 'aRel0', uint16(1), 'aRel1', uint16(1));
             fad = struct('iSum', uint16(50000), 'aRel0', uint16(1), 'aRel1', uint16(1));
             formulas = computeMetabolicFormulaImages(nadh, fad);
-            testCase.verifyEqual(formulas.ORR, 0.5, 'AbsTol', 1e-12);
+            testCase.verifyEqual(formulas.ORR, 1, 'AbsTol', 1e-12);
 
             fields = {'events', 'iSum', 'aRel0', 'aRel1', 'tau1', 'tau2', ...
                 'tauAvInt', 'tauAvAmp', 'xi2'};
@@ -134,7 +146,7 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             segResult = struct('labeledMask', 1, 'numCells', 1, 'areas_px', 1, ...
                 'eccentricity', 0, 'circularity', 1, 'cellIDs', {{'c1'}});
             metrics = computeLowResMetrics(nadh, fad, segResult, getDefaultConfig());
-            testCase.verifyEqual(metrics.ORR, 0.5, 'AbsTol', 1e-12);
+            testCase.verifyEqual(metrics.ORR, 1, 'AbsTol', 1e-12);
         end
 
         function testAnalyzeZonalMetabolismReportsSupportAndValidRatio(testCase)
@@ -160,12 +172,11 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             fadIntensity = nadhIntensity;
             nadhLifetime = nadhIntensity;
             fadLifetime = nadhIntensity;
-            orr = 0.5 * ones(sz);
             metabolicIndex = ones(sz);
             flirr = ones(sz);
 
             stats = analyzeZonalMetabolism(nadhIntensity, nadhLifetime, fadIntensity, ...
-                orr, metabolicIndex, flirr, fadLifetime, cellMask, nucleiMask, 1, config);
+                metabolicIndex, flirr, fadLifetime, cellMask, nucleiMask, 1, config);
 
             testCase.verifyGreaterThan(stats.perinuclearPixelCount, 0);
             testCase.verifyGreaterThan(stats.peripheralPixelCount, 0);
@@ -174,6 +185,8 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             testCase.verifyTrue(stats.hasPeripheralSupport);
             testCase.verifyTrue(stats.hasNonOverlappingPairedSupport);
             testCase.verifyEqual(stats.NADHRatio, 2, 'AbsTol', 1e-12);
+            testCase.verifyFalse(isfield(stats, 'perinuclearORR'));
+            testCase.verifyFalse(isfield(stats, 'redoxRatioZonalIndex'));
         end
 
         function testAnalyzeZonalMetabolismMarksEmptyZonesMissing(testCase)
@@ -189,7 +202,7 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             config.highRes.peripheralZoneWidth_um = 1;
             image = 2 * ones(sz);
 
-            stats = analyzeZonalMetabolism(image, image, image, image, image, ...
+            stats = analyzeZonalMetabolism(image, image, image, image, ...
                 image, image, cellMask, nucleiMask, 1, config);
 
             testCase.verifyEqual(stats.perinuclearPixelCount, 0);
@@ -454,8 +467,8 @@ classdef testCoreCalculations < matlab.unittest.TestCase
 
             % nadh.iSum = 2 everywhere, fad.iSum = 2.5 everywhere (constant
             % images), so every per-cell mean must equal the constant value.
-            testCase.verifyEqual(metricsRow.ORR_0, [2/(2.5+eps), 2/(2.5+eps)], 'AbsTol', 1e-6);
-            testCase.verifyEqual(numel(metricsRow.ORR_0), 2);
+            testCase.verifyEqual(metricsRow.ORR, [2/2.5, 2/2.5], 'AbsTol', 1e-6);
+            testCase.verifyEqual(numel(metricsRow.ORR), 2);
             testCase.verifyEqual(metricsRow.CellNumber, 2);
             testCase.verifyEqual(metricsRow.CellIDs, {'test_cell1', 'test_cell2'});
         end
@@ -473,7 +486,7 @@ classdef testCoreCalculations < matlab.unittest.TestCase
             config = getDefaultConfig();
 
             metricsRow = computeLowResMetrics(nadh, fad, segResult, config);
-            testCase.verifyEmpty(metricsRow.ORR_0);
+            testCase.verifyEmpty(metricsRow.ORR);
             testCase.verifyEqual(metricsRow.CellNumber, 0);
         end
 

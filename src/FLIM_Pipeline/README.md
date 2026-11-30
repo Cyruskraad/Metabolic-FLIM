@@ -74,6 +74,36 @@ That parity check exercises the `.m` scale-routing, ratio, fitted-map, and
 lifetime-conversion functions on both sample acquisitions. It is a GNU Octave
 check, not a MATLAB execution of the complete segmentation pipeline.
 
+## ORR convention and historical migration
+
+This candidate reports **ORR = NAD(P)H fitted intensity / FAD fitted
+intensity**. The low-resolution per-cell value is the mean of the supported
+pixelwise ratios inside that cell, not the ratio of two cell-mean intensities.
+Zero or nonfinite FAD denominators are missing. The OMI calculation uses this
+same per-cell ratio and retains its previous within-image normalization.
+
+In the frozen August manuscript run, this same numerical endpoint was named
+`ORR_0`; the historical field named `ORR` was the distinct bounded
+NAD(P)H/(NAD(P)H + FAD) fraction. The historical comparator therefore maps
+**historical `ORR_0` → current `ORR`**, and does not compare the historical
+bounded `ORR` with the current endpoint. Historical files and their labels are
+not rewritten. Bounded high-resolution and zonal redox derivatives are retired
+from this candidate, rather than silently reassigned the new formula. Other
+compartment, lifetime, NMI and FLIRR measurements are retained.
+Custom metric panels and downstream scripts that name retired fields must be
+updated; they are not automatically mapped to a different calculation.
+
+The `*_ORR.tiff` QC view uses a per-field finite-cell display range recorded
+in `*_ORR_display.json`; its colors are qualitative and not cross-field
+calibrated. The overlay renderer may additionally clip display outliers, but
+the numerical ORR data are not clipped.
+
+The manuscript's primary BH-adjusted q-values remain those from its original
+296 registered comparisons. A new run of this candidate has fewer exported
+high-resolution redox fields and can therefore define different multiple-test
+families; it must not be presented as a reproduction of those q-values without
+the original family definition. No full-study recalculation is claimed here.
+
 ### Run the low-resolution example
 
 Cellpose is the strict default for this branch

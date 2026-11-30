@@ -61,7 +61,7 @@ config.numReplicatesPerCondition = 8;
 %% --- Designed biological effect (Control vs Treated) ----------------------
 % Arbitrary, FIXED, and fully documented validation choices - not a
 % biological claim. baselineOrr/orrShift move the pipeline's ORR
-% (NADH_iSum/(NADH_iSum+FAD_iSum)); nadhFreeFractionShift/
+% (NADH_iSum/FAD_iSum); nadhFreeFractionShift/
 % fadFreeFractionShift move NADH_MetInd (NADH_aRel0/NADH_aRel1) and the
 % analogous FAD ratio. Every one of these is recorded verbatim in the
 % generated dataset's ground_truth.json/DOCUMENTATION.md so a downstream
@@ -74,6 +74,7 @@ config.numReplicatesPerCondition = 8;
 % predicted NADH_MetInd/FAD ratio target from config alone, for a real
 % quantitative (not just directional) comparison against pipeline output.
 config.effect = struct( ...
+    'orrConvention',              'NAD(P)H/FAD', ...
     'baselineOrr',                0.45, ...
     'orrShift',                    0.06, ...
     'nadhBaselineFreeFraction',    0.60, ...

@@ -903,19 +903,33 @@ if segResult.numCells == 0
     return;
 end
 
-% ORR pseudocolor map. Formula and display range [0.7, 1] preserved
-% exactly from the original script (ORR = NADH I_Sum / (NADH+FAD I_Sum);
-% DispR row for 'ORR'); background intensity = NADH+FAD Events, matching
-% the original's S_Ev = NADH{1}+FAD{1} used as the background for this
-% exact metric's overlay.
-orrImage = safeRatio(double(nadh.iSum), double(nadh.iSum) + double(fad.iSum));
-backgroundIntensity = nadh.events + fad.events;
-orrRgb = generatePseudocolorOverlay(orrImage, backgroundIntensity, segResult.labeledMask, [0.7, 1]);
-% im2uint8: standard conversion for writing a [0,1]-range double/single
-% image as a normal 8-bit TIFF (matches the original script's actual
-% output precision, which was always a rasterized figure render, not a
-% raw float array).
-imwrite(im2uint8(orrRgb), fullfile(sampleDir, [sanitizedLabel, '_ORR.tiff']));
+% ORR is the unbounded fitted NAD(P)H/FAD ratio. The qualitative view uses
+% a per-field finite-cell range, recorded next to the image; it must not be
+% compared as though colors have a shared calibration across acquisitions.
+orrImage = safeRatio(double(nadh.iSum), double(fad.iSum));
+orrRange = resolveOrrDisplayRange(orrImage, segResult.labeledMask);
+if isempty(orrRange)
+    warning('run_flim_analysis:NoOrrDisplaySupport', ...
+        'No finite cell pixels for the ORR visualization: %s', label);
+else
+    backgroundIntensity = double(nadh.events) + double(fad.events);
+    orrRgb = generatePseudocolorOverlay(orrImage, backgroundIntensity, segResult.labeledMask, orrRange);
+    % The image is an 8-bit rendered overlay, not a raw quantitative map.
+    imwrite(im2uint8(orrRgb), fullfile(sampleDir, [sanitizedLabel, '_ORR.tiff']));
+    displayMetadata = struct('metric', 'ORR', 'formula', 'NAD(P)H I_Sum / FAD I_Sum', ...
+        'range', orrRange, 'rangeBasis', 'finite fitted values in segmented cells', ...
+        'scope', 'qualitative per-field display; overlay also clips to cell-mean +/- 2 SD');
+    fid = fopen(fullfile(sampleDir, [sanitizedLabel, '_ORR_display.json']), 'w');
+    if fid < 0
+        error('run_flim_analysis:OrrDisplayMetadataWriteFailed', 'Cannot write ORR display metadata.');
+    end
+    cleanup = onCleanup(@() fclose(fid));
+    encodedMetadata = jsonencode(displayMetadata);
+    if fwrite(fid, encodedMetadata, 'char') ~= numel(encodedMetadata)
+        error('run_flim_analysis:OrrDisplayMetadataWriteFailed', 'Incomplete ORR display metadata write.');
+    end
+    clear cleanup;
+end
 
 % OMI-index overlay (real NADH/FAD intensity background - never fabricated).
 omiFig = generateOMIOverlay(segResult.labeledMask, metricsRow.OMI_Index, ...

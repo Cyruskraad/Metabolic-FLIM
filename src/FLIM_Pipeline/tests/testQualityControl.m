@@ -180,7 +180,7 @@ classdef testQualityControl < matlab.unittest.TestCase
         %% --- 4. Compliance-summary content check --------------------------
         function testComplianceSummaryContainsDeclaredConventionAndQcNumbers(testCase)
             config = getDefaultConfig();
-            config.qc.declaredOrrConvention = 'NADH/(NADH+FAD)';
+            config.qc.declaredOrrConvention = 'NAD(P)H/FAD';
 
             qcSummary = struct();
             qcSummary.xi2DataAvailable = true;
@@ -193,7 +193,7 @@ classdef testQualityControl < matlab.unittest.TestCase
             lines = generateMethodsComplianceSummary(config, 'highres', qcSummary);
             joined = strjoin(lines, ' ');
 
-            testCase.verifyTrue(contains(joined, 'NADH/(NADH+FAD)'));
+            testCase.verifyTrue(contains(joined, 'NAD(P)H/FAD'));
             testCase.verifyTrue(contains(joined, '10 cell'));
             testCase.verifyTrue(contains(joined, '2 (20.0%)'));
             testCase.verifyTrue(contains(joined, '1 (10.0%)'));

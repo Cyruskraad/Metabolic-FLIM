@@ -35,12 +35,57 @@ load('input.mat');
 dataset = discoverDataset(fullfile(root, 'examples', 'private_figure_example_dataset', folder));
 assert(numel(dataset.labels) == 1 && strcmp(dataset.labels{1}, sample_label));
 config = getDefaultConfig();
+assert(strcmp(config.qc.declaredOrrConvention, 'NAD(P)H/FAD'));
 modeInfo = detectResolutionMode(pixel_size_um, 'ThresholdUm', config.resolutionModeThresholdUm);
 assert(strcmp(modeInfo.mode, expected_mode));
 assert(strcmp(modeInfo.source, 'pixel-size-threshold'));
 maps = computeMetabolicFormulaImages(nadh, fad);
-maps.ORR0 = safeRatio(nadh.iSum, fad.iSum);
+assert(~isfield(maps, 'ORR_0'));
 maps.FLIRR2 = safeRatio(nadh.aRel1, fad.aRel1);
+% Programmed cytoplasm: check the shared map against independently defined
+% pixelwise N/F ratios and verify that increasing NADH increases the ratio.
+probeN = struct('iSum', [4, 2, 6; 6, 0, 8], 'aRel0', ones(2, 3), 'aRel1', ones(2, 3));
+probeF = struct('iSum', [2, 1, 3; 3, 2, 4], 'aRel0', ones(2, 3));
+cellMask = logical([1, 1, 1; 1, 1, 0]);
+nucleusMask = logical([0, 1, 0; 0, 0, 0]);
+cytoplasmMask = cellMask & ~nucleusMask;
+probe = computeMetabolicFormulaImages(probeN, probeF);
+expectedProbe = [2, 2, 2; 2, 0, 2];
+assert(isequal(probe.ORR(cytoplasmMask), expectedProbe(cytoplasmMask)));
+probeN.iSum(cytoplasmMask) = probeN.iSum(cytoplasmMask) + 2;
+shifted = computeMetabolicFormulaImages(probeN, probeF);
+assert(all(shifted.ORR(cytoplasmMask) > probe.ORR(cytoplasmMask)));
+% Test the actual low-res per-cell export and OMI inputs on a tiny mask.
+fields = {'events', 'iSum', 'aRel0', 'aRel1', 'tau1', 'tau2', 'tauAvInt', 'tauAvAmp', 'xi2'};
+lowN = struct(); lowF = struct();
+for k = 1:numel(fields)
+    lowN.(fields{k}) = ones(2, 2); lowF.(fields{k}) = ones(2, 2);
+end
+lowN.iSum = [2, 8; 4, 0]; lowF.iSum = [1, 2; 2, 4];
+lowN.tauAvAmp = [1, 2; 3, 4]; lowF.tauAvAmp = [0.5, 0.5; 1, 1];
+seg = struct('labeledMask', [1, 1; 2, 2], 'numCells', 2, 'areas_px', [2, 2], ...
+    'eccentricity', [0, 0], 'circularity', [1, 1], 'cellIDs', {{'c1', 'c2'}});
+metrics = computeLowResMetrics(lowN, lowF, seg, config);
+assert(isequal(metrics.ORR, [3, 1]));
+assert(~isfield(metrics, 'ORR_0'));
+legacy_omi = calculateOMIIndex([3, 1], [1.5, 3.5], [0.5, 1]);
+assert(isequaln(metrics.OMI_Index, legacy_omi));
+% Exercise actual zonal functions with a tiny programmed mask and confirm
+% the historical bounded derivatives are absent, while other metrics remain.
+tinyCell = logical([1, 1, 1; 0, 1, 1]);
+tinyNucleus = logical([0, 1, 0; 0, 0, 0]);
+tinyMito = logical([1, 0, 1; 0, 1, 0]);
+zonal = analyzeZonalMetabolism(probeN.iSum, ones(2, 3), probeF.iSum, ...
+    ones(2, 3), ones(2, 3), ones(2, 3), tinyCell, tinyNucleus, 1, config);
+assert(~isfield(zonal, 'perinuclearORR') && ~isfield(zonal, 'redoxRatioZonalIndex'));
+assert(isfield(zonal, 'NADHLifetimeRatio') && isfield(zonal, 'FLIRRRatio'));
+mito = analyzeMitoZonalDistribution(probeN.iSum, ones(2, 3), probeF.iSum, ...
+    ones(2, 3), tinyMito, tinyCell, tinyNucleus, 1, config);
+assert(~isfield(mito, 'RedoxRatio_Mito_Perinuclear'));
+assert(isfield(mito, 'NADH_Mito_Peripheral_lifetime_ns'));
+assert(isequal(resolveOrrDisplayRange([0, 2; 5, NaN], true(2, 2)), [0, 5]));
+assert(isequal(resolveOrrDisplayRange([2, 2], [1, 1]), [1.5, 2.5]));
+assert(isempty(resolveOrrDisplayRange([NaN, 2], [1, 0])));
 names = {'tau1', 'tau2', 'tauAvInt', 'tauAvAmp'};
 for i = 1:numel(names)
     key = names{i};
@@ -61,6 +106,33 @@ catch err
     assert(strcmp(err.identifier, 'convertLifetimeImageToNanoseconds:AmbiguousAutoUnit'));
 end
 save('-mat7-binary', 'output.mat', '-struct', 'maps');
+"""
+
+# Octave may lack the MATLAB Image Processing Toolbox. This tiny test-only
+# adapter supplies centroids for the two programmed cells; ORR and OMI are
+# still calculated by the shipped MATLAB functions without replacement.
+REGIONPROPS_STUB = r"""
+function result = regionprops(labels, property)
+assert(strcmp(property, 'Centroid'));
+ids = unique(labels(:)); ids(ids == 0) = [];
+result = repmat(struct('Centroid', []), numel(ids), 1);
+for i = 1:numel(ids)
+    [y, x] = find(labels == ids(i));
+    result(i).Centroid = [mean(x), mean(y)];
+end
+end
+"""
+
+# Exact Euclidean distance on a tiny fixture, used only to exercise the
+# unchanged region geometry when Octave lacks Image Processing Toolbox.
+BWDIST_STUB = r"""
+function out = bwdist(mask)
+[yy, xx] = ndgrid(1:size(mask, 1), 1:size(mask, 2));
+[y, x] = find(mask); out = inf(size(mask));
+for k = 1:numel(y)
+    out = min(out, sqrt((yy - y(k)).^2 + (xx - x(k)).^2));
+end
+end
 """
 
 
@@ -111,10 +183,9 @@ def verify(pipeline):
             raise ValueError(f"Expected 18 maps for {run}, found {len(batch)}")
         n, f, pitch = read_acquisition(sample, batch)
         expected = {
-            "ORR": reference_ratio(n["iSum"], n["iSum"] + f["iSum"]),
+            "ORR": reference_ratio(n["iSum"], f["iSum"]),
             "NADH_MetInd": reference_ratio(n["aRel0"], n["aRel1"]),
             "FLIRR": reference_ratio(n["aRel1"], f["aRel0"]),
-            "ORR0": reference_ratio(n["iSum"], f["iSum"]),
             "FLIRR2": reference_ratio(n["aRel1"], f["aRel1"]),
         }
         for prefix, channel in (("N", n), ("F", f)):
@@ -134,6 +205,8 @@ def verify(pipeline):
                 },
             )
             (work / "verify.m").write_text(OCTAVE_DRIVER)
+            (work / "regionprops.m").write_text(REGIONPROPS_STUB)
+            (work / "bwdist.m").write_text(BWDIST_STUB)
             subprocess.run(
                 [octave, "--no-init-file", "--quiet", "verify.m"],
                 cwd=work,
