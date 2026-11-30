@@ -210,7 +210,7 @@ config.highRes = struct( ...
 
 %% --- Grouping / experimental design --------------------------------------
 % Controls how sample labels (e.g. "Ctrl-PD1-50%-00h_1",
-% "PBM-PD2-90%-808nm-17h_1") are parsed into experimental groups.
+% "PBM-PD2-90%-808nm-18h_1") are parsed into experimental groups.
 % controlKeyword/treatmentKeyword accept a cellstr of synonyms, matched
 % case-insensitively as a TOKEN PREFIX by groupSamplesByCondition.m.
 % Synonyms are needed because low-res labels use "Ctrl" while high-res

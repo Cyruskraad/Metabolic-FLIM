@@ -83,12 +83,12 @@ classdef testStatisticsOrchestration < matlab.unittest.TestCase
         end
 
         function testUnmatchedControlIsReportedNotSilentlyDropped(testCase)
-            groupRowNames = {'Ctrl-50%-00h', 'PBM-50%-00h', 'Ctrl-90%-17h'};
+            groupRowNames = {'Ctrl-50%-00h', 'PBM-50%-00h', 'Ctrl-90%-18h'};
             config = getDefaultConfig();
             [pairs, unpaired] = findComparisonPairs(groupRowNames, config);
 
             testCase.verifyEqual(numel(pairs), 1);
-            testCase.verifyEqual(unpaired, {'Ctrl-90%-17h'});
+            testCase.verifyEqual(unpaired, {'Ctrl-90%-18h'});
         end
 
         %% runGroupComparison.m - guards

@@ -26,3 +26,9 @@
 MitoResults*/
 Results_*/
 output*/
+
+# Explicitly selected, compact private examples used to exercise both scale
+# branches of the MATLAB entry point. Other experimental/binary artifacts
+# remain ignored.
+!src/FLIM_Pipeline/examples/private_figure_example_dataset/
+!src/FLIM_Pipeline/examples/private_figure_example_dataset/**

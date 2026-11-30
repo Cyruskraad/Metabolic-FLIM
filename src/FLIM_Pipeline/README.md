@@ -29,6 +29,134 @@ The dataset root contains the existing `NADH/<sample-label>/` and
 dependency readiness. Use the adjacent synthetic fixture generator and
 `runtests(fullfile(pipelineDir, 'tests'))` for source-level checks.
 
+## Selected real-data examples
+
+This candidate includes one paired acquisition at each supported spatial
+scale under
+`examples/private_figure_example_dataset/`. The branches are separate dataset
+roots because automatic scale detection is defined per dataset:
+
+| Branch | Dataset root | Sample | TIFF grid and calibrated pixel size |
+| --- | --- | --- | --- |
+| Low resolution | `examples/private_figure_example_dataset/lowres` | `PBM-PD2-50%-18h_5` | 300 × 300 pixels, 3.3333 µm/pixel |
+| High resolution | `examples/private_figure_example_dataset/highres_50P_18h` | `HUVEC_PBM2` (PBM, 50% confluency, nominal 18 h) | 200 × 200 pixels, 0.4 µm/pixel |
+
+These are individual PBM examples for exercising the pipeline, not a
+representative cohort or a basis for a treatment comparison. The low-resolution
+acquisition's frozen historical identifier was `PBM-PD2-50%-20h_5`; the author
+confirmed that the 17 h and 20 h labels in the dataset were typographical errors
+for a unified nominal 18 h timepoint. Files use the corrected `18h` identifier;
+`sample_manifest.csv` retains the historical identifier, corrected path, SHA-256,
+dimensions, calibration, and whether the file was consumed by the frozen analysis.
+The manifest deliberately omits private absolute source paths. The sample has 36
+TIFFs total: 18 low-resolution inputs, 10 high-resolution inputs consumed by the
+frozen run, and 8 additional high-resolution fitted-map exports recorded as
+auxiliary inputs in the frozen TIFF inventory.
+
+Run the independent sample-file checks from the repository root with Python,
+NumPy, and tifffile:
+
+```sh
+python src/FLIM_Pipeline/examples/verify_private_sample.py
+```
+
+This checks all 36 hashes, channel/token contracts, TIFF dimensions and physical
+calibration, pixel ranges, lifetime-unit ranges, the fitted-amplitude fraction
+sum, and fixed pixel-level medians. It does not run MATLAB segmentation or
+per-cell/statistical analysis. To compare the shipped MATLAB numerical functions
+with NumPy using GNU Octave (Python, NumPy, SciPy, tifffile, and `octave-cli`):
+
+```sh
+python src/FLIM_Pipeline/tests/verify_example_octave.py
+```
+
+That parity check exercises the `.m` scale-routing, ratio, fitted-map, and
+lifetime-conversion functions on both sample acquisitions. It is a GNU Octave
+check, not a MATLAB execution of the complete segmentation pipeline.
+
+### Run the low-resolution example
+
+Cellpose is the strict default for this branch
+(`config.lowRes.segmentationMethod = 'ai'`) and requires Medical Imaging
+Toolbox. Image Processing Toolbox, Statistics and Machine Learning Toolbox,
+and Wavelet Toolbox are also listed by the project self-test. This command uses
+the repository's authoritative callable entry points and asserts the expected
+preflight and completion state:
+
+```matlab
+pipelineDir = fullfile(pwd, 'src', 'FLIM_Pipeline');
+addpath(pipelineDir);
+addpath(genpath(fullfile(pipelineDir, 'functions')));
+
+datasetRoot = fullfile(pipelineDir, 'examples', ...
+    'private_figure_example_dataset', 'lowres');
+config = getDefaultConfig();
+config.lowRes.segmentationMethod = 'ai';
+config.outputRoot = [tempname, '_flim_lowres_example'];
+
+preflight = preflightFlimAnalysis(datasetRoot, config);
+assert(strcmp(preflight.mode, 'lowres'));
+assert(preflight.nSamples == 1);
+assert(strcmp(preflight.sampleLabels{1}, 'PBM-PD2-50%-18h_5'));
+assert(abs(preflight.scaleInfo.pixelSize_um - 3.3333333333) < 1e-6);
+assert(preflight.inputReport.ok);
+
+run = runFlimAnalysis(datasetRoot, config);
+assert(strcmp(run.status, 'completed'));
+assert(strcmp(run.mode, 'lowres'));
+[loadedRun, manifest] = loadFlimRun(run.outputRoot);
+assert(strcmp(loadedRun.status, 'completed'));
+assert(strcmp(manifest.resolutionMode, 'lowres'));
+```
+
+### Run the high-resolution example
+
+Strict high-resolution AI segmentation requires the U-Net source files
+`segmentFLIMImagesPro.m`, `segmentCellsEnhanced.m`, and `segmentUnet.m`, plus a
+`trained_*unet*.mat` model in the resolved dependency directory. The MATLAB
+source files are included under `src/Matlab Segmentation models and codes/`,
+but the trained weights are not. Point `config.segmentationDependencyDir` to a
+validated local directory containing the required source files and model; the
+strict `ai` mode fails closed if the complete dependency is missing.
+Deep Learning Toolbox, Image Processing Toolbox, and Statistics and Machine
+Learning Toolbox are required by the AI branch. The project self-test also
+checks the complete set of branch dependencies.
+
+```matlab
+pipelineDir = fullfile(pwd, 'src', 'FLIM_Pipeline');
+addpath(pipelineDir);
+addpath(genpath(fullfile(pipelineDir, 'functions')));
+
+datasetRoot = fullfile(pipelineDir, 'examples', ...
+    'private_figure_example_dataset', 'highres_50P_18h');
+config = getDefaultConfig();
+config.highRes.segmentationMethod = 'ai';
+config.segmentationDependencyDir = '/absolute/path/to/validated/U-Net/model-and-code';
+config.outputRoot = [tempname, '_flim_highres_example'];
+
+preflight = preflightFlimAnalysis(datasetRoot, config);
+assert(strcmp(preflight.mode, 'highres'));
+assert(preflight.nSamples == 1);
+assert(strcmp(preflight.sampleLabels{1}, 'HUVEC_PBM2'));
+assert(abs(preflight.scaleInfo.pixelSize_um - 0.4) < 1e-6);
+assert(preflight.inputReport.ok);
+assert(~isempty(preflight.segmentationDependencyDir));
+
+run = runFlimAnalysis(datasetRoot, config);
+assert(strcmp(run.status, 'completed'));
+assert(strcmp(run.mode, 'highres'));
+[loadedRun, manifest] = loadFlimRun(run.outputRoot);
+assert(strcmp(loadedRun.status, 'completed'));
+assert(strcmp(manifest.resolutionMode, 'highres'));
+```
+
+The high-resolution model path must be set to the directory containing the
+validated dependency, not to the `.mat` file itself. Setting either branch's
+segmentation method to `classical` runs the explicitly named classical method
+for a smoke exercise; its segmentation output is not equivalent to the AI
+reference method. Do not use `auto` when a strict AI run is intended, because
+`auto` is allowed to use the documented provenance-recorded classical fallback.
+
 ## Source and experimental lineage
 
 This review candidate imports the modular CLI from the 14 September 2026
@@ -39,6 +167,7 @@ and statistical release `statistics_release_20260901` (schema 4).
 Use the exact Git commit when citing this candidate. A release tag and
 archive DOI are pending.
 
-The candidate contains source, generated-input tests and examples. The
-experimental images, derived analysis, trained model, private-data tests,
-manuscript files and GUI are held separately.
+The candidate contains source, generated-input tests, synthetic examples, and
+the selected two-acquisition real-data sample described above. The remaining
+experimental population, derived analysis, trained model, private-data tests,
+manuscript files, and GUI are held separately.
