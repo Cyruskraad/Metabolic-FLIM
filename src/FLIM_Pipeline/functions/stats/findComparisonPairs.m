@@ -13,7 +13,7 @@ function [pairs, unpairedControls] = findComparisonPairs(groupRowNames, config)
 %       groupRowNames - cellstr of group identifiers, typically
 %                       groupedTable.Properties.RowNames from
 %                       calculateGroupMeans.m, e.g.
-%                       {'Ctrl-50%-00h','PBM-50%-00h','Ctrl-90%-17h','PBM-90%-17h'}.
+%                       {'Ctrl-50%-00h','PBM-50%-00h','Ctrl-90%-18h','PBM-90%-18h'}.
 %                       IMPORTANT: always obtained via
 %                       groupedTable.Properties.RowNames - NEVER via
 %                       groupedTable.Row, which does not exist and was a

@@ -18,12 +18,12 @@ classdef testGrouping < matlab.unittest.TestCase
 
         function testLowResStyleLabelParsesCorrectly(testCase)
             config = getDefaultConfig();
-            labels = {'Ctrl-PD1-50%-00h_1', 'PBM-PD2-90%-808nm-17h_1'};
+            labels = {'Ctrl-PD1-50%-00h_1', 'PBM-PD2-90%-808nm-18h_1'};
             [groupIDs, warnings] = groupSamplesByCondition(labels, config);
 
             testCase.verifyEmpty(warnings);
             testCase.verifyEqual(groupIDs{1}, 'Ctrl-50%-00h');
-            testCase.verifyEqual(groupIDs{2}, 'PBM-90%-808nm-17h');
+            testCase.verifyEqual(groupIDs{2}, 'PBM-90%-808nm-18h');
         end
 
         function testWavelengthIsPreservedByDefault(testCase)
@@ -33,7 +33,7 @@ classdef testGrouping < matlab.unittest.TestCase
             % two labels differing ONLY in wavelength now land in
             % DIFFERENT groups.
             config = getDefaultConfig();
-            labels = {'PBM-PD1-90%-808nm-17h_1', 'PBM-PD2-90%-660nm-17h_1'};
+            labels = {'PBM-PD1-90%-808nm-18h_1', 'PBM-PD2-90%-660nm-18h_1'};
             groupIDs = groupSamplesByCondition(labels, config);
 
             testCase.verifyNotEqual(groupIDs{1}, groupIDs{2});
@@ -45,7 +45,7 @@ classdef testGrouping < matlab.unittest.TestCase
             % comparison against historical results only.
             config = getDefaultConfig();
             config.grouping.preserveWavelength = false;
-            labels = {'PBM-PD1-90%-808nm-17h_1', 'PBM-PD2-90%-660nm-17h_1'};
+            labels = {'PBM-PD1-90%-808nm-18h_1', 'PBM-PD2-90%-660nm-18h_1'};
             groupIDs = groupSamplesByCondition(labels, config);
 
             testCase.verifyEqual(groupIDs{1}, groupIDs{2}, ...

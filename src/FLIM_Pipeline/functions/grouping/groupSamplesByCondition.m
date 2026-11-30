@@ -3,7 +3,7 @@ function [groupIDs, warnings] = groupSamplesByCondition(labels, config)
 %
 %   [GROUPIDS, WARNINGS] = GROUPSAMPLESBYCONDITION(LABELS, CONFIG) tokenizes
 %   each entry of the cellstr LABELS (one SAMPLE-level label per image/
-%   dataset, e.g. "Ctrl-PD1-50%-00h_1", "PBM-PD2-90%-808nm-17h_1",
+%   dataset, e.g. "Ctrl-PD1-50%-00h_1", "PBM-PD2-90%-808nm-18h_1",
 %   "ExampleCells_Control2", "ExampleCells_PBM_2nd_PD8") and builds a group identity
 %   string from the tokens that identify the experimental condition,
 %   using CONFIG.grouping (see GETDEFAULTCONFIG). This is the SINGLE
@@ -71,7 +71,7 @@ function [groupIDs, warnings] = groupSamplesByCondition(labels, config)
 %   Outputs:
 %       groupIDs - cellstr, same length as labels. Each entry is a
 %                  '-'-joined group identity string (e.g. "Ctrl-50%-00h",
-%                  "PBM-90%-808nm-17h"), or '' if the label could not be
+%                  "PBM-90%-808nm-18h"), or '' if the label could not be
 %                  classified (see step 3/4 below).
 %       warnings - cellstr (possibly empty, 0x1), one human-readable entry
 %                  per unmatched or ambiguous label.
@@ -186,8 +186,8 @@ function [groupIDs, warnings] = groupSamplesByCondition(labels, config)
 %       % High-res-style label (note the wavelength token, and that the
 %       % original label used underscores where a low-res label would
 %       % have used hyphens):
-%       [g, w] = groupSamplesByCondition({'PBM-PD2-90%-808nm-17h_1'}, cfg);
-%       % g{1} == 'PBM-90%-808nm-17h'  (wavelength preserved - Bug fix 1)
+%       [g, w] = groupSamplesByCondition({'PBM-PD2-90%-808nm-18h_1'}, cfg);
+%       % g{1} == 'PBM-90%-808nm-18h'  (wavelength preserved - Bug fix 1)
 %
 %       % Sanitized high-res label (all '-' replaced with '_' upstream):
 %       [g, w] = groupSamplesByCondition({'ExampleCells_PBM_2nd_PD8'}, cfg);
