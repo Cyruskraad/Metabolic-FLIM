@@ -97,6 +97,25 @@ classdef testSegmentationValidation < matlab.unittest.TestCase
             testCase.verifyEqual(m.recall, 0.5);
         end
 
+        function testMatchedPairsIdentifyLabels(testCase)
+            % Labels are deliberately non-consecutive and differ between
+            % the two masks, so the pairs must report the original label
+            % values, not indices.
+            gt = zeros(20, 20);
+            gt(1:5, 1:5) = 7;
+            gt(10:15, 10:15) = 3;
+            pred = zeros(20, 20);
+            pred(1:5, 1:5) = 12;
+            pred(10:15, 10:14) = 40;
+            pred(18:20, 18:20) = 5;
+            m = scoreSegmentationAgainstGroundTruth(pred, gt);
+            testCase.verifyEqual(size(m.matchedPairs), [2 2]);
+            testCase.verifyEqual(sortrows(m.matchedPairs), [3 40; 7 12]);
+            testCase.verifyEqual(numel(m.matchedIoU), size(m.matchedPairs, 1));
+            empty = scoreSegmentationAgainstGroundTruth(zeros(20, 20), gt);
+            testCase.verifyEqual(size(empty.matchedPairs), [0 2]);
+        end
+
         function testEmptyPredictionAllFalseNegatives(testCase)
             gt = zeros(20, 20);
             gt(1:5, 1:5) = 1;
