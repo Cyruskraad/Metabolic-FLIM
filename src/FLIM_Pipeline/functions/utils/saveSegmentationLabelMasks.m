@@ -42,8 +42,9 @@ switch mode
         error('saveSegmentationLabelMasks:UnknownMode', 'Unknown mode ''%s''.', mode);
 end
 
+% num2cell keeps "files" a JSON array even when a single mask is written.
 sidecar = struct('label', char(label), 'mode', mode, 'pixelSize_um', pixelSize_um, ...
-    'instanceCount', double(max(instances(:))), 'files', written);
+    'instanceCount', double(max(instances(:))), 'files', {num2cell(written)});
 fid = fopen(fullfile(sampleDir, [stem '_LabelMasks.json']), 'w');
 cleaner = onCleanup(@() fclose(fid));
 fwrite(fid, jsonencode(sidecar, 'PrettyPrint', true));

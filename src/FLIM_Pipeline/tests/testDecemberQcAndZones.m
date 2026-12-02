@@ -69,6 +69,12 @@ classdef testDecemberQcAndZones < matlab.unittest.TestCase
             row = buildChannelRegistrationRow("s", channel, channel, 0.4, config);
             testCase.verifyTrue(row.RegistrationConsistent);
             testCase.verifyEqual(row.ShiftMagnitude_px, 0, 'AbsTol', 1e-9);
+            rng(8);
+            noise = struct('iSum', rand(64));
+            weak = buildChannelRegistrationRow("s", channel, noise, 0.4, config);
+            testCase.verifyFalse(weak.Determined);
+            testCase.verifyFalse(weak.RegistrationConsistent);
+            testCase.verifyEqual(weak.Status, "undetermined_low_correlation");
             config.registration.estimate = false;
             testCase.verifyEmpty(buildChannelRegistrationRow("s", channel, channel, 0.4, config));
         end
@@ -91,6 +97,10 @@ classdef testDecemberQcAndZones < matlab.unittest.TestCase
             sidecar = jsondecode(fileread(fullfile(folder, stem, [stem '_LabelMasks.json'])));
             testCase.verifyEqual(sidecar.instanceCount, 300);
             testCase.verifyEqual(numel(sidecar.files), 4);
+            seg2 = struct('labeledMask', double(labels));
+            saveSegmentationLabelMasks(folder, 'Low', seg2, 'lowres', 3.3);
+            raw = fileread(fullfile(folder, 'Low', 'Low_LabelMasks.json'));
+            testCase.verifyTrue(contains(raw, '"files": ['), 'files must be a JSON array');
         end
 
         function testPreserveInstancesKeepsTouchingCellsApart(testCase)
