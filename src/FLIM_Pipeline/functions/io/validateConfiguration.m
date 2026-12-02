@@ -287,6 +287,11 @@ if isfield(config, 'registration')
     mustBeLogicalScalar(rg.estimate, 'registration.estimate');
     mustBePositiveScalar(rg.tolerance_px, 'registration.tolerance_px');
     mustBePositiveScalar(rg.upsampleFactor, 'registration.upsampleFactor');
+    if isfield(rg, 'minPeakCorrelation') && ~(isnumeric(rg.minPeakCorrelation) && isscalar(rg.minPeakCorrelation) && ...
+            rg.minPeakCorrelation >= 0 && rg.minPeakCorrelation <= 1)
+        error('validateConfiguration:InvalidRegistration', ...
+            'config.registration.minPeakCorrelation must be a scalar in [0, 1].');
+    end
 end
 if isfield(config.stats, 'acquisitionAware')
     aa = config.stats.acquisitionAware;
