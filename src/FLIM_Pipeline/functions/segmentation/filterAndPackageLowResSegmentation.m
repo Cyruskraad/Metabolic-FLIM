@@ -76,6 +76,12 @@ function result = filterAndPackageLowResSegmentation(rawLabeledMask, ...
 %   See also SEGMENTLOWRESCELLS, SEGMENTLOWRESCELLSCLASSICAL,
 %   PREPROCESSLOWRESIMAGE.
 
+if isfield(segConfig, 'preserveSegmenterInstances') && segConfig.preserveSegmenterInstances
+    result = packagePreservingInstances(rawLabeledMask, intensityImage, cleanedImage, ...
+        imageID, pixelSize_um, segConfig);
+    return;
+end
+
 labeledMask = rawLabeledMask;
 
 if isfield(segConfig, 'enableWatershedSplit') && segConfig.enableWatershedSplit
@@ -128,6 +134,68 @@ result.capabilities  = {'cell'};
 end
 
 % -------------------------------------------------------------------
+function result = packagePreservingInstances(rawLabeledMask, intensityImage, ...
+    cleanedImage, imageID, pixelSize_um, segConfig)
+%PACKAGEPRESERVINGINSTANCES Apply the same size, hole, erosion, area and
+%intensity rules as the legacy path, but to each segmenter instance
+%separately, so touching cells returned as distinct labels stay distinct.
+%The legacy path binarises the label image and relabels connected
+%components, which merges touching instances before the watershed step.
+L = double(rawLabeledMask);
+L(~isfinite(L)) = 0;
+labels = unique(L(:));
+labels(labels <= 0) = [];
+minSizeInPixels = round(segConfig.cellposeMinSize_um / pixelSize_um);
+out = zeros(size(L));
+next = 0;
+se = [];
+if segConfig.erosionDiskSize_px > 0
+    se = strel('disk', segConfig.erosionDiskSize_px);
+end
+for k = 1:numel(labels)
+    mask = L == labels(k);
+    mask = imfill(mask, 'holes');
+    if ~isempty(se)
+        mask = imerode(mask, se);
+    end
+    % An instance is one connected object: keep its largest 8-connected
+    % piece if erosion or the segmenter left fragments.
+    cc = bwconncomp(mask, 8);
+    if cc.NumObjects == 0
+        continue;
+    elseif cc.NumObjects > 1
+        [~, largest] = max(cellfun(@numel, cc.PixelIdxList));
+        mask = false(size(mask));
+        mask(cc.PixelIdxList{largest}) = true;
+    end
+    % A filled hole never overwrites an instance already kept.
+    mask = mask & out == 0;
+    area = nnz(mask);
+    if area < minSizeInPixels || area < segConfig.minCellArea_px || area > segConfig.maxCellArea_px
+        continue;
+    end
+    meanIntensity = mean(double(intensityImage(mask)), 'omitnan');
+    if meanIntensity < segConfig.minCellIntensity_au || meanIntensity > segConfig.maxCellIntensity_au
+        continue;
+    end
+    next = next + 1;
+    out(mask) = next;
+end
+labeledMask = out;
+overlay = labeloverlay(rescale(cleanedImage), labeledMask, 'Transparency', 0.6);
+roi = regionprops(labeledMask, 'Area', 'Eccentricity', 'Circularity');
+numCells = next;
+result = struct();
+result.labeledMask  = labeledMask;
+result.overlay      = overlay;
+result.numCells     = numCells;
+result.areas_px     = single([roi.Area]);
+result.eccentricity = single([roi.Eccentricity]);
+result.circularity  = single([roi.Circularity]);
+result.cellIDs      = arrayfun(@(k) sprintf('%s_cell%d', imageID, k), 1:numCells, 'UniformOutput', false);
+result.capabilities = {'cell'};
+end
+
 function labeledMask = splitTouchingCellsWatershed(rawMask, hMinima, minSplitArea_px)
 %SPLITTOUCHINGCELLSWATERSHED Marker-free (distance-transform) watershed
 %split of touching/merged blobs into separate instances - restores the

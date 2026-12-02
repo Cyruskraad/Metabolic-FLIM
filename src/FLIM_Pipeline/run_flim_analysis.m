@@ -223,6 +223,8 @@ emitFlimProgress(config, 'preflight', 1, 1, ...
 nSamples = numel(dataset.labelDirs);
 logMessage(config, 'info', 'Processing %d sample(s) (%s branch)...', nSamples, mode);
 qcReportAttempted = false;
+registrationRows = cell(1, nSamples); % per-acquisition channel-shift QC (2026-12)
+saveLabelMasks = ~isfield(config.output, 'saveLabelMasks') || config.output.saveLabelMasks;
 
 if strcmp(mode, 'lowres')
     mainTable = table();
@@ -237,6 +239,10 @@ if strcmp(mode, 'lowres')
         [metricsRow, segResult, nadh, fad] = processLowResSample(dataset.labelDirs(i), label, ...
             scaleInfo.pixelSize_um, config);
         mainTable = appendLowResRow(mainTable, label, metricsRow);
+        registrationRows{i} = buildChannelRegistrationRow(label, nadh, fad, scaleInfo.pixelSize_um, config);
+        if saveLabelMasks
+            saveSegmentationLabelMasks(config.outputRoot, label, segResult, 'lowres', scaleInfo.pixelSize_um);
+        end
         if config.output.saveOverlays
             saveLowResOverlay(config.outputRoot, label, segResult, metricsRow, nadh, fad, ...
                 scaleInfo.pixelSize_um, config);
@@ -363,9 +369,13 @@ else % 'highres'
                 'Run cancelled cooperatively at checkpoint "%s".', cancellationCheckpoint);
         end
         logMessage(config, 'info', '  [%d/%d] %s', i, nSamples, label);
-        [cellRows, segResult, nadh] = processHighResSample(dataset.labelDirs(i), label, ...
+        [cellRows, segResult, nadh, fadImages] = processHighResSample(dataset.labelDirs(i), label, ...
             scaleInfo.pixelSize_um, config);
         allCellRows{i} = cellRows;
+        registrationRows{i} = buildChannelRegistrationRow(label, nadh, fadImages, scaleInfo.pixelSize_um, config);
+        if saveLabelMasks
+            saveSegmentationLabelMasks(config.outputRoot, label, segResult, 'highres', scaleInfo.pixelSize_um);
+        end
         if config.output.saveOverlays
             saveHighResOverlay(config.outputRoot, label, segResult, nadh, scaleInfo.pixelSize_um);
         end
@@ -497,6 +507,16 @@ else % 'highres'
     end
 end
 
+%% --- Inter-channel registration QC (2026-12) ------------------------------
+channelRegistrationQC = writeChannelRegistrationQC(config.outputRoot, registrationRows);
+if height(channelRegistrationQC) > 0
+    logMessage(config, 'info', ['Channel registration: median shift %.2f px ' ...
+        '(%d/%d acquisitions within %.2f px).'], ...
+        median(channelRegistrationQC.ShiftMagnitude_px, 'omitnan'), ...
+        nnz(channelRegistrationQC.RegistrationConsistent), height(channelRegistrationQC), ...
+        config.registration.tolerance_px);
+end
+
 %% --- QC diagnostic columns excluded from the statistics variable panel ---
 % BUG FIX (2026-08-31, found via a real disabled-vs-enabled comparison run
 % while verifying the new QC feature, not assumed): SETDIFF's default
@@ -564,6 +584,45 @@ else
     logMessage(config, 'warning', 'run_flim_analysis:insufficientGroups', ...
         'Fewer than 2 groups (or no variables) available - skipping statistical analysis.');
     statsResults = struct();
+end
+
+%% --- Acquisition-aware statistics (2026-12) -------------------------------
+% Cells from one field are not independent. This block refits every
+% endpoint with the acquisition as a random effect and writes
+% AcquisitionAwareStatistics.csv/.mat. It reads the same per-cell values as
+% the legacy block and never modifies the legacy outputs. See
+% runAcquisitionAwareContrast.m for the estimands.
+acquisitionAwareResults = table();
+if isfield(config.stats, 'acquisitionAware') && config.stats.acquisitionAware.enabled && ...
+        exist('statsVariableNames', 'var') && ~isempty(statsVariableNames)
+    aaVariables = unique([cellstr(statsVariableNames), ...
+        {'ORR_RatioOfSums', 'MitoNetworkLength_perCellArea_um_inv', ...
+         'MitoNetworkLength_perMitoArea_um_inv'}], 'stable');
+    try
+        if strcmp(mode, 'lowres') && exist('dataTableForGrouping', 'var') && height(dataTableForGrouping) > 0
+            aaCells = buildAcquisitionAwareCellTable('lowres', dataTableForGrouping, groupIDsValid, aaVariables, config);
+        elseif strcmp(mode, 'highres') && exist('analysisCellNetworkTable', 'var') && ...
+                exist('analysisValidMask', 'var') && any(analysisValidMask)
+            aaCells = buildAcquisitionAwareCellTable('highres', analysisCellNetworkTable(analysisValidMask, :), ...
+                analysisRowGroupIDs(analysisValidMask), aaVariables, config);
+        else
+            aaCells = table();
+        end
+        if height(aaCells) > 0
+            aaVariables = intersect(aaVariables, aaCells.Properties.VariableNames, 'stable');
+            acquisitionAwareResults = runAcquisitionAwareStatistics(aaCells, aaVariables, config);
+            if height(acquisitionAwareResults) > 0
+                writetable(acquisitionAwareResults, fullfile(config.outputRoot, 'AcquisitionAwareStatistics.csv'));
+                saveResults(config.outputRoot, 'AcquisitionAwareStatistics.mat', ...
+                    struct('acquisitionAwareResults', acquisitionAwareResults));
+                logMessage(config, 'info', 'Acquisition-aware statistics: %d contrast(s), median ICC %.2f.', ...
+                    height(acquisitionAwareResults), median(acquisitionAwareResults.ICC, 'omitnan'));
+            end
+        end
+    catch aaError
+        logMessage(config, 'warning', 'run_flim_analysis:acquisitionAwareFailed', ...
+            'Acquisition-aware statistics were not computed: %s', aaError.message);
+    end
 end
 
 %% --- Phasor-coordinate analysis (optional) --------------------------------

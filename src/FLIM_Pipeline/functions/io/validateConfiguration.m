@@ -93,6 +93,9 @@ end
 mustBePositiveScalar(lr.scaleBarLength_um, 'lowRes.scaleBarLength_um');
 mustBeValidSegmentationConfig(lr, 'lowRes.');
 mustBeLogicalScalar(lr.enableWatershedSplit, 'lowRes.enableWatershedSplit');
+if isfield(lr, 'preserveSegmenterInstances')
+    mustBeLogicalScalar(lr.preserveSegmenterInstances, 'lowRes.preserveSegmenterInstances');
+end
 mustBeNonNegativeScalar(lr.watershedHMinima, 'lowRes.watershedHMinima');
 mustBeNonNegativeScalar(lr.watershedMinSplitArea_px, 'lowRes.watershedMinSplitArea_px');
 
@@ -107,6 +110,10 @@ mustBePositiveScalar(hr.peripheralZoneWidth_um,  'highRes.peripheralZoneWidth_um
 mustBePositiveScalar(hr.scaleBarLength_um,       'highRes.scaleBarLength_um');
 mustBeValidSegmentationConfig(hr, 'highRes.');
 mustBeLogicalScalar(hr.enableWatershedSplit,     'highRes.enableWatershedSplit');
+if isfield(hr, 'zonePartition') && ~ismember(char(hr.zonePartition), {'independent', 'exclusive'})
+    error('validateConfiguration:InvalidZonePartition', ...
+        'config.highRes.zonePartition must be ''independent'' or ''exclusive''.');
+end
 if hr.maxNucleusArea_px <= hr.minNucleusArea_px
     error('validateConfiguration:InvalidNucleusAreaRange', ...
         'config.highRes.maxNucleusArea_px must be greater than minNucleusArea_px.');
@@ -272,6 +279,22 @@ mustBeLogicalScalar(ot.saveFigures,  'output.saveFigures');
 mustBeLogicalScalar(ot.saveOverlays, 'output.saveOverlays');
 mustBeLogicalScalar(ot.verbose,      'output.verbose');
 mustBeLogicalScalar(ot.allowReuseOutputRoot, 'output.allowReuseOutputRoot');
+if isfield(ot, 'saveLabelMasks')
+    mustBeLogicalScalar(ot.saveLabelMasks, 'output.saveLabelMasks');
+end
+if isfield(config, 'registration')
+    rg = config.registration;
+    mustBeLogicalScalar(rg.estimate, 'registration.estimate');
+    mustBePositiveScalar(rg.tolerance_px, 'registration.tolerance_px');
+    mustBePositiveScalar(rg.upsampleFactor, 'registration.upsampleFactor');
+end
+if isfield(config.stats, 'acquisitionAware')
+    aa = config.stats.acquisitionAware;
+    mustBeLogicalScalar(aa.enabled, 'stats.acquisitionAware.enabled');
+    mustBePositiveScalar(aa.bootstrapIterations, 'stats.acquisitionAware.bootstrapIterations');
+    mustBePositiveScalar(aa.minAcquisitionsPerArm, 'stats.acquisitionAware.minAcquisitionsPerArm');
+    mustBeLogicalScalar(aa.blockOnRepetitionRate, 'stats.acquisitionAware.blockOnRepetitionRate');
+end
 
 end
 

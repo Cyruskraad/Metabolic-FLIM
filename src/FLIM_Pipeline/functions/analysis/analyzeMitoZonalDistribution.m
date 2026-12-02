@@ -1,6 +1,6 @@
 function mitoZonalStats = analyzeMitoZonalDistribution(nadhIntensity, ...
     nadhLifetime, fadIntensity, fadLifetime, mitoMask, cellMask, ...
-    nucleiMask, pixelSize_um, config) %#ok<INUSD>
+    nucleiMask, pixelSize_um, config)
 %ANALYZEMITOZONALDISTRIBUTION Per-cell mitochondrial zonal distribution.
 %
 %   MITOZONALSTATS = ANALYZEMITOZONALDISTRIBUTION(NADHINTENSITY,
@@ -67,15 +67,12 @@ function mitoZonalStats = analyzeMitoZonalDistribution(nadhIntensity, ...
 %   See also COMPUTEHIGHRESMETRICS, ANALYZEZONALMETABOLISM,
 %   GETDEFAULTCONFIG.
 
-perinuclearDistThreshold = round(config.highRes.perinuclearZoneWidth_um / pixelSize_um);
-peripheralDistThreshold  = round(config.highRes.peripheralZoneWidth_um  / pixelSize_um);
+zones = buildIntracellularZones(cellMask, nucleiMask, pixelSize_um, config);
+cytoplasmMask = zones.cytoplasmMask;
+perinuclearMask = zones.perinuclearMask;
+peripheralMask = zones.peripheralMask;
 
-cytoplasmMask = cellMask & ~nucleiMask;
-nucleusDistance = bwdist(nucleiMask);
-cellBoundaryDistance = bwdist(~cellMask);
 
-perinuclearMask = (nucleusDistance <= perinuclearDistThreshold) & cytoplasmMask;
-peripheralMask = (cellBoundaryDistance <= peripheralDistThreshold) & cytoplasmMask;
 middleZoneMask = cytoplasmMask & ~perinuclearMask & ~peripheralMask;
 
 perinuclearMitoMask = mitoMask & perinuclearMask;

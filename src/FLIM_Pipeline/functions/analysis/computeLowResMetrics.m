@@ -144,6 +144,13 @@ metricsRow.NADH_Intensity_au = extractPerCellMean(labeledMask, nadhISum);
 metricsRow.FAD_Intensity_au = extractPerCellMean(labeledMask, fadISum);
 metricsRow.ORR = extractPerCellMean(labeledMask, ...
     safeRatio(nadhISum, fadISum));
+% Ratio of summed intensities over the same valid pixels (finite channels,
+% positive FAD). Unlike the pixelwise mean above, it weights each pixel by
+% its intensity, so dim boundary pixels with noisy ratios contribute less
+% (Georgakoudi et al., J. Biomed. Opt. 30:S23901, 2025, section 2.4). It is
+% exported for sensitivity analysis and kept out of the legacy statistics
+% panel (see selectStatisticsVariableNames.m).
+metricsRow.ORR_RatioOfSums = extractPerCellRatioOfSums(labeledMask, nadhISum, fadISum);
 
 %% Amplitude ratios
 metricsRow.NADH_MetInd = extractPerCellMean(labeledMask, ...
@@ -201,6 +208,8 @@ metricsRow.Eccentricity = reshape(segResult.eccentricity, 1, []);
 metricsRow.Circularity  = reshape(segResult.circularity, 1, []);
 % CellIDs is an identifier column - NEVER average/mean this field in any
 % downstream aggregation (see function header).
+% Cells cut by the field edge have truncated area and shape (2026-12 QC flag).
+metricsRow.TouchesImageBorder = extractTouchesBorder(labeledMask);
 metricsRow.CellIDs = reshape(segResult.cellIDs, 1, []);
 metricsRow.LegacyCellIDs = cellfun(@matlab.lang.makeValidName, ...
     metricsRow.CellIDs, 'UniformOutput', false);
@@ -225,6 +234,27 @@ metricsRow.OMI_WithinImageNormalized = metricsRow.OMI_Index;
 end
 
 % -------------------------------------------------------------------
+function flags = extractTouchesBorder(labeledMask)
+labels = unique(labeledMask(:));
+labels(labels == 0) = [];
+edgeLabels = unique([labeledMask(1, :), labeledMask(end, :), labeledMask(:, 1).', labeledMask(:, end).']);
+flags = ismember(labels(:).', edgeLabels);
+end
+
+function values = extractPerCellRatioOfSums(labeledMask, numeratorImage, denominatorImage)
+labels = unique(labeledMask(:));
+labels(labels == 0) = [];
+values = NaN(1, numel(labels));
+valid = isfinite(numeratorImage) & isfinite(denominatorImage) & denominatorImage > 0;
+for i = 1:numel(labels)
+    inCell = labeledMask == labels(i) & valid;
+    denominator = sum(denominatorImage(inCell));
+    if any(inCell(:)) && denominator > 0
+        values(i) = sum(numeratorImage(inCell)) / denominator;
+    end
+end
+end
+
 function values = extractPerCellMean(labeledMask, formulaImage)
 %EXTRACTPERCELLMEAN Per-cell mean of FORMULAIMAGE over LABELEDMASK.
 %   Returns a 1xN double row vector (N = number of labeled cells).

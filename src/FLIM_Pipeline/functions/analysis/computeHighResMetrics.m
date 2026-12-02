@@ -312,6 +312,15 @@ metricsRow.MitoGraphEdgeCount = networkStats.graphEdgeCount;
 metricsRow.MitoArea_um2 = networkStats.mitoArea_um2;
 metricsRow.MitoDensity_cellArea = networkStats.mitoDensity_cellArea;
 metricsRow.CellArea_um2 = networkStats.cellArea_um2;
+% Size-normalized network descriptors (2026-12). Projected network length
+% scales with cell area, so a length difference between groups can simply
+% reflect larger cells. Length per cell area (um/um^2 = 1/um) is a network
+% density; length per mitochondrial area (1/um) falls as mitochondria widen
+% and rises as they become thinner and more elongated.
+metricsRow.MitoNetworkLength_perCellArea_um_inv = safeRatio( ...
+    networkStats.networkLength_um, networkStats.cellArea_um2);
+metricsRow.MitoNetworkLength_perMitoArea_um_inv = safeRatio( ...
+    networkStats.networkLength_um, networkStats.mitoArea_um2);
 metricsRow.MitoNetworkValid = networkStats.valid;
 metricsRow.MitoNetworkHasEdges = networkStats.hasEdges;
 metricsRow.MitoNetworkInvalidReason = string(networkStats.invalidReason);
