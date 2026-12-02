@@ -29,6 +29,21 @@ The dataset root contains the existing `NADH/<sample-label>/` and
 dependency readiness. Use the adjacent synthetic fixture generator and
 `runtests(fullfile(pipelineDir, 'tests'))` for source-level checks.
 
+## Outputs added in December 2026
+
+Every run now also writes the following. None of them changes an existing per-cell value or the legacy statistics; on the full 214-acquisition study, all 9,614 cells and every legacy statistic were bit-identical with and without these additions.
+
+| Output | What it contains | Configuration |
+|---|---|---|
+| `<sample>/<sample>_CellLabels.tif` and, at high resolution, `_NucleusMask.tif`, `_CytoplasmMask.tif`, `_MitoMask.tif` | The masks used for measurement as lossless LZW TIFFs (16-bit labels, 8-bit masks) with physical resolution tags, plus `_LabelMasks.json` with SHA-256 digests. Cell *k* is the row whose `CellID` ends in `_Cell<k>` (high resolution) or `_cell<k>` (Large_FOV). | `output.saveLabelMasks` (default `true`) |
+| `AcquisitionAwareStatistics.csv/.mat` | For every endpoint and Control/treatment pair: a random-intercept mixed model with the acquisition as the cluster (REML, Satterthwaite df), a Welch test on acquisition medians, an acquisition-cluster bootstrap interval, the intraclass correlation and the design effect. A repetition-rate label (for example `80 MHz`) that varies within a pair is added as a blocking effect. | `stats.acquisitionAware.*` |
+| `ChannelRegistrationQC.csv/.mat` | Per acquisition, the sub-pixel NAD(P)H-to-FAD shift estimated by cross-correlation, its peak correlation, whether it is determined (correlation at least 0.2) and whether it is within tolerance (0.5 pixel). An image-based consistency check, not a calibration. | `registration.*` |
+| `ORR_RatioOfSums` (Large_FOV), `MitoNetworkLength_perCellArea_um_inv`, `MitoNetworkLength_perMitoArea_um_inv` (high resolution), `TouchesImageBorder` (both) | Ratio of summed intensities as an ORR sensitivity output, size-normalized network length, and an edge-contact flag. Kept out of the legacy statistics panel; analysed by the acquisition-aware statistics. | always on |
+
+Opt-in options: `highRes.zonePartition = 'exclusive'` assigns pixels shared by the perinuclear and peripheral bands to the strictly nearer boundary, so paired zonal comparisons use disjoint pixels; `lowRes.preserveSegmenterInstances = true` keeps Cellpose instance labels separate instead of merging touching instances through binarization.
+
+Why the acquisition-aware output matters: cells imaged in one field share preparation and imaging conditions. In simulations of the Large_FOV design without a true effect, a cell-level Mann–Whitney test rejected in 57–85% of datasets when fields explained 5–50% of the variance; the mixed model rejected in 3.0–5.5%. Acquisitions are the highest level identifiable from file names; when several fields come from one dish, the dish is the independent unit and must be recorded to estimate population uncertainty.
+
 ## Selected real-data examples
 
 This candidate includes one paired acquisition at each supported spatial
