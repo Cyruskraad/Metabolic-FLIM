@@ -78,6 +78,10 @@ function metrics = scoreSegmentationAgainstGroundTruth(predictedMask, groundTrut
 %       matchedDice       - 1xN vector of Dice (= 2*IoU/(1+IoU)) for each
 %                            matched pair.
 %       meanIoU, meanDice - mean of the above (NaN if no matches).
+%       matchedPairs      - Nx2 [groundTruthLabel, predictedLabel] for each
+%                            matched pair, in the same order as matchedIoU
+%                            (added 2026-12-02 so endpoint values can be
+%                            compared cell by cell between the two masks).
 %       splitErrors       - struct array, one per ground-truth object
 %                            split across 2+ predicted objects: fields
 %                            .groundTruthLabel, .predictedLabels (vector).
@@ -136,6 +140,7 @@ function metrics = scoreSegmentationAgainstGroundTruth(predictedMask, groundTrut
     matchedGT = false(1, nGT);
     matchedPred = false(1, nPred);
     matchedIoU = [];
+    matchedPairs = zeros(0, 2);
     if nGT > 0 && nPred > 0
         workingIoU = iouMatrix;
         workingIoU(workingIoU < iouThreshold) = 0;
@@ -148,6 +153,7 @@ function metrics = scoreSegmentationAgainstGroundTruth(predictedMask, groundTrut
             matchedGT(g) = true;
             matchedPred(p) = true;
             matchedIoU(end+1) = maxVal; %#ok<AGROW>
+            matchedPairs(end+1, :) = [double(gtLabels(g)), double(predLabels(p))]; %#ok<AGROW>
             workingIoU(g, :) = 0;
             workingIoU(:, p) = 0;
         end
@@ -169,6 +175,7 @@ function metrics = scoreSegmentationAgainstGroundTruth(predictedMask, groundTrut
     end
 
     metrics.matchedIoU = matchedIoU;
+    metrics.matchedPairs = matchedPairs;
     metrics.matchedDice = 2 * matchedIoU ./ (1 + matchedIoU);
     metrics.meanIoU = meanOrNaN(matchedIoU);
     metrics.meanDice = meanOrNaN(metrics.matchedDice);
