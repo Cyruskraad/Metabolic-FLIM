@@ -12,6 +12,12 @@ function resultTable = runAcquisitionAwareStatistics(cellTable, variableNames, c
 %   as a fixed blocking effect when config.stats.acquisitionAware
 %   .blockOnRepetitionRate is true and the block varies within a pair.
 %
+%   An optional string column DishID (the unit to which treatment was
+%   assigned, built from config.stats.acquisitionAware.dishPattern) adds
+%   dish-level columns from RUNDISHLEVELCONTRAST: cells -> field median ->
+%   dish mean, a t-test on dish means (adjusted into DishPAdjusted) and a
+%   nested mixed-model cross-check. Without DishID the table is unchanged.
+%
 %   Pairs are matched exactly as in RUNSTATISTICALANALYSIS so the
 %   acquisition-aware rows line up with the cell-level rows. Raw p-values
 %   are kept; the adjustment selected by
@@ -42,6 +48,8 @@ opts.alpha = getFieldOr(config.stats, 'alpha', 0.05);
 opts.minAcquisitionsPerArm = getFieldOr(aa, 'minAcquisitionsPerArm', 2);
 useBlock = getFieldOr(aa, 'blockOnRepetitionRate', true) && ...
     ismember('BlockValue', cellTable.Properties.VariableNames);
+useDish = ismember('DishID', cellTable.Properties.VariableNames);
+dishOpts = struct('alpha', opts.alpha, 'minDishesPerArm', 2, 'fitNestedModel', true);
 
 groupIDs = string(cellTable.GroupID);
 groupNames = cellstr(unique(groupIDs));
@@ -52,6 +60,9 @@ for p = 1:numel(pairs)
     inPair = groupIDs == string(pairs(p).controlName) | groupIDs == string(pairs(p).treatmentName);
     isTreatment = groupIDs(inPair) == string(pairs(p).treatmentName);
     acq = string(cellTable.AcquisitionID(inPair));
+    if useDish
+        dish = string(cellTable.DishID(inPair));
+    end
     if useBlock
         opts.blockValues = double(cellTable.BlockValue(inPair));
         if all(isnan(opts.blockValues))
@@ -71,7 +82,11 @@ for p = 1:numel(pairs)
         end
         values = double(column(inPair));
         r = runAcquisitionAwareContrast(values, acq, isTreatment, opts);
-        rows{end+1, 1} = flattenRow(name, pairs(p), r); %#ok<AGROW>
+        row = flattenRow(name, pairs(p), r);
+        if useDish
+            row = addDishColumns(row, runDishLevelContrast(values, acq, dish, isTreatment, dishOpts));
+        end
+        rows{end+1, 1} = row; %#ok<AGROW>
     end
 end
 
@@ -87,6 +102,38 @@ if any(tested)
     resultTable.LmmPAdjusted(tested) = applyMultipleComparisonCorrection(resultTable.LmmP(tested), method);
 end
 resultTable.CorrectionMethod = repmat(string(method), height(resultTable), 1);
+if useDish
+    testedDish = ~isnan(resultTable.DishP);
+    resultTable.DishPAdjusted = NaN(height(resultTable), 1);
+    if any(testedDish)
+        resultTable.DishPAdjusted(testedDish) = applyMultipleComparisonCorrection(resultTable.DishP(testedDish), method);
+    end
+end
+end
+
+function row = addDishColumns(row, d)
+row.DishStatus = string(d.status);
+row.NDishesControl = d.nDishesControl;
+row.NDishesTreatment = d.nDishesTreatment;
+row.NFieldsInDishesControl = d.nFieldsControl;
+row.NFieldsInDishesTreatment = d.nFieldsTreatment;
+row.DishMeansControl = strjoin(compose('%.6g', d.dishMeansControl), ';');
+row.DishMeansTreatment = strjoin(compose('%.6g', d.dishMeansTreatment), ';');
+row.DishLabels = strjoin([d.dishLabelsControl, d.dishLabelsTreatment], ';');
+row.DishEstimate = d.dishEstimate;
+row.DishSE = d.dishSE;
+row.DishDF = d.dishDF;
+row.DishP = d.dishP;
+row.DishCILower = d.dishCI(1);
+row.DishCIUpper = d.dishCI(2);
+row.NestedStatus = string(d.nestedStatus);
+row.NestedEstimate = d.nestedEstimate;
+row.NestedDF = d.nestedDF;
+row.NestedP = d.nestedP;
+row.NestedCILower = d.nestedCI(1);
+row.NestedCIUpper = d.nestedCI(2);
+row.NestedDishSD = d.nestedDishSD;
+row.NestedDishVarianceAtBoundary = d.nestedDishVarianceAtBoundary;
 end
 
 function row = flattenRow(name, pair, r)

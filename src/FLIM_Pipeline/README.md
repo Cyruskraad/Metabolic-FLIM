@@ -42,7 +42,24 @@ Every run now also writes the following. None of them changes an existing per-ce
 
 Opt-in options: `highRes.zonePartition = 'exclusive'` assigns pixels shared by the perinuclear and peripheral bands to the strictly nearer boundary, so paired zonal comparisons use disjoint pixels; `lowRes.preserveSegmenterInstances = true` keeps Cellpose instance labels separate instead of merging touching instances through binarization.
 
-Why the acquisition-aware output matters: cells imaged in one field share preparation and imaging conditions. In simulations of the Large_FOV design without a true effect, a cell-level Mann–Whitney test rejected in 57–85% of datasets when fields explained 5–50% of the variance; the mixed model rejected in 3.0–5.5%. Acquisitions are the highest level identifiable from file names; when several fields come from one dish, the dish is the independent unit and must be recorded to estimate population uncertainty.
+Why the acquisition-aware output matters: cells imaged in one field share preparation and imaging conditions. In simulations of the Large_FOV design without a true effect, a cell-level Mann–Whitney test rejected in 57–85% of datasets when fields explained 5–50% of the variance; the mixed model rejected in 3.0–5.5%.
+
+### Dish-level contrasts
+
+When treatment is assigned to dishes and several fields are imaged per dish, the dish is the independent unit. Set `stats.acquisitionAware.dishPattern` to a regular expression whose first token names the dish in the image label, for example:
+
+- `'PD\s*(\d+)'` for labels like `Ctrl-PD1-50%-00h_3`;
+- `'(1st|2nd|3rd|4th)'` for labels like `Control_2nd PD_40 MHz_7`.
+
+The dish ID is the condition group plus the token, so the same token in two arms names two different dishes. Labels without a match form one `unlabelled` dish per group, and a warning is issued if the pattern matches no label at all.
+
+`AcquisitionAwareStatistics.csv` then gains `Dish*` columns from `runDishLevelContrast`:
+- **Summary chain:** cell values → field median → dish mean.
+- **Test:** a pooled-variance t-test on dish means (df = dishes − 2), adjusted into `DishPAdjusted`.
+- **Not testable:** `DishStatus = single_dish_in_arm` when an arm has a single dish.
+- **Cross-check:** a nested mixed model, `(1|dish) + (1|acquisition)`. With very few dishes it can estimate the dish variance at zero and then repeat the field-level answer; `NestedDishVarianceAtBoundary` flags this, and the dish-mean test is then the conservative summary.
+
+The option is off by default, and the existing columns are unchanged when it is set. On the 214-acquisition study, `runDishLevelContrast` reproduced an independent Python computation for all 260 comparisons: estimates to 1e-12 relative and p-values to 1e-14.
 
 ## Selected real-data examples
 

@@ -299,6 +299,20 @@ if isfield(config.stats, 'acquisitionAware')
     mustBePositiveScalar(aa.bootstrapIterations, 'stats.acquisitionAware.bootstrapIterations');
     mustBePositiveScalar(aa.minAcquisitionsPerArm, 'stats.acquisitionAware.minAcquisitionsPerArm');
     mustBeLogicalScalar(aa.blockOnRepetitionRate, 'stats.acquisitionAware.blockOnRepetitionRate');
+    if isfield(aa, 'dishPattern') && ~isempty(aa.dishPattern)
+        if ~((ischar(aa.dishPattern) && isrow(aa.dishPattern)) || (isstring(aa.dishPattern) && isscalar(aa.dishPattern)))
+            error('validateConfiguration:InvalidDishPattern', ...
+                'config.stats.acquisitionAware.dishPattern must be a character vector or string scalar.');
+        end
+        % MATLAB's regexp does not raise errors for malformed patterns (it
+        % silently matches nothing), so check bracket balance here; a
+        % pattern that matches no label is reported when the table is built.
+        unescaped = regexprep(char(aa.dishPattern), '\\.', '');
+        if sum(unescaped == '(') ~= sum(unescaped == ')') || sum(unescaped == '[') ~= sum(unescaped == ']')
+            error('validateConfiguration:InvalidDishPattern', ...
+                'config.stats.acquisitionAware.dishPattern has unbalanced brackets: %s', char(aa.dishPattern));
+        end
+    end
 end
 
 end

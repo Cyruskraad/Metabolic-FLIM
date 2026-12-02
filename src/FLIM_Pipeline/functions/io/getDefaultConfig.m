@@ -283,7 +283,8 @@ config.stats = struct( ...
         'bootstrapIterations',   2000, ...
         'minAcquisitionsPerArm', 2, ...
         'blockOnRepetitionRate', true, ...
-        'repetitionRatePattern', '(\d+)\s*MHz'));
+        'repetitionRatePattern', '(\d+)\s*MHz', ...
+        'dishPattern',           ''));
     % ^ acquisitionAware (2026-12): in addition to the legacy cell- or
     %   sample-level tests, fit value ~ treatment + (1 | acquisition) for
     %   every endpoint and pair (REML, Satterthwaite df), plus a Welch test
@@ -294,6 +295,15 @@ config.stats = struct( ...
     %   and labels encode different laser repetition rates within a pair
     %   (repetitionRatePattern), the rate is added as a blocking fixed
     %   effect. See runAcquisitionAwareContrast.m.
+    % ^ dishPattern (2026-12): when treatment is assigned to dishes and the
+    %   image labels name the dish, set a regular expression whose first
+    %   token (or whole match) identifies the dish within each condition
+    %   group, e.g. 'PD\s*(\d+)' for labels like 'Ctrl-PD1-50%-00h_3' or
+    %   '(1st|2nd|3rd|4th)' for 'Control_2nd PD_40 MHz_7'. Labels without a
+    %   match form one 'unlabelled' dish per group. The statistics table then
+    %   adds dish-level contrasts (cells -> field median -> dish mean, t-test
+    %   on dish means, nested mixed-model cross-check). Empty (default) = off,
+    %   and the outputs are unchanged. See runDishLevelContrast.m.
     % ^ The legacy OMI is normalized separately inside every image, which
     %   constrains each image mean to approximately one. It is exported
     %   for compatibility/within-image heterogeneity, but is not a valid
