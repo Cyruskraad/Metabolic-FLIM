@@ -8,6 +8,10 @@ function cellTable = buildAcquisitionAwareCellTable(mode, dataTable, groupIDs, v
 %   groupIDs is the condition group of each dataTable row.
 %   BlockValue is the laser repetition rate parsed from the label with
 %   config.stats.acquisitionAware.repetitionRatePattern (NaN when absent).
+%   When config.stats.acquisitionAware.dishPattern is set, DishID is
+%   "<GroupID>/<dish token>" with the token parsed from the label (first
+%   regular-expression token, or the whole match); labels without a match
+%   become "<GroupID>/unlabelled".
 
 variableNames = cellstr(variableNames);
 pattern = '(\d+)\s*MHz';
@@ -59,4 +63,35 @@ for a = 1:numel(uniqueAcq)
 end
 rates(:) = acqRates(idx);
 cellTable.BlockValue = rates;
+
+dishPattern = '';
+if isfield(config.stats, 'acquisitionAware') && isfield(config.stats.acquisitionAware, 'dishPattern')
+    dishPattern = char(config.stats.acquisitionAware.dishPattern);
+end
+if ~isempty(dishPattern)
+    acqToken = strings(numel(uniqueAcq), 1);
+    for a = 1:numel(uniqueAcq)
+        acqToken(a) = dishTokenFromLabel(uniqueAcq(a), dishPattern);
+    end
+    if all(acqToken == "unlabelled")
+        warning('buildAcquisitionAwareCellTable:DishPatternMatchedNothing', ...
+            ['dishPattern ''%s'' matched none of the %d image labels; every group ' ...
+             'becomes a single dish, so no dish-level test is possible.'], dishPattern, numel(uniqueAcq));
+    end
+    cellTable.DishID = string(cellTable.GroupID) + "/" + acqToken(idx);
+end
+end
+
+function token = dishTokenFromLabel(label, pattern)
+tokens = regexp(char(label), pattern, 'tokens', 'once');
+if ~isempty(tokens) && any(~cellfun(@isempty, tokens))
+    token = string(strjoin(tokens(~cellfun(@isempty, tokens)), "_"));
+    return;
+end
+match = regexp(char(label), pattern, 'match', 'once');
+if ~isempty(match)
+    token = string(match);
+else
+    token = "unlabelled";
+end
 end
