@@ -101,15 +101,14 @@ function zonalStats = analyzeZonalMetabolism(nadhIntensity, nadhLifetime, ...
 %   See also COMPUTEHIGHRESMETRICS, ANALYZEMITOZONALDISTRIBUTION,
 %   GETDEFAULTCONFIG.
 
-perinuclearDistThreshold = round(config.highRes.perinuclearZoneWidth_um / pixelSize_um);
-peripheralDistThreshold  = round(config.highRes.peripheralZoneWidth_um  / pixelSize_um);
+% Zone construction is shared with ANALYZEMITOZONALDISTRIBUTION through
+% BUILDINTRACELLULARZONES so both functions always use identical bands.
+zones = buildIntracellularZones(cellMask, nucleiMask, pixelSize_um, config);
+cytoplasmMask = zones.cytoplasmMask;
+perinuclearMask = zones.perinuclearMask;
+peripheralMask = zones.peripheralMask;
 
-cytoplasmMask = cellMask & ~nucleiMask;
-nucleusDistance = bwdist(nucleiMask);
-cellBoundaryDistance = bwdist(~cellMask);
 
-perinuclearMask = (nucleusDistance <= perinuclearDistThreshold) & cytoplasmMask;
-peripheralMask = (cellBoundaryDistance <= peripheralDistThreshold) & cytoplasmMask;
 
 zonalStats = struct();
 zonalStats.perinuclearPixelCount = nnz(perinuclearMask);

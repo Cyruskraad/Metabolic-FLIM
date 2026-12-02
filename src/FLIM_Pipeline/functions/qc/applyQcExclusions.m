@@ -31,9 +31,15 @@ switch tableKind
         filteredTable = dataTable;
         nBefore = 0;
         flagOffset = 0;
+        % BUG FIX (2026-12): the segmentation-provenance columns added with
+        % the adapter interface are per-sample text, not per-cell vectors.
+        % Omitting them made every real low-resolution exclusion run fail
+        % with PerCellLengthMismatch.
         perSampleColumns = {'CellNumber', 'SegmentationMethodUsed', ...
             'SegmentationFallbackReason', 'LifetimeInputUnitResolved', ...
-            'LifetimeScaleToNanoseconds'};
+            'LifetimeScaleToNanoseconds', 'SegmentationAdapterName', ...
+            'SegmentationAdapterVersion', 'SegmentationModelId', ...
+            'SegmentationModelSHA256'};
 
         for row = 1:height(dataTable)
             cellIDs = dataTable.CellIDs{row};

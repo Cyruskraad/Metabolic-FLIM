@@ -240,6 +240,10 @@ for c = 1:nInstances
         row.SegmentationModelId = "";
         row.SegmentationModelSHA256 = "";
     end
+    % QC flag (2026-12): a cell cut by the field edge has truncated area,
+    % network and peripheral band (the edge is not a cell boundary).
+    row.TouchesImageBorder = any(thisCellMask([1 end], :), 'all') || ...
+        any(thisCellMask(:, [1 end]), 'all');
     row.LifetimeInputUnitResolved = string(nadhLifetimeInfo.resolvedInputUnit);
     row.LifetimeScaleToNanoseconds = nadhLifetimeInfo.scaleToNanoseconds;
 

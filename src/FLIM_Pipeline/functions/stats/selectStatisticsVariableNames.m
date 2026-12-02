@@ -29,6 +29,11 @@ if config.phasor.enabled
         {'NADH_Phasor_G', 'NADH_Phasor_S', 'FAD_Phasor_G', 'FAD_Phasor_S'}];
 end
 
+% Endpoints added in December 2026 are analysed by the acquisition-aware
+% statistics only. Keeping them out of the legacy panel leaves its variable
+% set, seeded bootstrap stream and correction family unchanged.
+diagnostic = [diagnostic, acquisitionAwareOnlyEndpoints()];
+diagnostic = [diagnostic, {'TouchesImageBorder'}];
 if strcmp(mode, 'lowres') && ...
         ~config.stats.includeLegacyWithinImageOmiInInference
     diagnostic = [diagnostic, {'OMI_Index', 'OMI_WithinImageNormalized'}];
@@ -36,4 +41,9 @@ end
 
 selected = setdiff(selected, diagnostic, 'stable');
 
+end
+
+function names = acquisitionAwareOnlyEndpoints()
+names = {'ORR_RatioOfSums', 'MitoNetworkLength_perCellArea_um_inv', ...
+    'MitoNetworkLength_perMitoArea_um_inv'};
 end
