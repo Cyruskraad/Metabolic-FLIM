@@ -74,14 +74,16 @@ a2 = copyDataset(hrRoot, fullfile(genRoot, 'failclosed_calibration'));
 field = char(hrTruth.fieldLabel(1));
 retagResolution(fullfile(a2, 'RawData', 'FAD', field), 0.5);
 [failed, msg] = preflightFails(fullfile(a2, 'RawData'), fullfile(workRoot, 'must-not-exist-a2'));
-checks(end + 1) = check('A2_calibrationMismatch', 'preflight', 'highres copy', 'stopped with error', ...
-    double(failed), 1, verdictOf(failed && ~isfolder(fullfile(workRoot, 'must-not-exist-a2'))), msg);
+rightReason = startsWith(msg, {'validateDatasetSpatialScale:', 'detectSpatialScale:'});
+checks(end + 1) = check('A2_calibrationMismatch', 'preflight', 'highres copy', 'stopped with a calibration error', ...
+    double(failed && rightReason), 1, verdictOf(failed && rightReason && ~isfolder(fullfile(workRoot, 'must-not-exist-a2'))), msg);
 a3 = copyDataset(lrRoot, fullfile(genRoot, 'failclosed_units'));
 field = char(lrTruth.fieldLabel(1));
 rescaleTiff(fullfile(a3, 'RawData', 'NADH', field, [field '_tau_Av_Amp.tiff']), 1e9);
 [failed, msg] = preflightFails(fullfile(a3, 'RawData'), fullfile(workRoot, 'must-not-exist-a3'));
-checks(end + 1) = check('A3_mixedLifetimeUnits', 'preflight', 'lowres copy', 'stopped with error', ...
-    double(failed), 1, verdictOf(failed), msg);
+rightReason = startsWith(msg, {'validateDatasetLifetimeUnits:', 'convertLifetimeImageToNanoseconds:'});
+checks(end + 1) = check('A3_mixedLifetimeUnits', 'preflight', 'lowres copy', 'stopped with a lifetime-unit error', ...
+    double(failed && rightReason), 1, verdictOf(failed && rightReason && ~isfolder(fullfile(workRoot, 'must-not-exist-a3'))), msg);
 
 %% High-resolution example: classical, reference, U-Net
 try
@@ -300,8 +302,13 @@ end
 
 %% ------------------------------------------------------------------------
 function c = baseConfig(outputRoot)
+% Model-free defaults for preflight checks: routing, calibration and units
+% do not depend on the segmentation route, and the AI routes would add an
+% unrelated dependency check.
 c = getDefaultConfig();
 c.outputRoot = outputRoot;
+c.lowRes.segmentationMethod = 'classical';
+c.highRes.segmentationMethod = 'classical';
 end
 
 function [runsInfo, outRoot] = runOne(runsInfo, name, datasetDir, mode, route, runRoot, opt, qcOn)
