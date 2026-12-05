@@ -80,7 +80,7 @@ switch branch
         config.controlKeyword = 'Ctrl';
         config.geometry = struct( ...
             'cellsPerField', [125 150], ...        % real Large_FOV fields: 27-306 cells
-            'cellDiameter_um', [25 40], ...        % 7.5-12 pixels; median real mask ~80 pixels
+            'cellDiameter_um', [28 44], ...        % 8.4-13 pixels; median real mask ~80 pixels
             'cellAspect', [0.6 1.0], ...
             'minGap_px', 2);                       % cells do not touch
         config.photons = struct('background', 200, 'cell', 620);

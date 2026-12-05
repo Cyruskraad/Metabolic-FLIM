@@ -100,6 +100,7 @@ for f = 1:nFields
 
     % Per-cell known values: geometry + truth, one row per reference cell.
     geomTable = struct2table(geom.cells, 'AsArray', true);
+    geomTable = renamevars(geomTable, 'label', 'cellLabel');
     truthTable = struct2table(truth, 'AsArray', true);
     truthTable.cellLabel = [];
     truthTable.area_px = [];
