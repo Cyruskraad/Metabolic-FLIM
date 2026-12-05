@@ -148,6 +148,9 @@ classdef testReportingPolicy < matlab.unittest.TestCase
         function testOmiOverlayNeutralModeNeedsNoIntensity(testCase)
             labels = zeros(20, 20); labels(3:8, 3:8) = 1; labels(12:18, 12:18) = 2;
             fig = generateOMIOverlay(labels, [0.2 0.8], [], [], 3.3, 20, 'neutral');
+            testCase.verifyEqual(char(fig.Visible), 'off', ...
+                'The default OMI figure is built off screen at a fixed size.');
+            testCase.verifyEqual(fig.Position(3:4), [900 760]);
             testCase.addTeardown(@() close(fig));
             testCase.verifyNotEmpty(findobj(fig, 'Type', 'Image'));
             testCase.verifyError(@() generateOMIOverlay(labels, [0.2 0.8], [], [], 3.3, 20), ...

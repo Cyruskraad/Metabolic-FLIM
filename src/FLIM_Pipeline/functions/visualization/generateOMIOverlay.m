@@ -181,8 +181,17 @@ function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensi
     blended = colorOverlay .* alphaMask + backgroundRGB .* (1 - alphaMask);
 
     % ---- Draw the figure ----
-    figHandle = figure('Visible', 'on');
-    imshow(blended);
+    if neutralBackground
+        % Default view: build the figure off screen at a fixed size so the
+        % saved overlay does not depend on the session's display (a -batch
+        % run and a desktop run gave different rasters with a visible,
+        % default-sized window).
+        figHandle = figure('Visible', 'off', 'Color', 'w', 'Position', [100 100 900 760]);
+        imshow(blended, 'Parent', axes(figHandle));
+    else
+        figHandle = figure('Visible', 'on');
+        imshow(blended);
+    end
     hold on;
 
     addScaleBar(gca, size(labeledMask), pixelSize_um, scaleBarLength_um, 'bottom-right', 'white');
@@ -211,6 +220,9 @@ function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensi
         'VerticalAlignment', 'top', 'Tag', 'OMIExtremaAnnotation');
 
     hold off;
+    if neutralBackground
+        figHandle.Position = [100 100 900 760];   % imshow resizes a new figure
+    end
 end
 
 function I_final = enhanceIntensityBackground(intensityImage)
