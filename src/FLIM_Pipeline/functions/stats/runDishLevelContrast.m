@@ -41,7 +41,9 @@ function result = runDishLevelContrast(values, acquisitionIDs, dishIDs, isTreatm
 %     dishEstimate (PBM minus control mean of dish means), dishSE, dishDF,
 %     dishT, dishP, dishCI (1x2),
 %     nestedStatus, nestedEstimate, nestedSE, nestedDF, nestedP, nestedCI,
-%     nestedDishSD, nestedDishVarianceAtBoundary, message.
+%     nestedDishSD, nestedDishVarianceAtBoundary, nestedMessage (a fitlme
+%     warning, such as a nearly perfect fit, recorded instead of printed),
+%     message.
 %
 %   Errors: runDishLevelContrast:SizeMismatch,
 %   runDishLevelContrast:AcquisitionInSeveralDishes,
@@ -149,7 +151,7 @@ end
 try
     tbl = table(values, double(isTreatment), categorical(dish), categorical(acq), ...
         'VariableNames', {'y', 'treatment', 'dish', 'acquisition'});
-    lme = fitlme(tbl, 'y ~ 1 + treatment + (1|dish) + (1|acquisition)', 'FitMethod', 'REML');
+    [lme, fitWarning] = fitMixedModelQuietly(tbl, 'y ~ 1 + treatment + (1|dish) + (1|acquisition)');
     [~, ~, stats] = fixedEffects(lme, 'DFMethod', 'satterthwaite', 'Alpha', alpha);
     idx = strcmp(stats.Name, 'treatment');
     result.nestedEstimate = stats.Estimate(idx);
@@ -167,6 +169,9 @@ try
     total = dishVar + acqVar + mse;
     result.nestedDishVarianceAtBoundary = total > 0 && dishVar <= 1e-8 * total;
     result.nestedStatus = 'ok';
+    if ~isempty(fitWarning)
+        result.nestedMessage = ['fitlme warning: ' fitWarning];
+    end
 catch ME
     result.nestedStatus = 'fit_failed';
     result.message = string(ME.message);
@@ -182,7 +187,7 @@ r = struct('status', 'insufficient_dishes', 'nDishesControl', 0, 'nDishesTreatme
     'dishEstimate', NaN, 'dishSE', NaN, 'dishDF', NaN, 'dishT', NaN, 'dishP', NaN, 'dishCI', [NaN NaN], ...
     'nestedStatus', 'not_run', 'nestedEstimate', NaN, 'nestedSE', NaN, 'nestedDF', NaN, ...
     'nestedP', NaN, 'nestedCI', [NaN NaN], 'nestedDishSD', NaN, 'nestedDishVarianceAtBoundary', false, ...
-    'message', "");
+    'nestedMessage', "", 'message', "");
 end
 
 function value = getFieldOr(s, name, default)
