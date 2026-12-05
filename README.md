@@ -9,7 +9,9 @@ private GitHub repository:
 ## Repository scope
 
 The tracked repository contains the `src/` source snapshot, two small paired
-example acquisitions, and text-based `traces/` provenance. Large microscopy datasets, generated
+real example acquisitions, two synthetic example datasets with reference masks
+and known values (`src/SyntheticDataGenerator/examples/`), and text-based
+`traces/` provenance. Large microscopy datasets, generated
 results, trained model weights, MATLAB workspaces, rendered figures,
 spreadsheets, PDFs, and other binary artifacts remain in the controlled local
 project storage and are excluded by `.gitignore`.
@@ -40,6 +42,9 @@ defaults to scale-aware segmentation and records run provenance. The
 [synthetic fixture generator](src/SyntheticDataGenerator/) supplies
 an independent way to exercise the fitted-TIFF input contract.
 
-The modular code is staged for review. The manuscript's results reference a
-separate archived source freeze from 31 August 2026. See the pipeline README
-for reproduction requirements and the scope of the candidate.
+The December 2026 revision of the software paper reports results produced
+with commit `6ed4ba4` of branch `claude/workflow-display-revision`; earlier
+manuscript versions referenced an archived source freeze from 31 August 2026.
+See the pipeline README for requirements, and
+[`src/SyntheticDataGenerator/examples`](src/SyntheticDataGenerator/examples/README.md)
+for the synthetic datasets and how to verify the pipeline on them.

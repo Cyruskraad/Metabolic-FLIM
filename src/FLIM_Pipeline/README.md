@@ -7,11 +7,14 @@ records the effective configuration, input inventory and resulting files.
 
 ## Requirements and entry points
 
-The archived engineering verification used MATLAB R2025b Update 5.
-The main dependencies are Image Processing Toolbox, Statistics and Machine
-Learning Toolbox, and the branch-specific Cellpose or U-Net dependencies.
-High-resolution AI segmentation needs separately supplied adapter code and a
-trained model. The low-resolution overlay path also uses Wavelet Toolbox.
+The December 2026 verification used MATLAB R2025b Update 4 (the archived
+engineering verification of August 2026 used Update 5). The main dependencies
+are Image Processing Toolbox, Statistics and Machine Learning Toolbox, and the
+branch-specific Cellpose or U-Net dependencies. High-resolution AI segmentation
+needs separately supplied adapter code and a trained model; `selfTest` reports
+it as missing until `config.segmentationDependencyDir` points to it. Wavelet
+Toolbox is needed only for the optional photon-count overlay backgrounds
+(`display.channelIntensityViews = true`).
 
 ```matlab
 pipelineDir = fullfile(pwd, 'src', 'FLIM_Pipeline');
