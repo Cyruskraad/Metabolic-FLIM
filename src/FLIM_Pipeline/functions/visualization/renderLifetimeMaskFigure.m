@@ -69,6 +69,10 @@ switch char(mode)
             'Interpreter', 'none', 'FontSize', 10);
         addLifetimeColorbar(ax, cmap, range_ns, tauLabel);
         addScaleBar(ax, [rows cols], pixelSize_um, 100, 'bottom-right', 'white');
+        % imshow resizes a new figure to the image's native size (about
+        % 300 pixels for a Large_FOV field), which shrank the saved overlay
+        % below the data resolution; restore the intended figure size.
+        figHandle.Position = [100 100 900 720];
         panels = {struct('panel', 'single', ...
             'shows', 'NAD(P)H tau_Av_Amp inside the segmented cells; cell outlines (white), cells touching the field edge (magenta)')};
     case 'highres'

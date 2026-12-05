@@ -104,6 +104,22 @@ classdef testReportingPolicy < matlab.unittest.TestCase
                 'Pixels outside cells must be the neutral background, not an image.');
         end
 
+        function testLowResLifetimeFigureKeepsItsSize(testCase)
+            % imshow shrinks a new figure to the image's native size; the saved
+            % Large_FOV overlay must not fall below the data resolution.
+            labels = zeros(300, 300);
+            labels(100:110, 100:110) = 1;
+            policy = resolveReportingPolicy(getDefaultConfig());
+            fig = renderLifetimeMaskFigure(ones(300, 300), struct('cellLabels', labels), ...
+                'Synthetic_LF', 100 / 30, 'lowres', policy);
+            testCase.addTeardown(@() close(fig));
+            testCase.verifyGreaterThanOrEqual(fig.Position(3:4), [900 720]);
+            ax = findobj(fig, 'Type', 'Axes');
+            ax.Units = 'pixels';
+            testCase.verifyGreaterThanOrEqual(min(ax.Position(3:4)), 300, ...
+                'The image axes must hold at least one screen pixel per data pixel.');
+        end
+
         function testHighResLifetimeFigureListsMasks(testCase)
             labels = zeros(50, 50);
             labels(10:40, 10:40) = 1;
