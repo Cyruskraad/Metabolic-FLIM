@@ -1,0 +1,5 @@
+fieldLabel,arm,dish,field,photonScale,edgeCell,fadShiftRows_px,fadShiftCols_px,designedDifference_ns,dishEffect_ns,fieldEffect_ns,nCells
+SynthHR-Control-PD1_1,Control,1,1,1,0,0,0,0,0,-0,2
+SynthHR-Control-PD2_1,Control,2,1,1,1,0,0,0,0,0,2
+SynthHR-PBM-PD1_1,PBM,1,1,1,0,0,0,0.04,-0,0,2
+SynthHR-PBM-PD2_1,PBM,2,1,1,0,0,0,0.04,0,0,2
