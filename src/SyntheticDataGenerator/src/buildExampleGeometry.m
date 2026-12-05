@@ -6,7 +6,7 @@ function geom = buildExampleGeometry(config, field, rngStream)
 %   CONFIG.geometry with the random stream RNGSTREAM. The returned masks
 %   are the reference masks written with the dataset.
 %
-%   Low resolution: 125-150 non-touching elliptical cells of 25-40 um
+%   Low resolution: 125-150 non-touching elliptical cells of 28-44 um
 %   placed uniformly over the 1-mm field; cells may extend beyond the
 %   field edge, as real Large_FOV cells do, and are then truncated.
 %
