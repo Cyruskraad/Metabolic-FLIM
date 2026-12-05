@@ -293,6 +293,34 @@ if isfield(config, 'registration')
             'config.registration.minPeakCorrelation must be a scalar in [0, 1].');
     end
 end
+if isfield(config.stats, 'includeChannelIntensityEndpoints')
+    mustBeLogicalScalar(config.stats.includeChannelIntensityEndpoints, ...
+        'stats.includeChannelIntensityEndpoints');
+end
+if isfield(config, 'display')
+    dp = config.display;
+    if ~isstruct(dp) || ~isscalar(dp)
+        error('validateConfiguration:InvalidDisplay', 'config.display must be a scalar struct.');
+    end
+    if isfield(dp, 'channelIntensityViews')
+        mustBeLogicalScalar(dp.channelIntensityViews, 'display.channelIntensityViews');
+    end
+    if isfield(dp, 'lifetimeRange_ns')
+        r = dp.lifetimeRange_ns;
+        if ~(isnumeric(r) && isreal(r) && numel(r) == 2 && all(isfinite(r)) && r(1) >= 0 && r(2) > r(1))
+            error('validateConfiguration:InvalidDisplay', ...
+                'config.display.lifetimeRange_ns must be [low high] with 0 <= low < high (got %s).', mat2str(r));
+        end
+    end
+    if isfield(dp, 'lifetimeColormap')
+        cm = dp.lifetimeColormap;
+        allowed = {'parula', 'turbo', 'hot', 'gray', 'jet', 'cool'};
+        if ~((ischar(cm) || (isstring(cm) && isscalar(cm))) && ismember(char(cm), allowed))
+            error('validateConfiguration:InvalidDisplay', ...
+                'config.display.lifetimeColormap must be one of: %s.', strjoin(allowed, ', '));
+        end
+    end
+end
 if isfield(config.stats, 'acquisitionAware')
     aa = config.stats.acquisitionAware;
     mustBeLogicalScalar(aa.enabled, 'stats.acquisitionAware.enabled');

@@ -14,6 +14,14 @@ function figHandle = renderHighResMaskOverlay(nadhIntensity, cellMask, nucleiMas
 %   this pipeline's overlay colors against the original and asked for an
 %   exact match; see ENGINEERING_LOG.md for the full before/after).
 %
+%   December 2026: this two-panel view is drawn only when
+%   config.display.channelIntensityViews is true (or the saved
+%   configuration predates that setting). The background is the NAD(P)H
+%   photon-count image (the Events token, the same image the built-in
+%   segmenters receive), not the fitted intensity I_Sum, and the panel
+%   titles now say so; they previously read "Processed NADH". The default
+%   overlay is RENDERLIFETIMEMASKFIGURE.
+%
 %   Left panel: the processed NADH image alone. Right panel: cell mask in
 %   GREEN, nucleus mask in BLUE, mito mask in RED, each alpha-blended at
 %   0.3 over the same processed NADH background - the original's exact
@@ -67,7 +75,7 @@ figHandle = figure('Position', [100 100 1000 500], 'Color', 'w', 'Visible', 'off
 % Panel 1: processed NADH alone.
 subplot(1, 2, 1);
 imshow(NADHproc, []);
-title('Processed NADH', 'FontSize', 14);
+title('NAD(P)H photon counts (Events), processed', 'FontSize', 13);
 addScaleBar(gca, [h, w], effectivePixelSize_um, 10, 'bottom-right', 'k');
 
 % Panel 2: cell (green) / nucleus (blue) / mito (red) overlay, alpha 0.3.
@@ -82,7 +90,7 @@ rgb = overlayMaskRGB(rgb, nucMaskUp, [0 0 1], 0.3);
 rgb = overlayMaskRGB(rgb, mitoMaskUp, [1 0 0], 0.3);
 
 imshow(rgb, []);
-title(sprintf('%s - NADH Masks Overlay', label), 'FontSize', 14, 'Interpreter', 'none');
+title(sprintf('%s - masks over NAD(P)H photon counts', label), 'FontSize', 13, 'Interpreter', 'none');
 addScaleBar(gca, [h, w], effectivePixelSize_um, 10, 'bottom-right', 'k');
 
 end

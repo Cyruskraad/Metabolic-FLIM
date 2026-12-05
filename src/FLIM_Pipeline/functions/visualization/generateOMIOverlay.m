@@ -1,4 +1,4 @@
-function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensity, fadIntensity, pixelSize_um, scaleBarLength_um)
+function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensity, fadIntensity, pixelSize_um, scaleBarLength_um, backgroundMode)
 %GENERATEOMIOVERLAY Render a per-cell OMI-index color overlay on real NADH/FAD intensity.
 %
 %   figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensity, ...
@@ -7,6 +7,11 @@ function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensi
 %   (OMI) value (via the jet colormap), alpha-blended over an enhanced,
 %   real NADH+FAD intensity background, with a scale bar, colorbar, and
 %   min/max OMI annotation.
+%
+%   generateOMIOverlay(..., 'neutral') (December 2026 default, see
+%   RESOLVEREPORTINGPOLICY) draws the same per-cell colours on a uniform
+%   dark-grey background; nadhIntensity and fadIntensity may then be [].
+%   The default backgroundMode 'intensity' keeps the behaviour below.
 %
 %   INPUTS
 %     labeledMask    - labeled (or logical) cell mask, same size as
@@ -105,6 +110,18 @@ function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensi
 %   min/max annotation) is unchanged.
 
     % ---- Bug fix (a): require real background data, never fabricate it ----
+    if nargin < 7 || isempty(backgroundMode)
+        backgroundMode = 'intensity';
+    end
+    neutralBackground = strcmpi(char(backgroundMode), 'neutral');
+    if ~neutralBackground && ~strcmpi(char(backgroundMode), 'intensity')
+        error('generateOMIOverlay:InvalidBackgroundMode', ...
+            'backgroundMode must be ''intensity'' or ''neutral''.');
+    end
+    if neutralBackground
+        nadhIntensity = zeros(size(labeledMask));
+        fadIntensity = zeros(size(labeledMask));
+    end
     if isempty(nadhIntensity) || isempty(fadIntensity) || ~isequal(size(nadhIntensity), size(labeledMask))
         error('generateOMIOverlay:MissingBackgroundImage', ...
             ['A real NADH/FAD intensity image is required to render the OMI overlay background.\n' ...
@@ -120,8 +137,12 @@ function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensi
              'loading instead of proceeding with fake data.']);
     end
 
-    intensityImage = nadhIntensity + fadIntensity;
-    enhancedBackground = enhanceIntensityBackground(intensityImage);
+    if neutralBackground
+        enhancedBackground = 0.12 * ones(size(labeledMask));
+    else
+        intensityImage = nadhIntensity + fadIntensity;
+        enhancedBackground = enhanceIntensityBackground(intensityImage);
+    end
 
     % ---- OMI colormap (per-image normalization, preserved caveat (c)) ----
     omiNorm = rescale(omiIndexValues, 0, 1);
