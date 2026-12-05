@@ -1,0 +1,620 @@
+{
+  "schema": "metabolic-flim-synthetic-example/1",
+  "statement": "Synthetic fitted maps for testing fitted-map processing. No decays were simulated or fitted. Not biological data.",
+  "branch": "highres",
+  "variant": "example",
+  "randomSeed": 2.0261205E+7,
+  "pixelSize_um": 0.4,
+  "imageSize_px": [
+    200,
+    200
+  ],
+  "lifetimeStorageUnit": "seconds",
+  "dishPattern": "PD\\s*(\\d+)",
+  "generatedWith": {
+    "matlab": "25.2.0.3150157 (R2025b) Update 4",
+    "generatorConfig": "getSyntheticExampleConfig"
+  },
+  "config": {
+    "schema": "metabolic-flim-synthetic-example/1",
+    "branch": "highres",
+    "variant": "example",
+    "lifetimeStorageUnit": "seconds",
+    "tiffSoftwareTag": "Metabolic-FLIM SyntheticDataGenerator (synthetic fitted maps; not SymPhoTime)",
+    "dishPattern": "PD\\s*(\\d+)",
+    "pixelSize_um": 0.4,
+    "imageSize_px": [
+      200,
+      200
+    ],
+    "labelPrefix": "SynthHR",
+    "controlKeyword": "Control",
+    "geometry": {
+      "cellsPerField": 2,
+      "cellMajor_um": [
+        44,
+        54
+      ],
+      "cellMinor_um": [
+        18,
+        22
+      ],
+      "cellRotation_deg": [
+        -12,
+        12
+      ],
+      "nucleusMajorFraction": [
+        0.3,
+        0.36
+      ],
+      "nucleusMinorFraction": [
+        0.52,
+        0.6
+      ],
+      "mitoSegmentsPerCell": [
+        26,
+        34
+      ],
+      "mitoSegmentLength_um": [
+        2.4,
+        6
+      ],
+      "mitoHalfWidth_px": 1,
+      "mitoMinGap_px": 2,
+      "mitoNucleusBuffer_px": 2,
+      "mitoPerinuclearBias": 0.65,
+      "zoneWidth_um": 3
+    },
+    "photons": {
+      "background": 150,
+      "cytoplasm": 380,
+      "mitochondria": 900,
+      "nucleus": 260
+    },
+    "treatmentKeyword": "PBM",
+    "noise": {
+      "freeFraction": 1,
+      "tau1Relative": 0.9,
+      "tau2Relative": 0.6,
+      "intensityRelative": 0.5,
+      "xi2Mean": 1.05,
+      "xi2Sd": 0.06
+    },
+    "nadh": {
+      "tauFree_ns": 0.45,
+      "tauBound_ns": 3.2,
+      "tauFreeCellSd_ns": 0.015,
+      "tauBoundCellSd_ns": 0.08,
+      "freeFraction": {
+        "cytoplasm": 0.8,
+        "mitochondria": 0.73,
+        "nucleus": 0.83,
+        "background": 0.8
+      },
+      "freeFractionCellSd": 0.015
+    },
+    "fad": {
+      "tauBound_ns": 0.4,
+      "tauFree_ns": 2.6,
+      "boundFraction": 0.7,
+      "boundFractionCellSd": 0.03
+    },
+    "orr": {
+      "mean": 2,
+      "cellSd": 0.15
+    },
+    "designedDifference_ns": 0.04,
+    "dishSd_ns": 0,
+    "fieldSd_ns": 0,
+    "qcInjection": {
+      "lowPhotonFraction": 0,
+      "lowPhotonScale": 0.12,
+      "xi2FailFraction": 0,
+      "xi2FailMean": 4
+    },
+    "fadShift_px": 0,
+    "randomSeed": 2.0261205E+7,
+    "sameGeometryForAllFields": false,
+    "outputRoot": ""
+  },
+  "fields": [
+    {
+      "fieldLabel": "SynthHR-Control-PD1_1",
+      "arm": "Control",
+      "dish": 1,
+      "field": 1,
+      "photonScale": 1,
+      "edgeCell": false,
+      "fadShiftRows_px": 0,
+      "fadShiftCols_px": 0,
+      "designedDifference_ns": 0,
+      "dishEffect_ns": 0,
+      "fieldEffect_ns": -0,
+      "nCells": 2
+    },
+    {
+      "fieldLabel": "SynthHR-Control-PD2_1",
+      "arm": "Control",
+      "dish": 2,
+      "field": 1,
+      "photonScale": 1,
+      "edgeCell": true,
+      "fadShiftRows_px": 0,
+      "fadShiftCols_px": 0,
+      "designedDifference_ns": 0,
+      "dishEffect_ns": 0,
+      "fieldEffect_ns": 0,
+      "nCells": 2
+    },
+    {
+      "fieldLabel": "SynthHR-PBM-PD1_1",
+      "arm": "PBM",
+      "dish": 1,
+      "field": 1,
+      "photonScale": 1,
+      "edgeCell": false,
+      "fadShiftRows_px": 0,
+      "fadShiftCols_px": 0,
+      "designedDifference_ns": 0.04,
+      "dishEffect_ns": -0,
+      "fieldEffect_ns": 0,
+      "nCells": 2
+    },
+    {
+      "fieldLabel": "SynthHR-PBM-PD2_1",
+      "arm": "PBM",
+      "dish": 2,
+      "field": 1,
+      "photonScale": 1,
+      "edgeCell": false,
+      "fadShiftRows_px": 0,
+      "fadShiftCols_px": 0,
+      "designedDifference_ns": 0.04,
+      "dishEffect_ns": 0,
+      "fieldEffect_ns": 0,
+      "nCells": 2
+    }
+  ],
+  "files": [
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD1_1_CellLabels.tif",
+      "sha256": "1073a18ad3c4e70943113361ba6331d5ceb964bc7ce6d7257d63ec045aef8b13",
+      "bytes": 1584
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD1_1_CytoplasmMask.tif",
+      "sha256": "3f2a83b730de1a3d272432f2c24c15cdaa54d4bc5be74a2007bd81c07e88f1f1",
+      "bytes": 1026
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD1_1_MitoMask.tif",
+      "sha256": "7ab5b72bb3c48dd10b7e1099e147893e1d15ab84e15e40dd18673c4627fb5fcd",
+      "bytes": 1350
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD1_1_NucleusMask.tif",
+      "sha256": "9917cdac1d97cbc758ae828fe41dde49a6f01d80d302e86d1a5f3af6b05ffd58",
+      "bytes": 798
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD2_1_CellLabels.tif",
+      "sha256": "1102c53fa4b516a3f6f164d6fc7796702bb63de8ff7b8186dbcd235e4b63034b",
+      "bytes": 1630
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD2_1_CytoplasmMask.tif",
+      "sha256": "b9d3ebe0a45f24f57c682ce4d3cec10b410897f7a0dee82239724cf0d8661350",
+      "bytes": 1068
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD2_1_MitoMask.tif",
+      "sha256": "818234f17a71ee36493e223cd347d963fd08f48e691fcc0aa337ca15152b85ca",
+      "bytes": 1434
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-Control-PD2_1_NucleusMask.tif",
+      "sha256": "527626589940e75d14ec6be118469471cedabc827e6e154299d19fc5b103c38a",
+      "bytes": 810
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD1_1_CellLabels.tif",
+      "sha256": "d47afe3174829943c1288e2c81da3bc9973128d58ce18869a7f25f61f69b1193",
+      "bytes": 1590
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD1_1_CytoplasmMask.tif",
+      "sha256": "6a3950d51b7e8e6d75899fe8b91fb37e52cf1e7e32eb9b4f1ccf4c8167b86ddd",
+      "bytes": 1034
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD1_1_MitoMask.tif",
+      "sha256": "7e76d48a05b4c83e0e79d66b6a5c99beef71a39e05c20d7bab435154dcd8eb05",
+      "bytes": 1506
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD1_1_NucleusMask.tif",
+      "sha256": "06ab5a6b06f02527ad264fa28719afc36f11de93930c95177cbf18808b56ba65",
+      "bytes": 800
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD2_1_CellLabels.tif",
+      "sha256": "0adf0889c1ae8a6203b16adda6981337033d1984c6fff7de10b921a04a54d856",
+      "bytes": 1858
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD2_1_CytoplasmMask.tif",
+      "sha256": "a6f8d9f63a7e43652d6359292a61901ebfa3c4d940ef0a9d44604276103f6911",
+      "bytes": 1066
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD2_1_MitoMask.tif",
+      "sha256": "7fd5f0046bd9d1914fd6d0f99db1a00af89040c0f1f2e66631e46a3e8995f112",
+      "bytes": 1432
+    },
+    {
+      "path": "GroundTruth/Masks/SynthHR-PBM-PD2_1_NucleusMask.tif",
+      "sha256": "3dccbcad1b18558e8cb252c8335884f943631a4f3755aa45fbc33ae5a966cee3",
+      "bytes": 804
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_A_rel(0).tiff",
+      "sha256": "52bccd9ea60ea10068d65aa009305da2c14fbd32da741794880a417d5a7b3d62",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_A_rel(1).tiff",
+      "sha256": "c16b9e36ce59656dac48a7336d5b39b8ef11cac3d4987598a5fd94b1cc8eacc2",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Events.tiff",
+      "sha256": "f37a7ac89a157b35551baaf2f4f566d829f0fe583da839d458c962527f941ce9",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_I_Sum.tiff",
+      "sha256": "786d07fe213ffc9f7afa7113bf1e571ff7d50bd8cd2c39967df667a2b30288e6",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Tau[1].tiff",
+      "sha256": "c93b65f908fc4ee0711c37cf679a522fdfe46027d9c1cdb6eb779827a594a5f2",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Tau[2].tiff",
+      "sha256": "6f9640b99c8b4fbd01ee0b522b0d47a5ba497dd8924386f7366cdfb389c9ef17",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Xi^2.tiff",
+      "sha256": "c3e8c3a417f3400bd7589c01c5c2bfd49e8d50f5c9c579be5ae44dc911e94ef8",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_tau_Av_Amp.tiff",
+      "sha256": "3c641cc9448c22b00f71ed38351e9760579af35690604913734bc1153afc5945",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_tau_Av_Int.tiff",
+      "sha256": "5c9ad59472ab0c8a5ac6d3a27b38e77595d0004ca52c5ab22c0a79cf709ecf13",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_A_rel(0).tiff",
+      "sha256": "6e7e67e0ce9ebdcead459d03f7ab6acea6b62653dd2ea167a81213c871fd7684",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_A_rel(1).tiff",
+      "sha256": "0840a12cbba8ece08704837ed35151b34e99d5740ed55471f65dfefcbfa509fa",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Events.tiff",
+      "sha256": "b91d9be7c65cf961b649987fbba01d57e49bbb1c67bfc8d0a4a4922c3d4847c9",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_I_Sum.tiff",
+      "sha256": "37659c2b1cf9b9fb544318aa115e87d03bafae675dde369be22be2b0202ca102",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Tau[1].tiff",
+      "sha256": "b4992c3d719cdeda17d00270fa8873e9612650ff0786adbea66a3c767e71c4cf",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Tau[2].tiff",
+      "sha256": "39b5e9ebdc991226bd85814990d83fb8e47cb2f24d33fd9b45413ed205b08aab",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Xi^2.tiff",
+      "sha256": "f9c6df0a5e9d82a5d44e1feeec87106b5f15153602b16d9be3ef130bcb69a53c",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_tau_Av_Amp.tiff",
+      "sha256": "caf591040d43c46b5c5349adb66c7cd8b25a465501f51df280c497b83aa40448",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_tau_Av_Int.tiff",
+      "sha256": "72f8e2118bb9f7db9873541136063841c9e0148b89255294ff06190d69bb56c6",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_A_rel(0).tiff",
+      "sha256": "b6bc68cc15d23f5394e197e32d210d4634d7b93dc2fecdbe21a9f0d07b72c2ab",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_A_rel(1).tiff",
+      "sha256": "107618121d9480bb3c261dd7786f8d3fe0b4ea2e53f77ddf21becb12f2970012",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Events.tiff",
+      "sha256": "ea84724c9af2b40ed630a1b68d8902c412939649419dcdb5278631bd613478f3",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_I_Sum.tiff",
+      "sha256": "f2d8788a3433b451c05cdc1bb795bce4f98d70b20a349f20e5e968d52df5d0e3",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Tau[1].tiff",
+      "sha256": "d59318abc2da0b1afb0ce120707b69df0f0bbe348a20ccab3a53ffce8e7ef123",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Tau[2].tiff",
+      "sha256": "c99048ca4e45a073fd6a9f154efebd47be593a5a21e9f4c1fe927ecd546590d5",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Xi^2.tiff",
+      "sha256": "30b39e20f45707f9b7e9aea8e6e06fe500db7b192fd72240c5257a46c0f2303d",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_tau_Av_Amp.tiff",
+      "sha256": "ac274beb8b4c27d976dd4458bed4671c076216f7607b19c8307c72f941b30f15",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_tau_Av_Int.tiff",
+      "sha256": "c7e53eeb80a3e131f63c95d7e73d5f6944d7321594c2bac6df5bc9e7560a0543",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_A_rel(0).tiff",
+      "sha256": "7a68753740a72b692df1113117c3ce6aaa26c6aee4614dc8c601328bb328bfc8",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_A_rel(1).tiff",
+      "sha256": "644f26522033dc53a4743cca9200f6f8c0bb77292a4f430e43d54f7301748774",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Events.tiff",
+      "sha256": "d457de43c654e56de916f646442dcd3a2909f46ea382574391a0f06514d59439",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_I_Sum.tiff",
+      "sha256": "6e5da0e65a6c6ca715de6bb186e8b287af645b80c2eea964e5dd46ae0f840c3c",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Tau[1].tiff",
+      "sha256": "6466e027c6b97d077d0a7f125a874384ede78d9659bb68230238de42ff6679c9",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Tau[2].tiff",
+      "sha256": "ee50802031d7484696017c375594a46452453af139c086e634144c2b1840ccf6",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Xi^2.tiff",
+      "sha256": "1cbdd8e70f4ff24a6f0976164965c2d95c7f68e712c2f761d4fbdd424664bc02",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_tau_Av_Amp.tiff",
+      "sha256": "f40f7fd9eced3fc7f2dd5a8bde4a12ad0b6f8ea2701aa61f6ef1533860473f8d",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/FAD/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_tau_Av_Int.tiff",
+      "sha256": "4abf10da3dfc2b7d1f0771652d674b10291073704ad35040cad7b584922f36f2",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_A_rel(0).tiff",
+      "sha256": "0c4682757f4866e340b9f21afee8675735f00b57078770e89f5636771a8edcf7",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_A_rel(1).tiff",
+      "sha256": "8274bbaf71819587c1b4f84f84322d5abb3800aecd047c548f7b7d6058d82c16",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Events.tiff",
+      "sha256": "58487e60faf385a4d35ea085371858c84cbc751e3803a1f235e2cafb19cd649f",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_I_Sum.tiff",
+      "sha256": "2419429820792dcb43e0a3f9349131afc8cd1bcc82fb749064dcd5c35b8dca2c",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Tau[1].tiff",
+      "sha256": "765e4fc024d0d2a831e7e70630aa679d1880e9aa6401d8e0f2cf983828299020",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Tau[2].tiff",
+      "sha256": "789f091804c31f33f2a471f9a5ea1f519a7c30934f6c521bf633fb05a3a1054d",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_Xi^2.tiff",
+      "sha256": "bba74fe83172111cc18903acca9b399b7ba28496cbaadef0047a658c8e594728",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_tau_Av_Amp.tiff",
+      "sha256": "c30aaee19f84aae38b601718eefbd7b6e3c6ab7d805d7fca3a73d904e4a4a04b",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD1_1/SynthHR-Control-PD1_1_tau_Av_Int.tiff",
+      "sha256": "e732c982d2a59cdcc96a981ac37b1e12a993427f2cbbf968250367718b9db1d7",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_A_rel(0).tiff",
+      "sha256": "85483d91d147ae46a4f8d7e256d85708e2c24ec9f1a2982343fba140a49896b5",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_A_rel(1).tiff",
+      "sha256": "9bf45550c7555537cb280987137f99b1c81ae3234e05d8898b8eae043d1c6cdc",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Events.tiff",
+      "sha256": "fb2c2bf756881a7e78978c7fc8bf51c85549abb8f1ed2140c68427e8b68e83da",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_I_Sum.tiff",
+      "sha256": "079b9e566bf26c577b67dcc5445aa7dbab18bed4ba5144d7cbf7389cc777b5c8",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Tau[1].tiff",
+      "sha256": "77422b21411f21e9bbddb9d7b2c4ba81d3e7159098bf1e6571ada357cb999c01",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Tau[2].tiff",
+      "sha256": "8e29e287afe8d87a0d9044cfa5ac7a7ff5bb64c0b12fc7fcdb8a51b2abeca864",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_Xi^2.tiff",
+      "sha256": "e876ac5af58a59ea7eeb81fa734b08265daa9d6a80282bdb026db209d26ea28b",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_tau_Av_Amp.tiff",
+      "sha256": "f460785ec65bc0642c468070245649b87eb09147d561411de9e45ac6fbf89c6c",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-Control-PD2_1/SynthHR-Control-PD2_1_tau_Av_Int.tiff",
+      "sha256": "7e5b39ccf5b3586ef375f1da435fecc25a44af07ea314e4c0acfd9d8de0c5e65",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_A_rel(0).tiff",
+      "sha256": "8003f2d29149567553066d8f075794b8a31e816977fbb1ccf6e4a3da84ce3efd",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_A_rel(1).tiff",
+      "sha256": "ec2488e585228508034e8f061ed228c20a98980eef1341bd086e227fc2d781f6",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Events.tiff",
+      "sha256": "3bb6ccb5ad1e533cc3dcbc7c34e021c84823281f072c81df031b12bb0d823f09",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_I_Sum.tiff",
+      "sha256": "96b479e3f4de26e9c3f7c6097e480343f3ccd079d02c5b7035478cb925d72cf0",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Tau[1].tiff",
+      "sha256": "71280f0deb804e0b4a6a75f3306ac7cd6acc677bf64cd81e457a6378717a766c",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Tau[2].tiff",
+      "sha256": "6667656e665c0d003ce3c8dbeb6178d0209fed8e230d01d27fb052ce387fd986",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_Xi^2.tiff",
+      "sha256": "fa76f08b825b232f170031752576b65780a20a2daec9e1e6c8c0690e759a5cc7",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_tau_Av_Amp.tiff",
+      "sha256": "e545e96689b1780e168eb7cf55acc201a71fe4a284de038c0ae618f4c907408d",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD1_1/SynthHR-PBM-PD1_1_tau_Av_Int.tiff",
+      "sha256": "83bc0a056696481b2cff869c5b5542ce8d7dcee8580643f8257da75167c17712",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_A_rel(0).tiff",
+      "sha256": "a1853f3e8b7b02d9d0146d8717e15c2491c33c409731d0ecb47d178ee60069e7",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_A_rel(1).tiff",
+      "sha256": "c25634af8367218eba00d0068f9a96b8f42eb6bb0a4e6c79c5903d084868ffea",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Events.tiff",
+      "sha256": "4ce6b3d5d7ce054b3cbdad0c74df594664aa460ee689ef3946b8a23b587c08f5",
+      "bytes": 160314
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_I_Sum.tiff",
+      "sha256": "d313419c8395566caa0b02e8ab7224bf8b3ea1ce977234d18b96b4eb55e8f103",
+      "bytes": 160308
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Tau[1].tiff",
+      "sha256": "c87737430733e7ab2f88ac125680f43c36ed8157b70c1de850a6686ec08b4690",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Tau[2].tiff",
+      "sha256": "be428a7be623acf660e5b5318a2cb1c13af5151030138c85382cd1b713dbb226",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_Xi^2.tiff",
+      "sha256": "bdb5fafe3f7c8a3d9f58355ad3696b290e23118a43d3e71d59e49dd2fe1aed55",
+      "bytes": 160312
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_tau_Av_Amp.tiff",
+      "sha256": "0d92bfd52b30a361ce54bf76e9a01ee7b2ba6b49241b4db5d147893b1ed070ec",
+      "bytes": 160316
+    },
+    {
+      "path": "RawData/NADH/SynthHR-PBM-PD2_1/SynthHR-PBM-PD2_1_tau_Av_Int.tiff",
+      "sha256": "74e0e7553b3be4e498eea2ecbb3fd5970b613f4d914e5e855cf5c99cc40b4318",
+      "bytes": 160316
+    }
+  ]
+}
