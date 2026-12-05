@@ -24,7 +24,8 @@ function [figHandle, displayInfo] = renderLifetimeMaskFigure(tauImage_ns, masks,
 %                    lifetimeColormap).
 %
 %   Outputs
-%     FIG  - invisible figure; the caller saves and closes it.
+%     FIG  - invisible figure; RUN_FLIM_ANALYSIS saves it with
+%            exportgraphics at 150 dpi and closes it.
 %     INFO - struct recorded in <sample>_Overlay_display.json: what each
 %            panel shows, the colour range and the masks drawn.
 %
@@ -64,8 +65,8 @@ switch char(mode)
         figHandle = figure('Visible', 'off', 'Color', 'w', 'Position', [100 100 640 560]);
         ax = axes(figHandle);
         imshow(rgb, 'Parent', ax);
-        title(ax, sprintf('%s: %d cells (%d at the field edge, magenta)', label, nCells, numel(edgeLabels)), ...
-            'Interpreter', 'none', 'FontSize', 11);
+        title(ax, {label, sprintf('%d cells; %d touch the field edge (magenta)', nCells, numel(edgeLabels))}, ...
+            'Interpreter', 'none', 'FontSize', 10);
         addLifetimeColorbar(ax, cmap, range_ns, tauLabel);
         addScaleBar(ax, [rows cols], pixelSize_um, 100, 'bottom-right', 'white');
         panels = {struct('panel', 'single', ...
@@ -154,3 +155,4 @@ cb = colorbar(ax);
 cb.Label.String = labelText;
 cb.Label.Interpreter = 'tex';
 end
+

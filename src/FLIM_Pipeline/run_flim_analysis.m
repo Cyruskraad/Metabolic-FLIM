@@ -983,7 +983,7 @@ if policy.channelIntensityViews
 else
     [fig, info] = renderLifetimeMaskFigure(nadh.tauAvAmp, ...
         struct('cellLabels', segResult.labeledMask), label, pixelSize_um, 'lowres', policy);
-    saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Segmented_area.tiff']));
+    exportgraphics(fig, fullfile(sampleDir, [sanitizedLabel, '_Segmented_area.tiff']), 'Resolution', 150);
     close(fig);
     info.file = [sanitizedLabel, '_Segmented_area.tiff'];
     overlayRecords{end + 1} = info;
@@ -1080,7 +1080,11 @@ else
         'highres', policy);
     record.file = [sanitizedLabel, '_Masks.tiff'];
 end
-saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Masks.tiff']));
+if policy.channelIntensityViews
+    saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Masks.tiff']));
+else
+    exportgraphics(fig, fullfile(sampleDir, [sanitizedLabel, '_Masks.tiff']), 'Resolution', 150);
+end
 close(fig);
 writeOverlayDisplayRecord(sampleDir, sanitizedLabel, label, 'highres', policy, {record});
 end

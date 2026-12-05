@@ -32,3 +32,11 @@ output*/
 # remain ignored.
 !src/FLIM_Pipeline/examples/private_figure_example_dataset/
 !src/FLIM_Pipeline/examples/private_figure_example_dataset/**
+
+# Synthetic fitted-TIFF example datasets (regenerable with fixed seeds by
+# src/SyntheticDataGenerator/generate_example_datasets.m). Datasets generated
+# on demand for verification (dish design, signal sweep) stay ignored.
+!src/SyntheticDataGenerator/examples/Synthetic_HighRes/
+!src/SyntheticDataGenerator/examples/Synthetic_HighRes/**
+!src/SyntheticDataGenerator/examples/Synthetic_LargeFOV/
+!src/SyntheticDataGenerator/examples/Synthetic_LargeFOV/**

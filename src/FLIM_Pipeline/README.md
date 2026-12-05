@@ -102,7 +102,9 @@ roots because automatic scale detection is defined per dataset:
 | High resolution | `examples/private_figure_example_dataset/highres_50P_18h` | `HUVEC_PBM2` (PBM, 50% confluency, nominal 18 h) | 200 × 200 pixels, 0.4 µm/pixel |
 
 These are individual PBM examples for exercising the pipeline, not a
-representative cohort or a basis for a treatment comparison. The low-resolution
+representative cohort or a basis for a treatment comparison. Their provenance
+and redistribution status are in that folder's README (no redistribution
+licence is recorded yet). The low-resolution
 acquisition's frozen historical identifier was `PBM-PD2-50%-20h_5`; the author
 confirmed that the 17 h and 20 h labels in the dataset were typographical errors
 for a unified nominal 18 h timepoint. Files use the corrected `18h` identifier;
