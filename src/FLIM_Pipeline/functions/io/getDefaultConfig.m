@@ -278,6 +278,7 @@ config.stats = struct( ...
     'multipleComparisonCorrection', 'none', ...
     'statisticalUnit',       'cell', ...
     'includeLegacyWithinImageOmiInInference', true, ...
+    'includeChannelIntensityEndpoints', false, ...
     'acquisitionAware',      struct( ...
         'enabled',               true, ...
         'bootstrapIterations',   2000, ...
@@ -304,6 +305,14 @@ config.stats = struct( ...
     %   adds dish-level contrasts (cells -> field median -> dish mean, t-test
     %   on dish means, nested mixed-model cross-check). Empty (default) = off,
     %   and the outputs are unchanged. See runDishLevelContrast.m.
+    % ^ includeChannelIntensityEndpoints (December 2026): false (default)
+    %   keeps per-channel fitted-intensity (I_Sum) and photon-count (Events)
+    %   columns in the canonical per-cell tables but leaves them out of the
+    %   statistics panels, the acquisition-aware statistics and the
+    %   group-summary workbooks; see CHANNELINTENSITYENDPOINTNAMES for the
+    %   list. Two-channel derived measures (ORR, NMI, FLIRR) are unaffected.
+    %   true restores the panel of runs made before this setting existed; a
+    %   saved configuration without the field behaves as true.
     % ^ The legacy OMI is normalized separately inside every image, which
     %   constrains each image mean to approximately one. It is exported
     %   for compatibility/within-image heterogeneity, but is not a valid
@@ -569,6 +578,23 @@ config.output = struct( ...
 % high-resolution branch) with a JSON sidecar of SHA-256 digests. This
 % allows re-analysis, manual correction and accuracy scoring without
 % re-running segmentation. See saveSegmentationLabelMasks.m.
+
+%% --- Display of saved overlays (December 2026) ---------------------------
+% channelIntensityViews: false (default) renders every saved overlay from
+% the NAD(P)H amplitude-weighted lifetime map (tau_Av_Amp, ns) and the
+% measurement masks, and the ORR and OMI views on a neutral background.
+% true restores the earlier backgrounds, which are the processed NAD(P)H
+% (and, for ORR/OMI, NAD(P)H+FAD) photon-count (Events) images; those
+% views are labelled as photon counts. Events is also the image the
+% built-in segmenters receive. A saved configuration without this section
+% behaves as true, so older runs replay unchanged.
+% lifetimeRange_ns: fixed colour range of the lifetime maps, recorded with
+% every overlay in <sample>_Overlay_display.json so that colours mean the
+% same lifetime in every field of a run.
+config.display = struct( ...
+    'channelIntensityViews', false, ...
+    'lifetimeRange_ns',      [0.5 1.5], ...
+    'lifetimeColormap',      'parula');
 
 %% --- Inter-channel registration check (2026-12) --------------------------
 % Estimates the translation between the NAD(P)H and FAD intensity images of

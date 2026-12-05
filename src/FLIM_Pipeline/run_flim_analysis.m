@@ -310,7 +310,7 @@ if strcmp(mode, 'lowres')
         groupIDsValid, lowResIdCols);
     saveResults(config.outputRoot, 'GroupedTable.mat', ...
         struct('groupedTable', groupedTable, 'meanGroupedTable', meanGroupedTable));
-    writetable(meanGroupedTable, fullfile(config.outputRoot, 'Mean_GroupedTable.xlsx'), ...
+    writetable(groupSummaryForExport(meanGroupedTable, 'lowres', config), fullfile(config.outputRoot, 'Mean_GroupedTable.xlsx'), ...
         'WriteRowNames', true, 'FileType', 'spreadsheet', 'UseExcel', false);
 
     variableNames = setdiff(groupedTable.Properties.VariableNames, lowResIdCols);
@@ -340,7 +340,7 @@ if strcmp(mode, 'lowres')
             perImageGroupIDs, {});
         saveResults(config.outputRoot, 'GroupedTable_SampleLevel.mat', ...
             struct('groupedTable', statsGroupedTable, 'meanGroupedTable', statsMeanGroupedTable));
-        writetable(statsMeanGroupedTable, fullfile(config.outputRoot, 'Mean_GroupedTable_SampleLevel.xlsx'), ...
+        writetable(groupSummaryForExport(statsMeanGroupedTable, 'lowres', config), fullfile(config.outputRoot, 'Mean_GroupedTable_SampleLevel.xlsx'), ...
             'WriteRowNames', true, 'FileType', 'spreadsheet', 'UseExcel', false);
         statsVariableNames = statsGroupedTable.Properties.VariableNames;
     else
@@ -377,7 +377,7 @@ else % 'highres'
             saveSegmentationLabelMasks(config.outputRoot, label, segResult, 'highres', scaleInfo.pixelSize_um);
         end
         if config.output.saveOverlays
-            saveHighResOverlay(config.outputRoot, label, segResult, nadh, scaleInfo.pixelSize_um);
+            saveHighResOverlay(config.outputRoot, label, segResult, nadh, scaleInfo.pixelSize_um, config);
         end
         completedLabels{end + 1} = label; %#ok<SAGROW>
         emitFlimProgress(config, 'processing', i, nSamples, ...
@@ -471,7 +471,7 @@ else % 'highres'
             analysisRowGroupIDs(analysisValidMask), idCols);
         saveResults(config.outputRoot, 'GroupedCellTable.mat', ...
             struct('groupedTable', groupedTable, 'meanGroupedTable', meanGroupedTable));
-        writetable(meanGroupedTable, fullfile(config.outputRoot, 'Mean_GroupedCellTable.xlsx'), ...
+        writetable(groupSummaryForExport(meanGroupedTable, 'highres', config), fullfile(config.outputRoot, 'Mean_GroupedCellTable.xlsx'), ...
             'WriteRowNames', true, 'FileType', 'spreadsheet', 'UseExcel', false);
 
         variableNames = setdiff(groupedTable.Properties.VariableNames, idCols);
@@ -497,7 +497,7 @@ else % 'highres'
                 perImageGroupIDs, {});
             saveResults(config.outputRoot, 'GroupedCellTable_SampleLevel.mat', ...
                 struct('groupedTable', statsGroupedTable, 'meanGroupedTable', statsMeanGroupedTable));
-            writetable(statsMeanGroupedTable, fullfile(config.outputRoot, 'Mean_GroupedCellTable_SampleLevel.xlsx'), ...
+            writetable(groupSummaryForExport(statsMeanGroupedTable, 'highres', config), fullfile(config.outputRoot, 'Mean_GroupedCellTable_SampleLevel.xlsx'), ...
                 'WriteRowNames', true, 'FileType', 'spreadsheet', 'UseExcel', false);
             statsVariableNames = statsGroupedTable.Properties.VariableNames;
         else
@@ -937,28 +937,47 @@ end
 
 function saveLowResOverlay(outputRoot, label, segResult, metricsRow, nadh, fad, pixelSize_um, config)
 % Saves 3 artifacts per sample, matching the original low-resolution
-% script's actual multi-file output convention: (1) a basic segmented-
-% cell mask overlay (QC check), (2) a real pseudocolor ORR map (the
-% original's flagship per-metric visualization, via
-% GENERATEPSEUDOCOLOROVERLAY - previously built, bug-fixed, but never
-% wired into the pipeline until this publication-readiness pass), and
-% (3) a real OMI-index overlay (via GENERATEOMIOVERLAY, whose headline
-% fix eliminates the original's fake-random-background-data bug - also
-% previously unwired). (2) and (3) are skipped for a sample with zero
+% script's actual multi-file output convention: (1) a segmented-cell
+% overlay (QC check), (2) a pseudocolor ORR map (via
+% GENERATEPSEUDOCOLOROVERLAY) and (3) an OMI-index overlay (via
+% GENERATEOMIOVERLAY). (2) and (3) are skipped for a sample with zero
 % segmented cells (nothing meaningful to render).
+%
+% December 2026 (RESOLVEREPORTINGPOLICY): by default (1) shows the NAD(P)H
+% tau_Av_Amp map inside the segmented cells with their outlines, and (2)
+% and (3) use a neutral background. With display.channelIntensityViews
+% true, the earlier photon-count (Events) backgrounds are restored. The
+% choice, colour range and image sources are written to
+% <sample>_Overlay_display.json.
 sampleDir = fullfile(outputRoot, matlab.lang.makeValidName(label));
 if ~isfolder(sampleDir)
     mkdir(sampleDir);
 end
 sanitizedLabel = matlab.lang.makeValidName(label);
+policy = resolveReportingPolicy(config);
+overlayRecords = {};
 
-fig = figure('Visible', 'off');
-imshow(segResult.overlay);
-title(sprintf('%s - segmented cells (n=%d)', label, segResult.numCells), 'Interpreter', 'none');
-saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Segmented_area.tiff']));
-close(fig);
+if policy.channelIntensityViews
+    fig = figure('Visible', 'off');
+    imshow(segResult.overlay);
+    title(sprintf('%s - segmented cells (n=%d) over NAD(P)H photon counts (Events)', ...
+        label, segResult.numCells), 'Interpreter', 'none');
+    saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Segmented_area.tiff']));
+    close(fig);
+    overlayRecords{end + 1} = struct('file', [sanitizedLabel, '_Segmented_area.tiff'], ...
+        'background', 'processed NAD(P)H photon counts (Events token), the segmentation input', ...
+        'masks', 'cell labels');
+else
+    [fig, info] = renderLifetimeMaskFigure(nadh.tauAvAmp, ...
+        struct('cellLabels', segResult.labeledMask), label, pixelSize_um, 'lowres', policy);
+    saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Segmented_area.tiff']));
+    close(fig);
+    info.file = [sanitizedLabel, '_Segmented_area.tiff'];
+    overlayRecords{end + 1} = info;
+end
 
 if segResult.numCells == 0
+    writeOverlayDisplayRecord(sampleDir, sanitizedLabel, label, 'lowres', policy, overlayRecords);
     return;
 end
 
@@ -971,53 +990,127 @@ if isempty(orrRange)
     warning('run_flim_analysis:NoOrrDisplaySupport', ...
         'No finite cell pixels for the ORR visualization: %s', label);
 else
-    backgroundIntensity = double(nadh.events) + double(fad.events);
+    if policy.channelIntensityViews
+        backgroundIntensity = double(nadh.events) + double(fad.events);
+        backgroundText = 'processed NAD(P)H + FAD photon counts (Events)';
+    else
+        backgroundIntensity = [];
+        backgroundText = 'neutral: bright inside cells, dim outside';
+    end
     orrRgb = generatePseudocolorOverlay(orrImage, backgroundIntensity, segResult.labeledMask, orrRange);
     % The image is an 8-bit rendered overlay, not a raw quantitative map.
     imwrite(im2uint8(orrRgb), fullfile(sampleDir, [sanitizedLabel, '_ORR.tiff']));
     displayMetadata = struct('metric', 'ORR', 'formula', 'NAD(P)H I_Sum / FAD I_Sum', ...
         'range', orrRange, 'rangeBasis', 'finite fitted values in segmented cells', ...
-        'scope', 'qualitative per-field display; overlay also clips to cell-mean +/- 2 SD');
-    fid = fopen(fullfile(sampleDir, [sanitizedLabel, '_ORR_display.json']), 'w');
-    if fid < 0
-        error('run_flim_analysis:OrrDisplayMetadataWriteFailed', 'Cannot write ORR display metadata.');
-    end
-    cleanup = onCleanup(@() fclose(fid));
-    encodedMetadata = jsonencode(displayMetadata);
-    if fwrite(fid, encodedMetadata, 'char') ~= numel(encodedMetadata)
-        error('run_flim_analysis:OrrDisplayMetadataWriteFailed', 'Incomplete ORR display metadata write.');
-    end
-    clear cleanup;
+        'scope', 'qualitative per-field display; overlay also clips to cell-mean +/- 2 SD', ...
+        'background', backgroundText);
+    writeJsonFile(fullfile(sampleDir, [sanitizedLabel, '_ORR_display.json']), displayMetadata, ...
+        'run_flim_analysis:OrrDisplayMetadataWriteFailed');
+    overlayRecords{end + 1} = struct('file', [sanitizedLabel, '_ORR.tiff'], ...
+        'metric', 'ORR = NAD(P)H I_Sum / FAD I_Sum (pixelwise)', 'range', orrRange, ...
+        'background', backgroundText);
 end
 
-% OMI-index overlay (real NADH/FAD intensity background - never fabricated).
-omiFig = generateOMIOverlay(segResult.labeledMask, metricsRow.OMI_Index, ...
-    nadh.events, fad.events, pixelSize_um, config.lowRes.scaleBarLength_um);
+% OMI-index overlay. The legacy view uses the real NADH/FAD photon-count
+% background (never fabricated); the default view uses a neutral one.
+if policy.channelIntensityViews
+    omiFig = generateOMIOverlay(segResult.labeledMask, metricsRow.OMI_Index, ...
+        nadh.events, fad.events, pixelSize_um, config.lowRes.scaleBarLength_um);
+    omiBackground = 'processed NAD(P)H + FAD photon counts (Events)';
+else
+    omiFig = generateOMIOverlay(segResult.labeledMask, metricsRow.OMI_Index, ...
+        [], [], pixelSize_um, config.lowRes.scaleBarLength_um, 'neutral');
+    omiBackground = 'neutral dark grey';
+end
 set(omiFig, 'Visible', 'off');
 saveas(omiFig, fullfile(sampleDir, [sanitizedLabel, '_OMI_Index.tiff']));
 close(omiFig);
+overlayRecords{end + 1} = struct('file', [sanitizedLabel, '_OMI_Index.tiff'], ...
+    'metric', 'OMI index (within-image normalized; see getDefaultConfig)', ...
+    'background', omiBackground);
+
+writeOverlayDisplayRecord(sampleDir, sanitizedLabel, label, 'lowres', policy, overlayRecords);
 end
 
-function saveHighResOverlay(outputRoot, label, segResult, nadh, pixelSize_um)
-% BUG FIX (2026-08-30, found after the user compared this pipeline's
-% overlay colors directly against the original and asked for an exact
-% match): this function previously used LABELOVERLAY on the binary
-% CELLMASK itself as the background (not the real NADH intensity image),
-% and combined nucleus+mito into whatever single color LABELOVERLAY
-% happened to assign - neither matches the original
-% High_resolution_FLIM_Analysis_Code.m's CREATEMASKVISUALIZATIONNADH,
-% which overlays cell/nucleus/mito in distinct GREEN/BLUE/RED at 0.3
-% alpha on the real (processed) NADH intensity image. Now delegates to
-% RENDERHIGHRESMASKOVERLAY.m, an exact port of that original function
-% (see its header for the full color/processing-chain provenance), and
-% requires the real NADH.events array (nadh) and pixelSize_um so the
-% background and scale bar are real, not fabricated from the mask.
+function saveHighResOverlay(outputRoot, label, segResult, nadh, pixelSize_um, config)
+% Saves <sample>_Masks.tiff. By default (December 2026, see
+% RESOLVEREPORTINGPOLICY) it shows the NAD(P)H tau_Av_Amp map inside the
+% measured cells and, beside it, the cell, nucleus and mitochondrial masks
+% used for measurement (RENDERLIFETIMEMASKFIGURE). With
+% display.channelIntensityViews true it is the earlier two-panel view of
+% RENDERHIGHRESMASKOVERLAY, an exact port of the original
+% CREATEMASKVISUALIZATIONNADH, whose background is the processed NAD(P)H
+% photon-count image (Events), now titled as such.
+if nargin < 6
+    config = struct();
+end
 sampleDir = fullfile(outputRoot, matlab.lang.makeValidName(label));
 if ~isfolder(sampleDir)
     mkdir(sampleDir);
 end
-fig = renderHighResMaskOverlay(nadh.events, segResult.cellMask, segResult.nucleiMask, ...
-    segResult.mitoMask, label, pixelSize_um);
-saveas(fig, fullfile(sampleDir, [matlab.lang.makeValidName(label), '_Masks.tiff']));
+sanitizedLabel = matlab.lang.makeValidName(label);
+policy = resolveReportingPolicy(config);
+if policy.channelIntensityViews
+    fig = renderHighResMaskOverlay(nadh.events, segResult.cellMask, segResult.nucleiMask, ...
+        segResult.mitoMask, label, pixelSize_um);
+    record = struct('file', [sanitizedLabel, '_Masks.tiff'], ...
+        'background', 'processed NAD(P)H photon counts (Events token), the segmentation input', ...
+        'masks', 'cell (green), nucleus (blue), mitochondria (red), alpha 0.3');
+else
+    if isfield(segResult, 'instanceLabels') && ~isempty(segResult.instanceLabels)
+        cellLabels = segResult.instanceLabels;
+    else
+        cellLabels = bwlabel(segResult.cellMask);
+    end
+    [fig, record] = renderLifetimeMaskFigure(nadh.tauAvAmp, struct('cellLabels', cellLabels, ...
+        'nucleus', segResult.nucleiMask, 'mito', segResult.mitoMask), label, pixelSize_um, ...
+        'highres', policy);
+    record.file = [sanitizedLabel, '_Masks.tiff'];
+end
+saveas(fig, fullfile(sampleDir, [sanitizedLabel, '_Masks.tiff']));
 close(fig);
+writeOverlayDisplayRecord(sampleDir, sanitizedLabel, label, 'highres', policy, {record});
+end
+
+function tbl = groupSummaryForExport(tbl, mode, config)
+% Group-summary workbooks (Mean_Grouped*.xlsx) are read by people, not
+% by the pipeline. Unless config.stats.includeChannelIntensityEndpoints is
+% true, drop the per-channel intensity and photon-count columns from them
+% (CHANNELINTENSITYENDPOINTNAMES); the GroupedTable*.mat files and the
+% per-cell tables keep every column.
+policy = resolveReportingPolicy(config);
+if policy.includeChannelIntensityEndpoints
+    return;
+end
+drop = intersect(tbl.Properties.VariableNames, channelIntensityEndpointNames(mode), 'stable');
+tbl(:, drop) = [];
+end
+
+function writeOverlayDisplayRecord(sampleDir, sanitizedLabel, label, mode, policy, overlayRecords)
+% <sample>_Overlay_display.json: what each saved overlay of this sample
+% shows, so a figure can be traced to its image source, masks and colour
+% range. The masks themselves are the lossless <sample>_*Mask/Labels.tif
+% files written by SAVESEGMENTATIONLABELMASKS.
+record = struct( ...
+    'schema', 1, ...
+    'sampleLabel', char(label), ...
+    'mode', mode, ...
+    'channelIntensityViews', policy.channelIntensityViews, ...
+    'segmentationInput', 'NAD(P)H photon counts (Events token) for the built-in segmenters; custom adapters receive a context with segmentationImage = NAD(P)H Events', ...
+    'overlays', {overlayRecords});
+writeJsonFile(fullfile(sampleDir, [sanitizedLabel, '_Overlay_display.json']), record, ...
+    'run_flim_analysis:OverlayDisplayMetadataWriteFailed');
+end
+
+function writeJsonFile(filePath, value, errorId)
+fid = fopen(filePath, 'w');
+if fid < 0
+    error(errorId, 'Cannot write %s.', filePath);
+end
+cleanup = onCleanup(@() fclose(fid));
+encoded = jsonencode(value, 'PrettyPrint', true);
+if fwrite(fid, encoded, 'char') ~= numel(encoded)
+    error(errorId, 'Incomplete write of %s.', filePath);
+end
+clear cleanup;
 end

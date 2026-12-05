@@ -18,7 +18,9 @@ function rgbImage = generatePseudocolorOverlay(valueImage, intensityImage, cellM
 %                       (e.g. a per-pixel lifetime or ratio map). May
 %                       contain Inf/NaN.
 %     intensityImage - 2-D numeric matrix, the same size as valueImage,
-%                       used as the background/brightness (V) channel.
+%                       used as the background/brightness (V) channel,
+%                       or [] for a neutral background (bright inside
+%                       cellMask, dim outside; the December 2026 default).
 %     cellMask       - labeled or logical mask over valueImage/
 %                       intensityImage, used only to compute per-cell
 %                       mean statistics for outlier clipping of
@@ -74,19 +76,28 @@ function rgbImage = generatePseudocolorOverlay(valueImage, intensityImage, cellM
 %   pipeline.
 
     % ---- Intensity/background (V-channel) processing ----
-    I = mat2gray(intensityImage);
-    I = wdenoise2(I);
-    I = rescale(I);
-    I = imadjust(I);
-    background = imopen(I, offsetstrel('ball', 30, 6, 10));
-    cleanedImage = I - background;
-    cleanedImage = imnlmfilt(cleanedImage, 'DegreeOfSmoothing', 0.01);
-    cleanedImage = adapthisteq(cleanedImage, 'ClipLimit', 0.005, 'NumTiles', [5 5]);
-    cleanedImage = mat2gray(cleanedImage);
-    cleanedImage(isnan(cleanedImage)) = 0;
-    cleanedImage = (cleanedImage - min(cleanedImage(:))) ./ (max(cleanedImage(:)) - min(cleanedImage(:)) + eps('single'));
-    I_final = imsharpen(cleanedImage);
-    I_final = imresize(I_final, 2, 'bicubic');
+    % An empty intensityImage (December 2026 default, see
+    % RESOLVEREPORTINGPOLICY) gives a neutral brightness: full inside the
+    % cell mask and dim outside it, so no per-channel photon-count image
+    % is shown. A non-empty image keeps the original processing.
+    if isempty(intensityImage)
+        I_final = 0.15 + 0.85 * double(cellMask > 0);
+        I_final = imresize(I_final, 2, 'nearest');
+    else
+        I = mat2gray(intensityImage);
+        I = wdenoise2(I);
+        I = rescale(I);
+        I = imadjust(I);
+        background = imopen(I, offsetstrel('ball', 30, 6, 10));
+        cleanedImage = I - background;
+        cleanedImage = imnlmfilt(cleanedImage, 'DegreeOfSmoothing', 0.01);
+        cleanedImage = adapthisteq(cleanedImage, 'ClipLimit', 0.005, 'NumTiles', [5 5]);
+        cleanedImage = mat2gray(cleanedImage);
+        cleanedImage(isnan(cleanedImage)) = 0;
+        cleanedImage = (cleanedImage - min(cleanedImage(:))) ./ (max(cleanedImage(:)) - min(cleanedImage(:)) + eps('single'));
+        I_final = imsharpen(cleanedImage);
+        I_final = imresize(I_final, 2, 'bicubic');
+    end
 
     % ---- Value channel (metric) processing ----
     A = valueImage;

@@ -44,6 +44,24 @@ Opt-in options: `highRes.zonePartition = 'exclusive'` assigns pixels shared by t
 
 Why the acquisition-aware output matters: cells imaged in one field share preparation and imaging conditions. In simulations of the Large_FOV design without a true effect, a cell-level Mann–Whitney test rejected in 57–85% of datasets when fields explained 5–50% of the variance; the mixed model rejected in 3.0–5.5%.
 
+### Display and reporting defaults (December 2026 revision)
+
+New configurations from `getDefaultConfig` change what the ordinary outputs show. No measurement changes.
+
+| Output | Default now | Setting that restores the earlier behaviour |
+|---|---|---|
+| `<sample>_Masks.tiff` (high resolution) | Left: NAD(P)H amplitude-weighted lifetime (`tau_Av_Amp`, ns) inside the segmented cells, fixed colour range. Right: cell outline, cytoplasm, nucleus and mitochondrial masks. | `display.channelIntensityViews = true` (masks over the processed NAD(P)H photon-count image, now titled as photon counts) |
+| `<sample>_Segmented_area.tiff` (Large_FOV) | Cell outlines over the NAD(P)H lifetime map; cells touching the field edge in magenta. | `display.channelIntensityViews = true` |
+| `<sample>_ORR.tiff`, `<sample>_OMI_Index.tiff` (Large_FOV) | Same colours on a neutral background. | `display.channelIntensityViews = true` (NAD(P)H + FAD photon-count background) |
+| Statistics panels, acquisition-aware statistics, `Mean_Grouped*.xlsx` | Per-channel fitted-intensity and photon-count columns (`channelIntensityEndpointNames`) are left out. | `stats.includeChannelIntensityEndpoints = true` |
+| `<sample>_Overlay_display.json` (new) | For every saved overlay: image source, colour range, masks drawn and the segmentation input. | always written with overlays |
+
+Kept unchanged: the inputs (`Events` and `I_Sum` are both still read), the per-cell tables `MainTable.mat` and `CellNetworkTable.mat/.xlsx` with every column, the opt-in QC report (`qc.enabled`) with its photon-count and fit-quality summaries, the ORR (`NAD(P)H I_Sum / FAD I_Sum`, pixelwise mean) and its ratio of sums.
+
+`Events` (photon counts) and the fitted `I_Sum` are different maps. The built-in segmenters receive `nadh.events`, and custom adapters receive `context.segmentationImage = nadh.events`. ORR and the intensity-weighted colocalization use `I_Sum`.
+
+Compatibility: a configuration saved before these settings existed, for example the effective configuration in an older run manifest, has neither field and resolves to the earlier behaviour (`resolveReportingPolicy`). Replaying it reproduces that run's overlays and statistics panel.
+
 ### Dish-level contrasts
 
 When treatment is assigned to dishes and several fields are imaged per dish, the dish is the independent unit. Set `stats.acquisitionAware.dishPattern` to a regular expression whose first token names the dish in the image label, for example:
@@ -60,6 +78,16 @@ The dish ID is the condition group plus the token, so the same token in two arms
 - **Cross-check:** a nested mixed model, `(1|dish) + (1|acquisition)`. With very few dishes it can estimate the dish variance at zero and then repeat the field-level answer; `NestedDishVarianceAtBoundary` flags this, and the dish-mean test is then the conservative summary.
 
 The option is off by default, and the existing columns are unchanged when it is set. On the 214-acquisition study, `runDishLevelContrast` reproduced an independent Python computation for all 260 comparisons: estimates to 1e-12 relative and p-values to 1e-14.
+
+## Synthetic example datasets
+
+`src/SyntheticDataGenerator/examples/` holds two compact fitted-TIFF
+datasets that run without private data or trained weights (classical,
+model-free segmentation). See that folder's README for the seeds, reference
+masks, known values, tolerances and regeneration commands. They are
+simulations of fitted-map processing: they test the input contract, scale
+routing, segmentation overlap, lifetime recovery and QC flags, not the
+fitting of decays.
 
 ## Selected real-data examples
 

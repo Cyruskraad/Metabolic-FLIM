@@ -34,6 +34,15 @@ end
 % set, seeded bootstrap stream and correction family unchanged.
 diagnostic = [diagnostic, acquisitionAwareOnlyEndpoints()];
 diagnostic = [diagnostic, {'TouchesImageBorder'}];
+% Per-channel intensity and photon-count columns (December 2026 revision):
+% kept in the canonical per-cell tables, but not compared between groups
+% unless config.stats.includeChannelIntensityEndpoints is true. A
+% configuration saved before this setting existed keeps the historical
+% panel (see RESOLVEREPORTINGPOLICY).
+policy = resolveReportingPolicy(config);
+if ~policy.includeChannelIntensityEndpoints
+    diagnostic = [diagnostic, channelIntensityEndpointNames(mode)];
+end
 if strcmp(mode, 'lowres') && ...
         ~config.stats.includeLegacyWithinImageOmiInInference
     diagnostic = [diagnostic, {'OMI_Index', 'OMI_WithinImageNormalized'}];
