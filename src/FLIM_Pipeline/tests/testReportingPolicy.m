@@ -125,7 +125,8 @@ classdef testReportingPolicy < matlab.unittest.TestCase
             testCase.verifySize(rgb, [40 40 3]);
             outsideMask = imresize(labels == 0, 2, 'nearest');
             value = max(rgb, [], 3);
-            testCase.verifyLessThan(max(abs(value(outsideMask) - 0.15)), 1e-12);
+            % HSV value = brightness x 1.1 (the original renderer's gain).
+            testCase.verifyLessThan(max(abs(value(outsideMask) - 0.15 * 1.1)), 1e-12);
         end
 
         function testOmiOverlayNeutralModeNeedsNoIntensity(testCase)
