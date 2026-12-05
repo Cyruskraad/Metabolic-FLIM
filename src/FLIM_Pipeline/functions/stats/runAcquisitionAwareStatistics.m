@@ -134,6 +134,7 @@ row.NestedCILower = d.nestedCI(1);
 row.NestedCIUpper = d.nestedCI(2);
 row.NestedDishSD = d.nestedDishSD;
 row.NestedDishVarianceAtBoundary = d.nestedDishVarianceAtBoundary;
+row.NestedMessage = string(getFieldOr(d, 'nestedMessage', ""));
 end
 
 function row = flattenRow(name, pair, r)

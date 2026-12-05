@@ -45,6 +45,20 @@ classdef testAcquisitionAwareStatistics < matlab.unittest.TestCase
             testCase.verifyGreaterThan(rejectCell / nRep, 0.5);
         end
 
+        function testNearPerfectFitWarningIsRecordedNotPrinted(testCase)
+            % A constant endpoint (as Manders coefficients of 1 can be) makes
+            % fitlme warn of a nearly perfect fit and a singular matrix. The
+            % warnings go into the result's message, not the command window.
+            values = ones(8, 1);
+            acq = [1 1 2 2 3 3 4 4]';
+            trt = logical([0 0 0 0 1 1 1 1]');
+            printed = evalc(['r = runAcquisitionAwareContrast(values, acq, trt, ' ...
+                'struct(''bootstrapIterations'', 100));']);
+            testCase.verifyEmpty(strtrim(printed));
+            testCase.verifySubstring(r.message, 'fitlme warning:');
+            testCase.verifySubstring(r.message, 'nearly perfect fit');
+        end
+
         function testRejectsAcquisitionSpanningConditions(testCase)
             values = (1:6)';
             acq = ["a"; "a"; "b"; "b"; "c"; "c"];

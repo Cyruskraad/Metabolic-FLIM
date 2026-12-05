@@ -153,7 +153,7 @@ if ~isempty(blockValues)
 end
 
 try
-    lme = fitlme(tbl, formula, 'FitMethod', 'REML');
+    [lme, fitWarning] = fitMixedModelQuietly(tbl, formula);
     [~, ~, fe] = fixedEffects(lme, 'DFMethod', 'satterthwaite', 'Alpha', options.alpha);
     row = find(strcmp(fe.Name, 'treatment_1'), 1);
     result.lmmEstimate = fe.Estimate(row);
@@ -171,6 +171,9 @@ try
         result.designEffect = 1 + (result.effectiveClusterSize - 1) * result.icc;
     end
     result.status = 'ok';
+    if ~isempty(fitWarning)
+        result.message = ['fitlme warning: ' fitWarning];
+    end
 catch fitError
     result.status = 'fit_failed';
     result.message = fitError.message;
