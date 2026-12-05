@@ -117,7 +117,7 @@ finalCC = bwconncomp(finalMask);
 labeledMask = labelmatrix(finalCC);
 
 %% Outputs
-overlay = labeloverlay(rescale(cleanedImage), labeledMask, 'Transparency', 0.6);
+overlay = rgbLabelOverlay(cleanedImage, labeledMask);
 roi = regionprops(labeledMask, 'Area', 'Eccentricity', 'Circularity');
 numCells = finalCC.NumObjects;
 
@@ -182,7 +182,7 @@ for k = 1:numel(labels)
     out(mask) = next;
 end
 labeledMask = out;
-overlay = labeloverlay(rescale(cleanedImage), labeledMask, 'Transparency', 0.6);
+overlay = rgbLabelOverlay(cleanedImage, labeledMask);
 roi = regionprops(labeledMask, 'Area', 'Eccentricity', 'Circularity');
 numCells = next;
 result = struct();
@@ -314,4 +314,15 @@ for k = 1:origCC.NumObjects
     end
 end
 
+end
+
+function overlay = rgbLabelOverlay(cleanedImage, labeledMask)
+% LABELOVERLAY returns the unchanged grey image when no label survives the
+% filters; replicate it to RGB so a field with zero valid cells is reported
+% as an empty result instead of failing validateSegmentationResult's RGB
+% check (found with a synthetic low-signal field, December 2026).
+overlay = labeloverlay(rescale(cleanedImage), labeledMask, 'Transparency', 0.6);
+if ndims(overlay) == 2
+    overlay = repmat(overlay, 1, 1, 3);
+end
 end

@@ -156,9 +156,12 @@ try
     S = scoreExampleRun('overlap', T);
     b1 = crit.B1_lowresOverlap;
     ok = all(S.F1 >= b1.minF1) && all(S.medianIoU >= b1.minMedianIoU);
+    [nMerged, nCellsInMerges] = countMerges(lrRoot, lrClassical, lrTruth);
     checks(end + 1) = check('B1_lowresOverlap', 'classical', 'Synthetic_LargeFOV', ...
         sprintf('F1 %s; median IoU %s', mat2str(S.F1', 3), mat2str(S.medianIoU', 3)), min(S.F1), b1.minF1, verdictOf(ok), ...
-        sprintf('unmatched reference cells: %d, of which low-photon injected: %d', sum(~T.matched), sum(~T.matched & T.lowPhotonInjected)));
+        sprintf(['unmatched reference cells: %d, of which low-photon injected: %d; ' ...
+        '%d exported objects each cover >50%% of two or more reference cells (%d cells)'], ...
+        sum(~T.matched), sum(~T.matched & T.lowPhotonInjected), nMerged, nCellsInMerges));
     e = abs(T.pipeline_TauAvAmp_NADH(T.matched) - T.nadhTauAvAmpCell_ns(T.matched));
     c1 = crit.C1_lowresClassical;
     ok = median(e) <= c1.maxMedianAbsError_ns && prctile(e, 95) <= c1.maxP95AbsError_ns;
@@ -375,6 +378,26 @@ for i = 1:numel(labels)
 end
 c = check('E_maskExport', 'reference', mode, 'exported masks equal reference masks', ...
     double(same), 1, verdictOf(same), 'pixel-exact');
+end
+
+function [nMerged, nCells] = countMerges(datasetRoot, runOut, truth)
+% Exported objects that cover more than half of the area of two or more
+% reference cells (merged neighbours).
+nMerged = 0; nCells = 0;
+labels = unique(truth.fieldLabel, 'stable');
+for i = 1:numel(labels)
+    label = char(labels(i)); stem = matlab.lang.makeValidName(label);
+    ref = double(imread(fullfile(datasetRoot, 'GroundTruth', 'Masks', [label '_CellLabels.tif'])));
+    pred = double(imread(fullfile(runOut, stem, [stem '_CellLabels.tif'])));
+    refArea = accumarray(ref(ref > 0), 1, [max(ref(:)) 1]);
+    both = ref > 0 & pred > 0;
+    [pairs, ~, ic] = unique([ref(both) pred(both)], 'rows');
+    overlap = accumarray(ic, 1);
+    covered = overlap ./ refArea(pairs(:, 1)) > 0.5;
+    perPred = accumarray(pairs(covered, 2), 1, [max(pred(:)) 1]);
+    nMerged = nMerged + sum(perPred >= 2);
+    nCells = nCells + sum(perPred(perPred >= 2));
+end
 end
 
 function [failed, msg] = preflightFails(root, outRoot)
