@@ -1036,7 +1036,16 @@ else
     omiBackground = 'neutral dark grey';
 end
 set(omiFig, 'Visible', 'off');
-saveas(omiFig, fullfile(sampleDir, [sanitizedLabel, '_OMI_Index.tiff']));
+if policy.channelIntensityViews
+    % Legacy view: unchanged historical export.
+    saveas(omiFig, fullfile(sampleDir, [sanitizedLabel, '_OMI_Index.tiff']));
+else
+    % saveas writes at the size the session's screen gives the figure, so a
+    % -batch run and a desktop (Workbench) run produced different rasters;
+    % fix the figure size and resolution as for the lifetime overlay.
+    omiFig.Position = [100 100 900 760];
+    exportgraphics(omiFig, fullfile(sampleDir, [sanitizedLabel, '_OMI_Index.tiff']), 'Resolution', 150);
+end
 close(omiFig);
 overlayRecords{end + 1} = struct('file', [sanitizedLabel, '_OMI_Index.tiff'], ...
     'metric', 'OMI index (within-image normalized; see getDefaultConfig)', ...
