@@ -237,6 +237,7 @@ nSamples = numel(dataset.labelDirs);
 logMessage(config, 'info', 'Processing %d sample(s) (%s branch)...', nSamples, mode);
 qcReportAttempted = false;
 registrationRows = cell(1, nSamples); % per-acquisition channel-shift QC (2026-12)
+maskLinkParts = cell(nSamples, 1);
 saveLabelMasks = ~isfield(config.output, 'saveLabelMasks') || config.output.saveLabelMasks;
 
 if strcmp(mode, 'lowres')
@@ -256,6 +257,8 @@ if strcmp(mode, 'lowres')
         if saveLabelMasks
             saveSegmentationLabelMasks(config.outputRoot, label, segResult, 'lowres', scaleInfo.pixelSize_um);
         end
+        maskLinkParts{i} = sampleMaskLinks(label, metricsRow.CellIDs, ...
+            (1:numel(metricsRow.CellIDs))', saveLabelMasks);
         if config.output.saveOverlays
             saveLowResOverlay(config.outputRoot, label, segResult, metricsRow, nadh, fad, ...
                 scaleInfo.pixelSize_um, config);
@@ -382,13 +385,19 @@ else % 'highres'
                 'Run cancelled cooperatively at checkpoint "%s".', cancellationCheckpoint);
         end
         logMessage(config, 'info', '  [%d/%d] %s', i, nSamples, label);
-        [cellRows, segResult, nadh, fadImages] = processHighResSample(dataset.labelDirs(i), label, ...
+        [cellRows, segResult, nadh, fadImages, cellLabelIndices] = processHighResSample(dataset.labelDirs(i), label, ...
             scaleInfo.pixelSize_um, config);
         allCellRows{i} = cellRows;
         registrationRows{i} = buildChannelRegistrationRow(label, nadh, fadImages, scaleInfo.pixelSize_um, config);
         if saveLabelMasks
             saveSegmentationLabelMasks(config.outputRoot, label, segResult, 'highres', scaleInfo.pixelSize_um);
         end
+        if isempty(cellRows)
+            cellIDs = strings(0, 1);
+        else
+            cellIDs = string({cellRows.CellID})';
+        end
+        maskLinkParts{i} = sampleMaskLinks(label, cellIDs, cellLabelIndices, saveLabelMasks);
         if config.output.saveOverlays
             saveHighResOverlay(config.outputRoot, label, segResult, nadh, scaleInfo.pixelSize_um, config);
         end
@@ -646,16 +655,17 @@ end
 % reporting policy of the run.
 singleCellTableInfo = struct();
 try
+    maskLinks = vertcat(maskLinkParts{:});
     qcFlags = [];
     if exist('qcSummary', 'var') && isstruct(qcSummary) && isfield(qcSummary, 'flagVector')
         qcFlags = qcSummary.flagVector;
     end
     if strcmp(mode, 'lowres')
         [singleCells, singleCellDictionary] = buildSingleCellTable('lowres', mainTable, ...
-            dataset.labels, groupIDs, scaleInfo.pixelSize_um, config, qcFlags);
+            dataset.labels, groupIDs, scaleInfo.pixelSize_um, config, qcFlags, maskLinks);
     else
         [singleCells, singleCellDictionary] = buildSingleCellTable('highres', cellNetworkTable, ...
-            dataset.labels, imageGroupIDs, scaleInfo.pixelSize_um, config, qcFlags);
+            dataset.labels, imageGroupIDs, scaleInfo.pixelSize_um, config, qcFlags, maskLinks);
     end
     singleCellTableInfo = writeSingleCellTable(config.outputRoot, singleCells, singleCellDictionary);
     singleCellTableInfo.state = 'completed';
@@ -1156,6 +1166,22 @@ record = struct( ...
     'overlays', {overlayRecords});
 writeJsonFile(fullfile(sampleDir, [sanitizedLabel, '_Overlay_display.json']), record, ...
     'run_flim_analysis:OverlayDisplayMetadataWriteFailed');
+end
+
+function links = sampleMaskLinks(label, cellIDs, labelIndices, masksSaved)
+% Capture the label associated with each measurement while the instance
+% ordering is still known. The link survives later table reordering.
+n = numel(cellIDs);
+if numel(labelIndices) ~= n
+    error('run_flim_analysis:MaskLinkMismatch', 'Cell IDs and label indices do not agree.');
+end
+stem = matlab.lang.makeValidName(label);
+relativePath = "";
+if masksSaved
+    relativePath = string(stem) + "/" + string(stem) + "_CellLabels.tif";
+end
+links = table(repmat(string(label), n, 1), string(cellIDs(:)), double(labelIndices(:)), ...
+    repmat(relativePath, n, 1), 'VariableNames', {'image_name', 'cell_id', 'mask_label', 'mask_path'});
 end
 
 function writeJsonFile(filePath, value, errorId)

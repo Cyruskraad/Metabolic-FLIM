@@ -37,9 +37,11 @@ if ~isempty(cache)
 end
 d = {
 % Identifiers and metadata
-'cell_id', 'identifier', '', 'Cell identifier of the canonical per-cell table; cell k of a field ends in _cellk (Large_FOV) or _Cellk (high resolution) and matches label k of the exported mask.'
+'cell_id', 'identifier', '', 'Cell identifier from the canonical per-cell table; custom segmentation functions can supply their own identifiers. Use mask_label and mask_path to locate the measured cell.'
 'image_name', 'identifier', '', 'Field (acquisition) label, the folder name under NADH/ and FAD/.'
 'group', 'metadata', '', 'Condition group assigned from the field label by the grouping settings; empty when the label matches no group.'
+'mask_label', 'identifier', 'label', 'Positive integer value identifying the measured cell in the field cell-label image; recorded during segmentation and matched by image_name and cell_id. Missing when no unambiguous mapping is available.'
+'mask_path', 'metadata', '', 'Path to the field cell-label TIFF relative to the run output directory; empty when mask export was disabled or the mapping is unavailable. The label-mask JSON records its SHA-256.'
 'dish', 'metadata', '', 'Dish of the field, <group>/<token>, with the token taken from the label by stats.acquisitionAware.dishPattern; matches DishID in the acquisition-aware statistics.'
 'repetition_rate_MHz', 'metadata', 'MHz', 'Laser repetition rate parsed from the field label by stats.acquisitionAware.repetitionRatePattern.'
 'branch', 'metadata', '', 'Analysis branch selected from the pixel size: Large_FOV (1 um/pixel or coarser) or highres.'

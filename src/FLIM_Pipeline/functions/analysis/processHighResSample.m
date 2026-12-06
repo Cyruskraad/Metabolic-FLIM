@@ -1,4 +1,4 @@
-function [cellRows, segResult, nadh, fad] = processHighResSample(labelDir, label, pixelSize_um, config)
+function [cellRows, segResult, nadh, fad, cellLabelIndices] = processHighResSample(labelDir, label, pixelSize_um, config)
 %PROCESSHIGHRESSAMPLE Segment and compute all per-cell metrics for one high-res sample.
 %
 %   [CELLROWS, SEGRESULT] = PROCESSHIGHRESSAMPLE(LABELDIR, LABEL,
@@ -53,6 +53,8 @@ function [cellRows, segResult, nadh, fad] = processHighResSample(labelDir, label
 %                   low-res branch's PROCESSLOWRESSAMPLE.m) so the caller
 %                   can render the real-intensity-background mask overlay
 %                   (RENDERHIGHRESMASKOVERLAY) without reloading from disk.
+%       cellLabelIndices - instance-label value for each returned cell row,
+%                   including gaps when instances are skipped.
 %
 %   See also LOADCHANNELIMAGES, SEGMENTHIGHRESCELLS, COMPUTEHIGHRESMETRICS,
 %   RENDERHIGHRESMASKOVERLAY, RUN_FLIM_ANALYSIS.
@@ -151,6 +153,7 @@ if phasorEnabled
 end
 
 cellRows = struct([]);
+cellLabelIndices = zeros(0, 1);
 nInstances = max(segResult.instanceLabels(:));
 
 for c = 1:nInstances
@@ -310,6 +313,7 @@ for c = 1:nInstances
     else
         cellRows(end+1) = row; %#ok<AGROW>
     end
+    cellLabelIndices(end+1, 1) = c; %#ok<AGROW>
 end
 
 end

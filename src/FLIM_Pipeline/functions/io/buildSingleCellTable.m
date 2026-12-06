@@ -1,4 +1,4 @@
-function [cellTable, dictionary] = buildSingleCellTable(mode, perCellTable, sampleLabels, sampleGroupIDs, pixelSize_um, config, qcFlagVector)
+function [cellTable, dictionary] = buildSingleCellTable(mode, perCellTable, sampleLabels, sampleGroupIDs, pixelSize_um, config, qcFlagVector, maskLinks)
 %BUILDSINGLECELLTABLE One row per cell, for analysis in other software.
 %
 %   [CELLTABLE, DICTIONARY] = BUILDSINGLECELLTABLE(MODE, PERCELLTABLE,
@@ -16,6 +16,10 @@ function [cellTable, dictionary] = buildSingleCellTable(mode, perCellTable, samp
 %   QCFLAGVECTOR  optional; the per-cell flag vector of the run's QC
 %                 summary (computeFitQualitySummary), in canonical cell
 %                 order. Added as qc_flagged when its length matches.
+%   MASKLINKS     optional table recorded while segmentation is processed,
+%                 with image_name, cell_id, mask_label, and mask_path.
+%                 Joined by field and ID; absent or ambiguous links are
+%                 left missing rather than inferred from the row order.
 %
 %   The table starts with identifiers and metadata (cell_id, image_name,
 %   group, dish when config.stats.acquisitionAware.dishPattern is set,
@@ -38,6 +42,9 @@ function [cellTable, dictionary] = buildSingleCellTable(mode, perCellTable, samp
 
 if nargin < 7
     qcFlagVector = [];
+end
+if nargin < 8
+    maskLinks = table();
 end
 mode = char(mode);
 sampleLabels = string(sampleLabels(:));
@@ -102,10 +109,15 @@ for r = 1:n
 end
 cellTable.group = groups;
 
+% Match records captured at segmentation time, not apparent row position
+% or a guessed suffix. This remains correct when the table is reordered.
+[cellTable.mask_label, cellTable.mask_path] = resolveMaskLinks(cellTable, maskLinks, config);
+
 aa = struct();
 if isfield(config, 'stats') && isfield(config.stats, 'acquisitionAware')
     aa = config.stats.acquisitionAware;
 end
+
 dishPattern = '';
 if isfield(aa, 'dishPattern')
     dishPattern = char(aa.dishPattern);
@@ -237,5 +249,39 @@ if ~isempty(match)
     token = string(match);
 else
     token = "unlabelled";
+end
+end
+
+function [labels, paths] = resolveMaskLinks(cells, links, config)
+labels = NaN(height(cells), 1);
+paths = strings(height(cells), 1);
+if isempty(links)
+    return;
+end
+required = {'image_name', 'cell_id', 'mask_label', 'mask_path'};
+if ~istable(links) || ~all(ismember(required, links.Properties.VariableNames)) || ...
+        ~isnumeric(links.mask_label)
+    error('buildSingleCellTable:InvalidMaskLinks', 'MASKLINKS must contain image_name, cell_id, mask_label and mask_path.');
+end
+imageNames = string(links.image_name);
+cellIDs = string(links.cell_id);
+maskPaths = string(links.mask_path);
+saveMasks = ~isfield(config, 'output') || ~isfield(config.output, 'saveLabelMasks') || config.output.saveLabelMasks;
+for r = 1:height(cells)
+    sameCell = imageNames == cells.image_name(r) & cellIDs == cells.cell_id(r);
+    outputCell = cells.image_name == cells.image_name(r) & cells.cell_id == cells.cell_id(r);
+    if nnz(sameCell) ~= 1 || nnz(outputCell) ~= 1
+        continue;
+    end
+    i = find(sameCell, 1);
+    value = double(links.mask_label(i));
+    if ~isfinite(value) || value < 1 || value ~= fix(value) || ...
+            nnz(imageNames == cells.image_name(r) & links.mask_label == value) ~= 1
+        continue;
+    end
+    labels(r) = value;
+    if saveMasks && ~ismissing(maskPaths(i))
+        paths(r) = maskPaths(i);
+    end
 end
 end
