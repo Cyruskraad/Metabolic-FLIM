@@ -4,6 +4,9 @@ function artifacts = buildRunArtifactIndex(outputRoot, mode, config, sampleLabel
 if nargin < 4
     sampleLabels = strings(0, 1);
 end
+% Normalize the supported scalar string path before concatenating filesep.
+% Otherwise [outputRoot, filesep] forms a two-element string array.
+outputRoot = char(outputRoot);
 sampleLabels = string(sampleLabels(:));
 
 entries = {};

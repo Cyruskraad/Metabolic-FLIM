@@ -8,6 +8,17 @@ classdef testRunManifest < matlab.unittest.TestCase
     end
 
     methods (Test)
+        function testArtifactIndexAcceptsStringAndCharacterOutputPaths(testCase)
+            outDir = testCase.createTempOutputDir();
+            mkdir(fullfile(outDir, 'field'));
+            fclose(fopen(fullfile(outDir, 'field', 'overlay.tif'), 'w'));
+            config = getDefaultConfig();
+            fromChar = buildRunArtifactIndex(outDir, 'lowres', config, "field");
+            fromString = buildRunArtifactIndex(string(outDir), 'lowres', config, "field");
+            testCase.verifyEqual(fromString, fromChar);
+            testCase.verifyTrue(any(strcmp({fromString.file}, fullfile('field', 'overlay.tif'))));
+        end
+
         function testAtomicManifestRoundTripLeavesNoTemporaryFile(testCase)
             outDir = testCase.createTempOutputDir();
             manifest = struct('status', 'started', 'callback', @sin, ...
