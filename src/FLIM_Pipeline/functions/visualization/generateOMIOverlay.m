@@ -199,6 +199,11 @@ function figHandle = generateOMIOverlay(labeledMask, omiIndexValues, nadhIntensi
     colormap(gca, cmap);
     cb = colorbar;
     cb.Label.String = sprintf('OMI index (normalized %.3f - %.3f)', min(omiIndexValues), max(omiIndexValues));
+    if neutralBackground
+        % The neutral figure has a white canvas irrespective of theme.
+        cb.Color = [0 0 0];
+        cb.Label.Color = [0 0 0];
+    end
 
     minOMI = min(omiIndexValues);
     maxOMI = max(omiIndexValues);

@@ -13,6 +13,54 @@ classdef testReportingPolicy < matlab.unittest.TestCase
     end
 
     methods (Test)
+        function testLifetimeOverlaysKeepReadableLabelsWithLightTextDefaults(testCase)
+            oldText = get(groot, 'defaultTextColor');
+            oldX = get(groot, 'defaultAxesXColor');
+            oldY = get(groot, 'defaultAxesYColor');
+            testCase.addTeardown(@() set(groot, 'defaultTextColor', oldText, ...
+                'defaultAxesXColor', oldX, 'defaultAxesYColor', oldY));
+            set(groot, 'defaultTextColor', [0.9 0.9 0.9], ...
+                'defaultAxesXColor', [0.9 0.9 0.9], 'defaultAxesYColor', [0.9 0.9 0.9]);
+            labels = zeros(40); labels(5:30, 5:30) = 1;
+            masks = struct('cellLabels', labels, 'nucleus', labels == 1, 'mito', labels == 1);
+            policy = resolveReportingPolicy(getDefaultConfig());
+            low = renderLifetimeMaskFigure(ones(40), masks, 'field', 3.33, 'lowres', policy);
+            high = renderLifetimeMaskFigure(ones(40), masks, 'field', 0.4, 'highres', policy);
+            testCase.addTeardown(@() close(low));
+            testCase.addTeardown(@() close(high));
+            lowAxes = findobj(low, 'Type', 'Axes');
+            highAxes = findobj(high, 'Type', 'Axes');
+            lowBar = findobj(low, 'Type', 'ColorBar');
+            highBar = findobj(high, 'Type', 'ColorBar');
+            testCase.verifyEqual(lowAxes.Title.Color, [0 0 0]);
+            testCase.verifyEqual(lowBar.Color, [0 0 0]);
+            testCase.verifyEqual(lowBar.Label.Color, [0 0 0]);
+            testCase.verifyEqual(highBar.Color, [0 0 0]);
+            testCase.verifyEqual(highBar.Label.Color, [0 0 0]);
+            testCase.verifyEqual(highAxes(1).Title.Color, [0 0 0]);
+            testCase.verifyEqual(highAxes(2).Title.Color, [0 0 0]);
+            labelsText = arrayfun(@(a) string(a.XLabel.String), highAxes, 'UniformOutput', false);
+            legendIndex = find(contains([labelsText{:}], 'cell outline'));
+            testCase.assertNumElements(legendIndex, 1);
+            testCase.verifyEqual(highAxes(legendIndex).XLabel.Color, [0 0 0]);
+        end
+
+        function testNeutralOmiColorbarKeepsReadableLabelsWithLightDefaults(testCase)
+            oldText = get(groot, 'defaultTextColor');
+            oldX = get(groot, 'defaultAxesXColor');
+            oldY = get(groot, 'defaultAxesYColor');
+            testCase.addTeardown(@() set(groot, 'defaultTextColor', oldText, ...
+                'defaultAxesXColor', oldX, 'defaultAxesYColor', oldY));
+            set(groot, 'defaultTextColor', [0.9 0.9 0.9], ...
+                'defaultAxesXColor', [0.9 0.9 0.9], 'defaultAxesYColor', [0.9 0.9 0.9]);
+            labels = zeros(40); labels(5:30, 5:30) = 1;
+            fig = generateOMIOverlay(labels, 1.2, [], [], 3.33, 20, 'neutral');
+            testCase.addTeardown(@() close(fig));
+            cb = findobj(fig, 'Type', 'ColorBar');
+            testCase.verifyEqual(cb.Color, [0 0 0]);
+            testCase.verifyEqual(cb.Label.Color, [0 0 0]);
+        end
+
         function testDefaultsUseLifetimeViewsAndExcludeChannelIntensity(testCase)
             policy = resolveReportingPolicy(getDefaultConfig());
             testCase.verifyFalse(policy.channelIntensityViews);

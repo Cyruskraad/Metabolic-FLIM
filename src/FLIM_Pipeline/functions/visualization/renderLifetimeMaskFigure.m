@@ -66,7 +66,7 @@ switch char(mode)
         ax = axes(figHandle);
         imshow(rgb, 'Parent', ax);
         title(ax, {label, sprintf('%d cells; %d touch the field edge (magenta)', nCells, numel(edgeLabels))}, ...
-            'Interpreter', 'none', 'FontSize', 10);
+            'Interpreter', 'none', 'FontSize', 10, 'Color', 'k');
         addLifetimeColorbar(ax, cmap, range_ns, tauLabel);
         addScaleBar(ax, [rows cols], pixelSize_um, 100, 'bottom-right', 'white');
         % imshow resizes a new figure to the image's native size (about
@@ -89,7 +89,7 @@ switch char(mode)
         figHandle = figure('Visible', 'off', 'Color', 'w', 'Position', [100 100 1100 520]);
         ax1 = subplot(1, 2, 1, 'Parent', figHandle);
         imshow(rgbA, 'Parent', ax1);
-        title(ax1, 'NAD(P)H lifetime in the segmented cells', 'FontSize', 12);
+        title(ax1, 'NAD(P)H lifetime in the segmented cells', 'FontSize', 12, 'Color', 'k');
         addLifetimeColorbar(ax1, cmap, range_ns, tauLabel);
         addScaleBar(ax1, [rows cols], pixelSize_um, 10, 'bottom-right', 'white');
         ax2 = subplot(1, 2, 2, 'Parent', figHandle);
@@ -101,8 +101,8 @@ switch char(mode)
         if hasMito
             legendText = [legendText, ', mitochondria (orange)'];
         end
-        title(ax2, sprintf('%s: measurement masks', label), 'Interpreter', 'none', 'FontSize', 12);
-        xlabel(ax2, legendText, 'FontSize', 9);
+        title(ax2, sprintf('%s: measurement masks', label), 'Interpreter', 'none', 'FontSize', 12, 'Color', 'k');
+        xlabel(ax2, legendText, 'FontSize', 9, 'Color', 'k');
         addScaleBar(ax2, [rows cols], pixelSize_um, 10, 'bottom-right', 'white');
         panels = {struct('panel', 'left', ...
                 'shows', 'NAD(P)H tau_Av_Amp inside the segmented cells; cell outlines (white)'), ...
@@ -156,6 +156,9 @@ function addLifetimeColorbar(ax, cmap, range_ns, labelText)
 colormap(ax, cmap);
 clim(ax, range_ns);
 cb = colorbar(ax);
+% The figure is white even when MATLAB's theme uses light default text.
+cb.Color = [0 0 0];
+cb.Label.Color = [0 0 0];
 cb.Label.String = labelText;
 cb.Label.Interpreter = 'tex';
 end
