@@ -638,6 +638,35 @@ if isfield(config.stats, 'acquisitionAware') && config.stats.acquisitionAware.en
     end
 end
 
+%% --- Single-cell table for other software (December 2026) -----------------
+% One row per cell with identifiers, group, dish and repetition rate, then
+% the per-cell measurements of the canonical table, written to
+% SingleCellTable.csv with a data dictionary. The canonical tables and the
+% statistics are not changed. Per-channel intensity columns follow the
+% reporting policy of the run.
+singleCellTableInfo = struct();
+try
+    qcFlags = [];
+    if exist('qcSummary', 'var') && isstruct(qcSummary) && isfield(qcSummary, 'flagVector')
+        qcFlags = qcSummary.flagVector;
+    end
+    if strcmp(mode, 'lowres')
+        [singleCells, singleCellDictionary] = buildSingleCellTable('lowres', mainTable, ...
+            dataset.labels, groupIDs, scaleInfo.pixelSize_um, config, qcFlags);
+    else
+        [singleCells, singleCellDictionary] = buildSingleCellTable('highres', cellNetworkTable, ...
+            dataset.labels, imageGroupIDs, scaleInfo.pixelSize_um, config, qcFlags);
+    end
+    singleCellTableInfo = writeSingleCellTable(config.outputRoot, singleCells, singleCellDictionary);
+    singleCellTableInfo.state = 'completed';
+    logMessage(config, 'info', 'Single-cell table: %d cell(s) from %d field(s), %d column(s).', ...
+        singleCellTableInfo.nCells, singleCellTableInfo.nFields, singleCellTableInfo.nColumns);
+catch singleCellError
+    singleCellTableInfo = struct('state', 'failed', 'message', singleCellError.message);
+    logMessage(config, 'warning', 'run_flim_analysis:singleCellTableFailed', ...
+        'The single-cell table was not written: %s', singleCellError.message);
+end
+
 %% --- Phasor-coordinate analysis (optional) --------------------------------
 % Opt-in (config.phasor.enabled = false by default - see getDefaultConfig.m) -
 % never runs, and never changes any output above, unless explicitly turned
@@ -796,6 +825,7 @@ runManifest.durationSeconds = seconds(runEndTime - runStartTime);
 runManifest.segmentationSummary = segmentationSummary;
 runManifest.qcReport = qcReportState;
 runManifest.qcReportGenerated = qcReportState.generated;
+runManifest.singleCellTable = singleCellTableInfo;
 runManifest.artifacts = buildRunArtifactIndex(config.outputRoot, mode, config, dataset.labels);
 if exist('groupAssignments', 'var')
     runManifest.groupAssignments = table2struct(groupAssignments);
