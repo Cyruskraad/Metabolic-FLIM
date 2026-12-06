@@ -46,10 +46,11 @@ classdef testAcquisitionAwareStatistics < matlab.unittest.TestCase
         end
 
         function testNearPerfectFitWarningIsRecordedNotPrinted(testCase)
-            % A constant endpoint (as Manders coefficients of 1 can be) makes
-            % fitlme warn of a nearly perfect fit and a singular matrix. The
-            % warnings go into the result's message, not the command window.
-            values = ones(8, 1);
+            % An endpoint with no spread within fields (here 0 in every
+            % control cell and 1 in every treated cell) makes fitlme warn of
+            % a nearly perfect fit and a singular matrix. The warnings go into
+            % the result's message, not the command window.
+            values = [0 0 0 0 1 1 1 1]';
             acq = [1 1 2 2 3 3 4 4]';
             trt = logical([0 0 0 0 1 1 1 1]');
             printed = evalc(['r = runAcquisitionAwareContrast(values, acq, trt, ' ...
@@ -57,6 +58,21 @@ classdef testAcquisitionAwareStatistics < matlab.unittest.TestCase
             testCase.verifyEmpty(strtrim(printed));
             testCase.verifySubstring(r.message, 'fitlme warning:');
             testCase.verifySubstring(r.message, 'nearly perfect fit');
+        end
+
+        function testConstantEndpointIsReportedNotFitted(testCase)
+            % An all-false availability flag made fitlme fail with an
+            % internal error ("Unrecognized function or variable 'mp'").
+            acq = [1 1 2 2 3 3 4 4]';
+            trt = logical([0 0 0 0 1 1 1 1]');
+            r = runAcquisitionAwareContrast(zeros(8, 1), acq, trt, struct('bootstrapIterations', 100));
+            testCase.verifyEqual(r.status, 'constant');
+            testCase.verifySubstring(r.message, 'All 8 values equal 0');
+            testCase.verifyTrue(isnan(r.lmmEstimate));
+            d = runDishLevelContrast(zeros(8, 1), acq, [1 1 2 2 3 3 4 4]', trt);
+            testCase.verifyEqual(d.nestedStatus, 'constant');
+            e = runAcquisitionAwareContrast(NaN(8, 1), acq, trt, struct('bootstrapIterations', 100));
+            testCase.verifyEqual(e.status, 'no_data');
         end
 
         function testRejectsAcquisitionSpanningConditions(testCase)

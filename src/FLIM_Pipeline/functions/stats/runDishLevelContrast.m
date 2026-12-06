@@ -148,6 +148,10 @@ if ~fitNested
     result.nestedStatus = 'not_run';
     return;
 end
+if all(values == values(1))
+    result.nestedStatus = 'constant';   % nothing to fit; see runAcquisitionAwareContrast
+    return;
+end
 try
     tbl = table(values, double(isTreatment), categorical(dish), categorical(acq), ...
         'VariableNames', {'y', 'treatment', 'dish', 'acquisition'});

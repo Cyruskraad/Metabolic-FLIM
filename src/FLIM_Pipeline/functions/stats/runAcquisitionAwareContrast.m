@@ -40,7 +40,8 @@ function result = runAcquisitionAwareContrast(values, acquisitionIDs, isTreatmen
 %        .minAcquisitionsPerArm default 2
 %
 %   OUTPUT  struct with fields
-%     status ('ok' | 'insufficient_acquisitions' | 'fit_failed'),
+%     status ('ok' | 'no_data' | 'insufficient_acquisitions' | 'constant' |
+%     'fit_failed'),
 %     nCellsControl, nCellsTreatment, nAcqControl, nAcqTreatment,
 %     meanCellsPerAcquisition, effectiveClusterSize,
 %     lmmEstimate, lmmSE, lmmDF, lmmT, lmmP, lmmCI (1x2),
@@ -105,11 +106,27 @@ if ~isempty(cellsPerAcq)
     result.effectiveClusterSize = sum(cellsPerAcq .^ 2) / sum(cellsPerAcq);
 end
 
+if isempty(values)
+    result.status = 'no_data';
+    result.message = ['No cell has a finite value for this endpoint (for example, ' ...
+        'no mitochondria were segmented).'];
+    return;
+end
 if result.nAcqControl < options.minAcquisitionsPerArm || ...
         result.nAcqTreatment < options.minAcquisitionsPerArm
     result.status = 'insufficient_acquisitions';
     result.message = sprintf('Need at least %d acquisitions per arm (control %d, treatment %d).', ...
         options.minAcquisitionsPerArm, result.nAcqControl, result.nAcqTreatment);
+    return;
+end
+
+% A constant endpoint (for example a data-availability flag that is false in
+% every cell) has no contrast to estimate; fitlme fails on an all-zero
+% response with an internal error.
+if all(values == values(1))
+    result.status = 'constant';
+    result.message = sprintf('All %d values equal %g; no contrast is estimated.', ...
+        numel(values), values(1));
     return;
 end
 
