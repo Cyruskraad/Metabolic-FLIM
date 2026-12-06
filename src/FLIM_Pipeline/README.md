@@ -98,6 +98,12 @@ Every completed run also writes `SingleCellTable.csv`, one row per cell, and `Si
 
 The table only reshapes values the run has already computed; `MainTable.mat`, `CellNetworkTable.mat/.xlsx` and the statistics are unchanged. The manifest records the file names, the numbers of cells, fields and columns, and the SHA-256 digest of both files under `singleCellTable`.
 
+The manifest records a Git commit only when `run_flim_analysis.m` is tracked
+in the containing repository and exists in that commit. Otherwise `gitCommit`
+is empty. This prevents an extracted copy inside an unrelated repository from
+inheriting its ancestor's commit; `sourceProvenance.sourceTreeSHA256` records
+the executable source fingerprint independently of Git.
+
 ## Synthetic example datasets
 
 `src/SyntheticDataGenerator/examples/` holds two compact fitted-TIFF

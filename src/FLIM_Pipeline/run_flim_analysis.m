@@ -118,7 +118,7 @@ logMessage(config, 'info', 'Output:   %s', config.outputRoot);
 % through CATCH (or interpreter/process termination) retain the explicit
 % incomplete started/running state rather than masquerading as completed.
 runStartTime = datetime('now');
-gitCommit = getGitCommitHash(pipelineDir);
+gitCommit = getBackendGitCommit(pipelineDir);
 sourceFingerprint = getSourceFingerprint(pipelineDir);
 backendCapabilities = getFlimPipelineCapabilities();
 scientificConfig = stripFlimRuntimeConfig(config);
@@ -924,23 +924,6 @@ end
 %  be defined after all script-body code, which is why they appear here.
 %  ======================================================================
 
-function hash = getGitCommitHash(pipelineDir)
-% Best-effort git commit hash for the run manifest (external review -
-% "run manifest containing ... code revision"). Returns 'unknown' rather
-% than erroring if this checkout is not a git repository, git is not on
-% PATH, or any other failure - recording provenance must never be able to
-% abort a real analysis run over a missing/misconfigured tool.
-hash = 'unknown';
-try
-    [status, output] = system(sprintf('git -C %s rev-parse HEAD', escapeForShell(pipelineDir)));
-    if status == 0
-        hash = strtrim(output);
-    end
-catch
-    % leave as 'unknown'
-end
-end
-
 function fingerprint = getSourceFingerprint(pipelineDir)
 % Best-effort executable source identity for dirty or unpackaged trees.
 try
@@ -949,10 +932,6 @@ catch ME
     fingerprint = struct('algorithm', 'SHA-256', 'sha256', '', ...
         'fileCount', 0, 'available', false, 'error', ME.message);
 end
-end
-
-function escaped = escapeForShell(pathStr)
-escaped = ['"', strrep(pathStr, '"', '\"'), '"'];
 end
 
 function v = unwrapCellValue(v)

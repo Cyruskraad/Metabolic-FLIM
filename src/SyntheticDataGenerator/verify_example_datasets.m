@@ -291,7 +291,7 @@ end
 
 %% Report
 report = struct('criteriaVersion', crit.version, 'matlab', version, ...
-    'pipelineCommit', gitCommit(fileparts(toolDir)), 'generated', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')), ...
+    'pipelineCommit', getBackendGitCommit(pipelineDir), 'generated', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')), ...
     'checks', checks, 'runs', runsInfo, 'options', opt);
 fid = fopen(fullfile(workRoot, 'report.json'), 'w');
 fwrite(fid, jsonencode(report, 'PrettyPrint', true), 'char'); fclose(fid);
@@ -459,11 +459,6 @@ for i = 1:numel(masks)
     rel = extractAfter(fullfile(masks(i).folder, masks(i).name), strlength(a));
     same = same && isequal(imread(fullfile(a, rel)), imread(fullfile(b, rel)));
 end
-end
-
-function c = gitCommit(repoSrc)
-[status, out] = system(sprintf('git -C "%s" rev-parse HEAD', repoSrc));
-if status == 0; c = strtrim(out); else; c = 'unknown'; end
 end
 
 function writeMarkdown(path, report)
