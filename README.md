@@ -6,6 +6,9 @@ private GitHub repository:
 
 <https://github.com/Cyruskraad/Metabolic-FLIM>
 
+Handoff of the December 2026 revision (state, how to run and verify, open
+decisions): [`src/HANDOFF.md`](src/HANDOFF.md).
+
 ## Repository scope
 
 The tracked repository contains the `src/` source snapshot, two small paired
