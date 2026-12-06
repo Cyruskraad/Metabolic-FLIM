@@ -82,6 +82,21 @@ The dish ID is the condition group plus the token, so the same token in two arms
 
 The option is off by default, and the existing columns are unchanged when it is set. On the 214-acquisition study, `runDishLevelContrast` reproduced an independent Python computation for all 260 comparisons: estimates to 1e-12 relative and p-values to 1e-14.
 
+### Single-cell table for other software
+
+Every completed run also writes `SingleCellTable.csv`, one row per cell, and `SingleCellTable_dictionary.csv`, which gives the role, unit and definition of each column. Use them to continue an analysis in R, Python, a spreadsheet or a table-based single-cell FLIM tool.
+
+| Columns | Content |
+|---|---|
+| `cell_id`, `image_name` | The cell identifier of the canonical table (label *k* of the exported mask) and the field label. |
+| `group`, `dish`, `repetition_rate_MHz` | The condition group of the field; the dish, when `stats.acquisitionAware.dishPattern` is set (the same `DishID` as the acquisition-aware statistics); the repetition rate, when the labels carry one. |
+| `branch`, `pixel_size_um`, `centroid_x_um`, `centroid_y_um`, `touches_image_border` | Branch, validated pixel size, cell centroid and edge flag. |
+| `qc_flagged` | The fit-quality flag of each cell, when `qc.enabled` is true. |
+| measurements | Every per-cell measurement of `MainTable` or `CellNetworkTable`, in the canonical order. Per-channel intensity and photon-count columns follow `stats.includeChannelIntensityEndpoints`, as in the statistics panels. |
+| `NormalizedRedoxRatio` (Large_FOV) | FAD/(NAD(P)H+FAD) from summed intensities, `1/(1 + ORR_RatioOfSums)`, between 0 and 1 and opposite in direction to `ORR`. Written to this table only; the statistics of the run do not use it. |
+
+The table only reshapes values the run has already computed; `MainTable.mat`, `CellNetworkTable.mat/.xlsx` and the statistics are unchanged. The manifest records the file names, the numbers of cells, fields and columns, and the SHA-256 digest of both files under `singleCellTable`.
+
 ## Synthetic example datasets
 
 `src/SyntheticDataGenerator/examples/` holds two compact fitted-TIFF
