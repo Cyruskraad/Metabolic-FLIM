@@ -7,6 +7,7 @@ function provenance = buildBuiltinSegmentationProvenance(mode, method, config)
 mode = validatestring(mode, {'lowres', 'highres'}, mfilename, 'mode');
 method = validatestring(method, {'ai', 'classical', 'custom'}, mfilename, 'method');
 
+adapterVersion = '1.0.0';
 modelId = '';
 modelPath = '';
 modelSHA256 = '';
@@ -20,7 +21,8 @@ elseif strcmp(mode, 'lowres')
         preprocessing = 'Pipeline low-resolution preprocessing followed by MATLAB Cellpose.';
     else
         adapterName = 'builtin-lowres-classical';
-        preprocessing = 'Pipeline low-resolution preprocessing followed by Otsu and morphology.';
+        adapterVersion = '1.1.0';
+        preprocessing = 'Low-resolution Events preprocessing, Otsu threshold and disk opening (radius 2 px) without closing.';
     end
 else
     if strcmp(method, 'ai')
@@ -50,7 +52,7 @@ end
 
 provenance = struct( ...
     'adapterName', adapterName, ...
-    'adapterVersion', '1.0.0', ...
+    'adapterVersion', adapterVersion, ...
     'modelId', modelId, ...
     'modelPath', modelPath, ...
     'modelSHA256', modelSHA256, ...

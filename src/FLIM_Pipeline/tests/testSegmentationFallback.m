@@ -24,6 +24,22 @@ classdef testSegmentationFallback < matlab.unittest.TestCase
 
         %% Classical fallback - low-res
 
+        function testClassicalPreservesNarrowBackgroundGap(testCase)
+            % Two separated objects with a two-pixel background corridor.
+            % Neither a filled hole nor a touching-cell watershed problem.
+            img = zeros(100);
+            img(31:48, 31:44) = 500;
+            img(31:48, 47:60) = 500;
+            cfg = getDefaultConfig();
+            cfg.lowRes.segmentationMethod = 'classical';
+            result = segmentLowResCells(img, 'adjacent', 10/3, cfg);
+            testCase.verifyEqual(result.numCells, 2);
+            L = result.labeledMask;
+            testCase.verifyTrue(all(L(40,[37 53]) > 0));
+            testCase.verifyNotEqual(L(40,37), L(40,53));
+            testCase.verifyFalse(any(L(:,45:46), 'all'));
+        end
+
         function testLowResClassicalProducesValidMask(testCase)
             rng(1);
             img = zeros(80, 80);

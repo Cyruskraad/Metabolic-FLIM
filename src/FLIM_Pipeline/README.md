@@ -5,6 +5,17 @@ and extracts whole-cell or subcellular optical measurements. Spatial
 calibration routes the acquisition to its analysis branch. The run manifest
 records the effective configuration, input inventory and resulting files.
 
+## Large_FOV classical masks
+
+The built-in classical adapter version 1.1.0 thresholds the preprocessed
+NADH Events image with Otsu's method and opens the mask with a disk of
+radius two pixels. Version 1.0.0 also closed the mask, which could bridge
+gaps between distinct cells. The shared watershed, hole filling, area and
+signal filters are unchanged. This affects explicit classical runs and
+automatic fallback to that route. Check the adapter version in saved results
+before comparing cell labels across runs. For exact historical reproduction
+use backend `811d264` with the original settings. Retain the original masks.
+
 ## Requirements and entry points
 
 The December 2026 verification used MATLAB R2025b Update 4 (the archived

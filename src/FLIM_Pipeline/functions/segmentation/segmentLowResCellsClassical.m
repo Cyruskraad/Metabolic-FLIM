@@ -10,15 +10,13 @@ function result = segmentLowResCellsClassical(intensityImage, imageID, pixelSize
 %   (PREPROCESSLOWRESIMAGE.m) and post-filtering
 %   (FILTERANDPACKAGELOWRESSEGMENTATION.m) as the Cellpose-based path, so
 %   the only real difference between the two methods is the segmentation
-%   step itself: Otsu global thresholding + morphological cleanup here,
+%   step itself: Otsu global thresholding and an opening here,
 %   instead of a trained neural network.
 %
-%   This is a genuinely weaker segmentation method than Cellpose - it
-%   cannot separate touching cells (no shape/instance model) and is more
-%   sensitive to uneven illumination - but it requires no toolbox/model
-%   dependency at all, so the pipeline can still produce a whole-cell mask
-%   and every low-res metric when the AI path is unavailable, rather than
-%   erroring out entirely.
+%   Opening removes small foreground features without joining separated
+%   cells. The shared post-filter handles touching objects by watershed
+%   when enabled, fills holes and checks area and raw signal. Weak cells
+%   and unresolved contacts can still be missed.
 %
 %   Inputs / outputs: identical contract to SEGMENTLOWRESCELLS.m - see its
 %   header for the full field-by-field description. `result.capabilities`
@@ -37,7 +35,8 @@ cleanedImage = preprocessLowResImage(intensityImage, segConfig.claheClipLimit, .
 level = graythresh(cleanedImage);
 binaryMask = imbinarize(cleanedImage, level);
 binaryMask = imopen(binaryMask, strel('disk', 2));
-binaryMask = imclose(binaryMask, strel('disk', 2));
+% A global closing here bridged narrow background gaps before labeling.
+% Leave enclosed holes to the shared filter, which already fills them.
 rawLabeledMask = bwlabel(binaryMask);
 
 result = filterAndPackageLowResSegmentation(rawLabeledMask, intensityImage, ...
