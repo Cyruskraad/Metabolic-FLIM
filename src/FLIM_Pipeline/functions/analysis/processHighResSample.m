@@ -152,6 +152,19 @@ if phasorEnabled
     end
 end
 
+% Version 1.0.1: optional exclusion of failed pixel fits after segmentation;
+% the whole-image formulas are rebuilt from the masked maps.
+if qcEnabled && isfield(config.qc, 'excludeFailedFitPixels') && config.qc.excludeFailedFitPixels
+    if hasXi2
+        [nadh, fad] = applyFitQualityPixelExclusion(nadh, fad, xi2Images.nadh, ...
+            xi2Images.fad, config.qc.xi2FailThreshold);
+        wholeImageFormulas = computeMetabolicFormulaImages(nadh, fad);
+    else
+        logMessage(config, 'warning', 'processHighResSample:NoChiSquaredForExclusion', ...
+            'Chi-squared maps are missing for %s; failed pixel fits were not excluded.', label);
+    end
+end
+
 cellRows = struct([]);
 cellLabelIndices = zeros(0, 1);
 nInstances = max(segResult.instanceLabels(:));
@@ -266,11 +279,15 @@ for c = 1:nInstances
         row.NADH_Events_mean = mean(nadh.events(thisCellMask), 'omitnan');
         row.FAD_Events_mean = mean(fad.events(thisCellMask), 'omitnan');
         if hasXi2
-            row.NADH_X2 = mean(xi2Images.nadh(thisCellMask), 'omitnan');
-            row.FAD_X2 = mean(xi2Images.fad(thisCellMask), 'omitnan');
+            [row.NADH_X2, row.NADH_X2_FracFail] = summarizeCellChiSquare( ...
+                thisCellMask, xi2Images.nadh, config.qc.xi2FailThreshold);
+            [row.FAD_X2, row.FAD_X2_FracFail] = summarizeCellChiSquare( ...
+                thisCellMask, xi2Images.fad, config.qc.xi2FailThreshold);
         else
             row.NADH_X2 = NaN;
             row.FAD_X2 = NaN;
+            row.NADH_X2_FracFail = NaN;
+            row.FAD_X2_FracFail = NaN;
         end
         row.FitQualityDataAvailable = hasXi2;
     end

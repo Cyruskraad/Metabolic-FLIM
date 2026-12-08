@@ -107,7 +107,21 @@ if ~isfield(segResult, 'provenance')
     segResult.provenance = buildBuiltinSegmentationProvenance( ...
         'lowres', provenanceMethod, config);
 end
+% Version 1.0.1: optional exclusion of failed pixel fits, after segmentation
+% (which uses the photon-count image) and before measurement.
+if isfield(config, 'qc') && config.qc.enabled && ...
+        isfield(config.qc, 'excludeFailedFitPixels') && config.qc.excludeFailedFitPixels
+    [nadh, fad] = applyFitQualityPixelExclusion(nadh, fad, nadh.xi2, fad.xi2, ...
+        config.qc.xi2FailThreshold);
+end
 metricsRow = computeLowResMetrics(nadh, fad, segResult, config);
+% Version 1.0.1: per-cell chi-squared as the median of the cell's pixel fits
+% plus the fraction of failed pixels (replaces the mean of 1.0.0, which a few
+% failed pixels can dominate). The chi-squared maps are never masked above.
+[metricsRow.NADH_X2, metricsRow.NADH_X2_FracFail] = summarizeCellChiSquare( ...
+    segResult.labeledMask, nadh.xi2, config.qc.xi2FailThreshold);
+[metricsRow.FAD_X2, metricsRow.FAD_X2_FracFail] = summarizeCellChiSquare( ...
+    segResult.labeledMask, fad.xi2, config.qc.xi2FailThreshold);
 metricsRow.CentroidX_um = metricsRow.CentroidX_px .* pixelSize_um;
 metricsRow.CentroidY_um = metricsRow.CentroidY_px .* pixelSize_um;
 metricsRow.LifetimeInputUnitResolved = nadhLifetimeInfo.resolvedInputUnit;

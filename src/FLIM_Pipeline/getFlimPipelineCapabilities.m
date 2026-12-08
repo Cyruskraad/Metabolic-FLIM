@@ -5,7 +5,7 @@ function capabilities = getFlimPipelineCapabilities()
 
 pipelineRoot = fileparts(mfilename('fullpath'));
 capabilities = struct();
-capabilities.apiVersion = '1.0.0';
+capabilities.apiVersion = '1.0.1';
 capabilities.apiMajor = 1;
 capabilities.manifestSchemaVersion = 3;
 capabilities.supportedManifestSchemaVersions = [2 3];

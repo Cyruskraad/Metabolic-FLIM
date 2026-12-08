@@ -342,7 +342,16 @@ config.qc = struct( ...
     'xi2FailThreshold',        3.0, ...
     'minPhotonCount',          100, ...
     'flagOnly',                true, ...
+    'excludeFailedFitPixels',  false, ...
     'declaredOrrConvention',   'NAD(P)H/FAD');
+    % ^ excludeFailedFitPixels (version 1.0.1): when true (and enabled is
+    %   true), pixels whose chi-squared is at or above xi2FailThreshold are
+    %   removed, channel by channel, from every fitted map after segmentation
+    %   and before measurement (applyFitQualityPixelExclusion.m). Areas and
+    %   the photon-count image are unchanged; NADH_X2_FracFail and
+    %   FAD_X2_FracFail give the excluded fraction per cell. Default false.
+    %   From 1.0.1, NADH_X2 and FAD_X2 are per-cell medians of the pixel
+    %   chi-squared (1.0.0: means, which isolated failed pixels can dominate).
     % ^ enabled: opt-in; running QC/compliance reporting never happens
     %   unless a researcher explicitly turns it on.
     % ^ xi2WarnThreshold: 1.3 - a commonly cited soft threshold in TCSPC

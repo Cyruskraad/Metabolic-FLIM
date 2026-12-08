@@ -5,6 +5,20 @@ and extracts whole-cell or subcellular optical measurements. Spatial
 calibration routes the acquisition to its analysis branch. The run manifest
 records the effective configuration, input inventory and resulting files.
 
+## Changes in 1.0.1: fit-quality summary
+
+`NADH_X2` and `FAD_X2` are now the median chi-squared of each cell's pixel
+fits, and `NADH_X2_FracFail` and `FAD_X2_FracFail` give the fraction of the
+cell's pixels at or above `qc.xi2FailThreshold`. Version 1.0.0 used the mean,
+which a few failed pixel fits can dominate: in real high-resolution fields,
+about 15 pixels per cell with chi-squared of 1e4 to 1e6 flagged two-fifths of
+the cells although their pixel-median chi-squared was about 1.07 and their
+lifetimes were unaffected. The QC flags use the median. The new opt-in
+`qc.excludeFailedFitPixels = true` (requires `qc.enabled`) removes failed
+pixels, channel by channel, from every fitted map after segmentation; areas
+and the photon-count image are unchanged. With the default (`false`), all
+other outputs equal those of 1.0.0.
+
 ## Large_FOV classical masks
 
 The built-in classical adapter version 1.1.0 thresholds the preprocessed
@@ -218,7 +232,7 @@ For AI segmentation, Cellpose requires Medical Imaging Toolbox. High-resolution 
 ## Source and experimental lineage
 
 This review candidate imports the modular CLI from the 14 September 2026
-engineering snapshot. The API reports version 1.0.0 and manifest schema 3.
+engineering snapshot. The API reports version 1.0.1 and manifest schema 3.
 The evidence for the manuscript was generated earlier, from source archive
 SHA-256 `29c7f6f22010944a5bb2acb580fa0e42f8d6a0b63642169f05e7811a393beb0b`
 and statistical release `statistics_release_20260901` (schema 4).

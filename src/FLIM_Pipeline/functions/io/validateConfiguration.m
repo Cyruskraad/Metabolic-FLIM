@@ -183,6 +183,13 @@ if qc.xi2FailThreshold <= qc.xi2WarnThreshold
 end
 mustBePositiveScalar(qc.minPhotonCount, 'qc.minPhotonCount');
 mustBeLogicalScalar(qc.flagOnly, 'qc.flagOnly');
+if isfield(qc, 'excludeFailedFitPixels')
+    mustBeLogicalScalar(qc.excludeFailedFitPixels, 'qc.excludeFailedFitPixels');
+    if qc.excludeFailedFitPixels && ~qc.enabled
+        error('validateConfiguration:ExclusionRequiresQc', ...
+            'config.qc.excludeFailedFitPixels requires config.qc.enabled = true.');
+    end
+end
 mustBeNonEmptyChar(qc, 'declaredOrrConvention', 'qc.');
 if ~strcmp(qc.declaredOrrConvention, 'NAD(P)H/FAD')
     error('validateConfiguration:OrrConventionMismatch', ...

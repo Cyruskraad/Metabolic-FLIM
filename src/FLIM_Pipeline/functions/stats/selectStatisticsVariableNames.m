@@ -34,6 +34,8 @@ end
 % set, seeded bootstrap stream and correction family unchanged.
 diagnostic = [diagnostic, acquisitionAwareOnlyEndpoints()];
 diagnostic = [diagnostic, {'TouchesImageBorder'}];
+% Version 1.0.1: fit-quality fractions are diagnostics, never endpoints.
+diagnostic = [diagnostic, {'NADH_X2_FracFail', 'FAD_X2_FracFail'}];
 % Per-channel intensity and photon-count columns (December 2026 revision):
 % kept in the canonical per-cell tables, but not compared between groups
 % unless config.stats.includeChannelIntensityEndpoints is true. A

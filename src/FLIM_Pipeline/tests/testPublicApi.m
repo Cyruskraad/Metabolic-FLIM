@@ -214,7 +214,7 @@ classdef testPublicApi < matlab.unittest.TestCase
 
             manifest = jsondecode(fileread(fullfile(config.outputRoot, 'RunManifest.json')));
             testCase.verifyEqual(manifest.schemaVersion, 3);
-            testCase.verifyEqual(manifest.backendApiVersion, '1.0.0');
+            testCase.verifyEqual(manifest.backendApiVersion, getFlimPipelineCapabilities().apiVersion);
             testCase.verifyEqual(manifest.status, 'failed');
             testCase.verifyEqual(manifest.error.identifier, 'discoverDataset:LabelMismatch');
             testCase.verifyTrue(isfield(manifest, 'artifacts'));
