@@ -48,7 +48,7 @@ an independent way to exercise the fitted-TIFF input contract.
 The software paper's current measurement series uses backend commit `f963f80`
 (branch `codex/traceable-workflow`), which removed the morphological closing
 from the Large_FOV classical segmentation route. Later commits on the submission
-branch change documentation only; `sourceProvenance.sourceTreeSHA256` in each
+branch change documentation and the synthetic verifier's repeat-run comparison; `sourceProvenance.sourceTreeSHA256` in each
 run manifest identifies the executable source. The earlier December 2026 series
 used `bda7076`, and `df3b921` added explicit cell-to-mask links to the exported
 single-cell table. Earlier manuscript versions referenced an archived source

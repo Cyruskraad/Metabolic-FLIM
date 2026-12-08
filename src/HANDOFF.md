@@ -1,9 +1,10 @@
 # Handoff: Metabolic FLIM Pipeline (backend)
 
 > **State on 8 December 2026.** The software paper cites branch
-> `submission/20261208`, whose executable source equals `f963f80`
-> (Large_FOV classical adapter 1.1.0). Commits after `f963f80` change
-> documentation only. The current revision record is `REVISION_LOG.md` in the
+> `submission/20261208`, whose pipeline source (`src/FLIM_Pipeline`) equals
+> `f963f80` (Large_FOV classical adapter 1.1.0). Commits after `f963f80`
+> change documentation and fix the synthetic verifier's repeat-run comparison
+> for symlinked paths (`canonicalRunsIdentical.m`). The current revision record is `REVISION_LOG.md` in the
 > manuscript repository. The sections below describe the 6 December state and
 > are kept for history.
 

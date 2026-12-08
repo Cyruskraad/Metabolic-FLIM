@@ -448,17 +448,9 @@ falseRate = sum(flag & ~injected) / max(sum(~injected), 1);
 end
 
 function same = canonicalIdentical(a, b)
-same = true;
-for f = {'MainTable.mat', 'GroupedTable.mat', 'AcquisitionAwareStatistics.mat', 'ChannelRegistrationQC.mat'}
-    if isfile(fullfile(a, f{1})) || isfile(fullfile(b, f{1}))
-        same = same && isequaln(load(fullfile(a, f{1})), load(fullfile(b, f{1})));
-    end
-end
-masks = dir(fullfile(a, '**', '*_CellLabels.tif'));
-for i = 1:numel(masks)
-    rel = extractAfter(fullfile(masks(i).folder, masks(i).name), strlength(a));
-    same = same && isequal(imread(fullfile(a, rel)), imread(fullfile(b, rel)));
-end
+% Kept as a thin wrapper so the call sites are unchanged; the comparison
+% lives in src/canonicalRunsIdentical.m, where it is tested.
+same = canonicalRunsIdentical(a, b);
 end
 
 function writeMarkdown(path, report)
