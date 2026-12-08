@@ -1,0 +1,312 @@
+{
+  "schema": "huvec-synthetic/3",
+  "mean_photons": 800.0,
+  "mean_scope": "Expected photons per pixel across each entire channel image, including background.",
+  "seed": 20261208,
+  "synthetic": true,
+  "lifetime_storage": "s",
+  "profile_sha256": "ddc4b9eda33f7c340fa6b1309ddc6532e0ad5ee78e0eae2a896fb8a33ec92bce",
+  "design": "Labels specify layout only. Both arms draw from the same model, without a PBM effect.",
+  "photon_model": "Independent Poisson counts only. No scan bands, gain drift, debris or read noise.",
+  "fit_model": "Conditional empirical fractions, lifetimes and Xi^2 at native exposure. Signal-only I_Sum equals Events. Both amplitudes scale together. Backgrounds and shift are zero. Average life time is the expected unwrapped arrival.",
+  "decays": true,
+  "fields": [
+    {
+      "branch": "high",
+      "label": "Ctrl_P6_50P_00h_PD1_01",
+      "condition": "P6_50P_00h",
+      "seed": 3726484134301726083,
+      "n_labels": 2,
+      "profile_index": 2,
+      "secondary_index": 29,
+      "mix": 0.12545840232057906,
+      "expected_mean_photons": {
+        "NADH": 800.0000000000001,
+        "FAD": 800.0000000000001
+      },
+      "observed_mean_photons": {
+        "NADH": 800.17565,
+        "FAD": 800.101625
+      }
+    },
+    {
+      "branch": "high",
+      "label": "PBM_P6_50P_00h_PD1_01",
+      "condition": "P6_50P_00h",
+      "seed": 3186852122422168036,
+      "n_labels": 3,
+      "profile_index": 17,
+      "secondary_index": 13,
+      "mix": 0.1845830757981102,
+      "expected_mean_photons": {
+        "NADH": 800.0000000000002,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 799.9044,
+        "FAD": 799.9302
+      }
+    },
+    {
+      "branch": "high",
+      "label": "Ctrl_P6_50P_18h_PD1_01",
+      "condition": "P6_50P_18h",
+      "seed": 16218470014117570171,
+      "n_labels": 2,
+      "profile_index": 54,
+      "secondary_index": 73,
+      "mix": 0.09461024997469816,
+      "expected_mean_photons": {
+        "NADH": 800.0000000000001,
+        "FAD": 800.0000000000001
+      },
+      "observed_mean_photons": {
+        "NADH": 799.9103,
+        "FAD": 800.060075
+      }
+    },
+    {
+      "branch": "high",
+      "label": "PBM_P6_50P_18h_PD1_01",
+      "condition": "P6_50P_18h",
+      "seed": 870081147372151959,
+      "n_labels": 3,
+      "profile_index": 72,
+      "secondary_index": 65,
+      "mix": 0.13860005907169476,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 799.971075,
+        "FAD": 800.009575
+      }
+    },
+    {
+      "branch": "high",
+      "label": "Ctrl_P6_90P_00h_PD1_01",
+      "condition": "P6_90P_00h",
+      "seed": 14156531298208365562,
+      "n_labels": 2,
+      "profile_index": 97,
+      "secondary_index": 76,
+      "mix": 0.21214307137909372,
+      "expected_mean_photons": {
+        "NADH": 800.0000000000002,
+        "FAD": 799.9999999999999
+      },
+      "observed_mean_photons": {
+        "NADH": 799.821625,
+        "FAD": 799.98525
+      }
+    },
+    {
+      "branch": "high",
+      "label": "PBM_P6_90P_00h_PD1_01",
+      "condition": "P6_90P_00h",
+      "seed": 11969545599997664531,
+      "n_labels": 3,
+      "profile_index": 92,
+      "secondary_index": 94,
+      "mix": 0.10390699473211645,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0000000000001
+      },
+      "observed_mean_photons": {
+        "NADH": 800.112525,
+        "FAD": 799.933025
+      }
+    },
+    {
+      "branch": "high",
+      "label": "Ctrl_P6_90P_18h_PD1_01",
+      "condition": "P6_90P_18h",
+      "seed": 12949292971294684498,
+      "n_labels": 3,
+      "profile_index": 133,
+      "secondary_index": 112,
+      "mix": 0.15693401951096742,
+      "expected_mean_photons": {
+        "NADH": 799.9999999999998,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 800.08555,
+        "FAD": 800.104
+      }
+    },
+    {
+      "branch": "high",
+      "label": "PBM_P6_90P_18h_PD1_01",
+      "condition": "P6_90P_18h",
+      "seed": 5012430625257415029,
+      "n_labels": 3,
+      "profile_index": 124,
+      "secondary_index": 115,
+      "mix": 0.21014996095276614,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 799.9136,
+        "FAD": 799.79775
+      }
+    },
+    {
+      "branch": "low",
+      "label": "Ctrl_P6_50P_00h_PD1_01",
+      "condition": "P6_50P_00h",
+      "seed": 5597796775994097518,
+      "n_labels": 270,
+      "profile_index": 151,
+      "secondary_index": 148,
+      "mix": 0.06800209682103778,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 800.2112,
+        "FAD": 800.0176666666666
+      }
+    },
+    {
+      "branch": "low",
+      "label": "PBM_P6_50P_00h_PD1_01",
+      "condition": "P6_50P_00h",
+      "seed": 310416094411144035,
+      "n_labels": 251,
+      "profile_index": 148,
+      "secondary_index": 147,
+      "mix": 0.1877407980041837,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 800.1273555555556,
+        "FAD": 799.9007222222223
+      }
+    },
+    {
+      "branch": "low",
+      "label": "Ctrl_P6_50P_18h_PD1_01",
+      "condition": "P6_50P_18h",
+      "seed": 9406040142798275634,
+      "n_labels": 313,
+      "profile_index": 156,
+      "secondary_index": 161,
+      "mix": 0.16095438213950372,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0000000000001
+      },
+      "observed_mean_photons": {
+        "NADH": 799.8490777777778,
+        "FAD": 799.9723222222223
+      }
+    },
+    {
+      "branch": "low",
+      "label": "PBM_P6_50P_18h_PD1_01",
+      "condition": "P6_50P_18h",
+      "seed": 2884044877048331385,
+      "n_labels": 174,
+      "profile_index": 154,
+      "secondary_index": 160,
+      "mix": 0.2109181783062153,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 799.9999999999999
+      },
+      "observed_mean_photons": {
+        "NADH": 799.9095666666667,
+        "FAD": 799.9316333333334
+      }
+    },
+    {
+      "branch": "low",
+      "label": "Ctrl_P6_90P_00h_PD1_01",
+      "condition": "P6_90P_00h",
+      "seed": 4582100257164710497,
+      "n_labels": 336,
+      "profile_index": 165,
+      "secondary_index": 164,
+      "mix": 0.0677803224025113,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 800.0967777777778,
+        "FAD": 800.1046222222222
+      }
+    },
+    {
+      "branch": "low",
+      "label": "PBM_P6_90P_00h_PD1_01",
+      "condition": "P6_90P_00h",
+      "seed": 10728568218060514971,
+      "n_labels": 403,
+      "profile_index": 169,
+      "secondary_index": 171,
+      "mix": 0.09643921481365537,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 800.1580666666666,
+        "FAD": 799.9095111111111
+      }
+    },
+    {
+      "branch": "low",
+      "label": "Ctrl_P6_90P_18h_PD1_01",
+      "condition": "P6_90P_18h",
+      "seed": 9258868769868491420,
+      "n_labels": 342,
+      "profile_index": 176,
+      "secondary_index": 182,
+      "mix": 0.07387362727372392,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 799.9999999999999
+      },
+      "observed_mean_photons": {
+        "NADH": 800.078988888889,
+        "FAD": 799.9388111111111
+      }
+    },
+    {
+      "branch": "low",
+      "label": "PBM_P6_90P_18h_PD1_01",
+      "condition": "P6_90P_18h",
+      "seed": 10205705866712782570,
+      "n_labels": 389,
+      "profile_index": 185,
+      "secondary_index": 181,
+      "mix": 0.14274701333242582,
+      "expected_mean_photons": {
+        "NADH": 800.0,
+        "FAD": 800.0
+      },
+      "observed_mean_photons": {
+        "NADH": 800.0024555555556,
+        "FAD": 799.9738111111111
+      }
+    }
+  ],
+  "timing": {
+    "background_fraction": 0.0,
+    "irf_center_ns": 2.0,
+    "irf_fwhm_ns": {
+      "NADH": 0.16,
+      "FAD": 0.24
+    }
+  },
+  "decay_model": "Conditional forward draws given Events and simulated fit maps. 25 ns period, 80 ps bins, partial final bin, nominal Gaussian IRF, no added background. The TIFFs are inputs to this separate simulation, not estimates from the generated histograms."
+}

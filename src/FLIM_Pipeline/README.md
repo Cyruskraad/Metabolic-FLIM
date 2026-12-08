@@ -152,13 +152,11 @@ in the software paper. Known limits:
 
 ## Synthetic example datasets
 
-`src/SyntheticDataGenerator/examples/` holds two compact fitted-TIFF
-datasets that run without private data or trained weights (classical,
-model-free segmentation). See that folder's README for the seeds, reference
-masks, known values, tolerances and regeneration commands. They are
-simulations of fitted-map processing: they test the input contract, scale
-routing, segmentation overlap, lifetime recovery and QC flags, not the
-fitting of decays.
+The [paired HUVEC-style examples](../SyntheticDataGenerator/examples/README.md)
+include fitted maps and optional forward-simulated decays. The pipeline reads
+the TIFFs. The [generator guide](../SyntheticDataGenerator/README.md) covers
+exposure, timing and units. The [original regression fixtures](../SyntheticDataGenerator/tests/fixtures/README.md)
+retain the masks, tolerances and verifier used for the software benchmarks.
 
 ## Optional local acquisition checks
 
@@ -201,8 +199,11 @@ From the repository root in MATLAB, use a fresh output folder for each scale. Cl
 ```matlab
 pipelineDir = fullfile(pwd, 'src', 'FLIM_Pipeline');
 addpath(pipelineDir, genpath(fullfile(pipelineDir, 'functions')));
-for name = {'Synthetic_LargeFOV','Synthetic_HighRes'}
-    datasetRoot = fullfile(pwd, 'src', 'SyntheticDataGenerator', 'examples', name{1}, 'RawData');
+examples = fullfile(pwd, 'src', 'SyntheticDataGenerator', 'examples');
+roots = {fullfile(examples, 'LowRes_FLIM', 'Sample_Datasets'), ...
+         fullfile(examples, 'HighRes_FLIM', 'Sample_Datasets', 'P6_50P_00h')};
+for k = 1:numel(roots)
+    datasetRoot = roots{k};
     config = getDefaultConfig();
     config.lowRes.segmentationMethod = 'classical';
     config.highRes.segmentationMethod = 'classical';

@@ -11,12 +11,12 @@ decisions): [`src/HANDOFF.md`](src/HANDOFF.md).
 
 ## Repository scope
 
-The repository contains MATLAB source and two synthetic fitted-map datasets with reference masks and known values. The [example guide](src/SyntheticDataGenerator/examples/README.md) describes both scales. Experimental inputs, run records, weights and analysis outputs are held separately. Configure local paths before using any script that requires them.
+The [synthetic generator](src/SyntheticDataGenerator/README.md) produces paired NAD(P)H and FAD maps with adjustable Poisson counts. The [16 sample fields](src/SyntheticDataGenerator/examples/README.md) include simulated decay cubes at both scales. The [original regression fixtures](src/SyntheticDataGenerator/tests/fixtures/README.md) preserve the verification benchmarks. Experimental inputs, run records, weights and analysis outputs are held separately. Configure local paths before using any script that requires them.
 
 ## Local project use
 
 The root folder intentionally remains a usable project directory even though
-only the lightweight publication/archive snapshot is synchronized to GitHub.
+only source, documentation and selected synthetic data are synchronized to GitHub.
 Use `git status --short --ignored` to distinguish tracked source from local
 data and generated artifacts.
 
@@ -25,7 +25,7 @@ data and generated artifacts.
 The current MATLAB command-line pipeline is in
 [`src/FLIM_Pipeline`](src/FLIM_Pipeline/README.md). Its programmatic API
 defaults to scale-aware segmentation and records run provenance. The
-[synthetic fixture generator](src/SyntheticDataGenerator/) supplies
+[synthetic generator](src/SyntheticDataGenerator/) supplies
 an independent way to exercise the fitted-TIFF input contract.
 
 The software paper's current measurement series uses backend commit `f963f80`
@@ -40,7 +40,7 @@ single-cell table. Earlier manuscript versions referenced an archived source
 freeze from 31 August 2026.
 See the pipeline README for requirements, and
 [`src/SyntheticDataGenerator/examples`](src/SyntheticDataGenerator/examples/README.md)
-for the synthetic datasets and how to verify the pipeline on them.
+for the synthetic datasets and how to load them.
 
 ## Licence and citation
 

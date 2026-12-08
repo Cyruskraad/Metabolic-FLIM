@@ -1,33 +1,25 @@
 function summaries = generate_example_datasets(outputBase, variant, branches)
-%GENERATE_EXAMPLE_DATASETS Regenerate the synthetic example datasets.
+%GENERATE_EXAMPLE_DATASETS Generate paired Poisson maps, or explicit benchmarks.
+%   REPORT = GENERATE_EXAMPLE_DATASETS() creates both scales in a new
+%   temporary folder. Supply a new OUTPUTBASE to choose the destination.
+%   Use GENERATE_SYNTHETIC_DATASETS for exposure and decay controls.
 %
-%   GENERATE_EXAMPLE_DATASETS() rewrites the two shipped datasets
-%       examples/Synthetic_HighRes   (200 x 200 pixels, 0.4 um/pixel, 4 fields)
-%       examples/Synthetic_LargeFOV  (300 x 300 pixels, 3.33 um/pixel, 2 fields)
-%   next to this file. With the fixed seeds in GETSYNTHETICEXAMPLECONFIG the
-%   TIFFs are byte-identical to the shipped ones; compare their SHA-256
-%   digests with GroundTruth/ground_truth.json.
-%
-%   GENERATE_EXAMPLE_DATASETS(OUTPUTBASE, VARIANT, BRANCHES) writes VARIANT
-%   ('example', 'dishDesign' or 'signalSweep') for BRANCHES (cellstr of
-%   'highres'/'lowres') under OUTPUTBASE. The dishDesign and signalSweep
-%   variants are generated on demand by VERIFY_EXAMPLE_DATASETS and are not
-%   shipped.
-%
-%   Example (from the repository root, MATLAB R2025b with Image Processing
-%   and Statistics and Machine Learning Toolboxes):
-%       addpath('src/SyntheticDataGenerator');
-%       generate_example_datasets();
-%
-%   See also GETSYNTHETICEXAMPLECONFIG, GENERATEEXAMPLEDATASET,
-%   VERIFY_EXAMPLE_DATASETS.
+%   GENERATE_EXAMPLE_DATASETS(OUTPUTBASE, VARIANT, BRANCHES) selects the
+%   MATLAB regression fixtures. VARIANT is 'example', 'dishDesign' or
+%   'signalSweep'. BRANCHES defaults to {'highres', 'lowres'}. Explicit
+%   benchmark generation replaces RawData and GroundTruth in that output.
+%   See also GENERATE_SYNTHETIC_DATASETS, VERIFY_EXAMPLE_DATASETS.
 
+if nargin < 1 || isempty(outputBase)
+    outputBase = tempname;
+end
+if nargin < 2 || (nargin == 2 && isempty(variant))
+    summaries = generate_synthetic_datasets(outputBase);
+    return
+end
 toolDir = fileparts(mfilename('fullpath'));
 addpath(fullfile(toolDir, 'src'), fullfile(toolDir, 'config'));
-if nargin < 1 || isempty(outputBase)
-    outputBase = fullfile(toolDir, 'examples');
-end
-if nargin < 2 || isempty(variant)
+if isempty(variant)
     variant = 'example';
 end
 if nargin < 3 || isempty(branches)
