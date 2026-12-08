@@ -1,5 +1,12 @@
 # Handoff: Metabolic FLIM Pipeline (backend)
 
+> **State on 8 December 2026.** The software paper cites branch
+> `submission/20261208`, whose executable source equals `f963f80`
+> (Large_FOV classical adapter 1.1.0). Commits after `f963f80` change
+> documentation only. The current revision record is `REVISION_LOG.md` in the
+> manuscript repository. The sections below describe the 6 December state and
+> are kept for history.
+
 Repository `Cyruskraad/Metabolic-FLIM`, private. State on 6 December 2026.
 
 ## Where things stand

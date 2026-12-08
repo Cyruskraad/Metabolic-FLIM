@@ -115,6 +115,41 @@ is empty. This prevents an extracted copy inside an unrelated repository from
 inheriting its ancestor's commit; `sourceProvenance.sourceTreeSHA256` records
 the executable source fingerprint independently of Git.
 
+## Mitochondrial mask and network descriptors
+
+The high-resolution U-Net segments cells, nuclei and cytoplasm. The
+mitochondrial mask is not a learned class: `segmentCellsEnhanced.m` filters
+the NAD(P)H photon-count (`Events`) image with a Hessian ridge (weight 0.8)
+and top-hat (weight 0.2) filter, keeps cytoplasmic pixels above half the
+Otsu level, then applies a one-pixel closing, `bridge` and `spur`. It marks
+bright NAD(P)H ridges, not an organelle-specific label. At 0.4 um/pixel the
+sampling does not resolve tubule width or junction topology. Report the
+network as projected NAD(P)H ridge length and area (`MitoNetworkLength_um`,
+`MitoArea_um2`, `MitoDensity_cellArea` and the two length-per-area columns).
+Branch, junction, endpoint and fragment counts are exported for completeness;
+they change strongly with mask construction (the `bridge` step alone changed
+one example cell's length by about 30%) and should not be interpreted as
+mitochondrial topology. Use a validated mitochondrial label or a custom
+adapter if organelle identity matters.
+
+## Optional modules (experimental)
+
+`config.phasor`, `config.clustering` and `config.classification` are off by
+default, unit-tested and not validated for publication use. They were not used
+in the software paper. Known limits:
+
+- Phasor coordinates are computed from the fitted biexponential parameters,
+  so they re-express the fit; they are not an independent decay analysis.
+- Clustering standardizes all retained cells together and, with an empty
+  `metricPanel`, uses every numeric per-cell column. At high resolution that
+  includes centroid coordinates, flags, pixel counts, legacy duplicates and
+  per-channel intensity columns that the reporting policy hides elsewhere.
+  Always set `config.clustering.metricPanel`. Cluster count and membership
+  can change with the random seed; a fixed seed makes a run repeatable, not
+  stable. Composition tests aggregate to the image, not the dish.
+- Classification folds keep each image intact but do not group fields by
+  dish, so fields from one dish can fall on both sides of a split.
+
 ## Synthetic example datasets
 
 `src/SyntheticDataGenerator/examples/` holds two compact fitted-TIFF

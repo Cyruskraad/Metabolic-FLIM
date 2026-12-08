@@ -45,12 +45,14 @@ defaults to scale-aware segmentation and records run provenance. The
 [synthetic fixture generator](src/SyntheticDataGenerator/) supplies
 an independent way to exercise the fitted-TIFF input contract.
 
-The earlier December 2026 measurement and verification series used backend
-commit `bda7076` on `claude/workflow-display-revision`. The later traceability
-revision `df3b921` adds explicit cell-to-mask links to the exported single-cell
-table without changing the intended measurements. Its new validation is recorded
-separately from that earlier series. Earlier manuscript versions referenced an
-archived source freeze from 31 August 2026.
+The software paper's current measurement series uses backend commit `f963f80`
+(branch `codex/traceable-workflow`), which removed the morphological closing
+from the Large_FOV classical segmentation route. Later commits on the submission
+branch change documentation only; `sourceProvenance.sourceTreeSHA256` in each
+run manifest identifies the executable source. The earlier December 2026 series
+used `bda7076`, and `df3b921` added explicit cell-to-mask links to the exported
+single-cell table. Earlier manuscript versions referenced an archived source
+freeze from 31 August 2026.
 See the pipeline README for requirements, and
 [`src/SyntheticDataGenerator/examples`](src/SyntheticDataGenerator/examples/README.md)
 for the synthetic datasets and how to verify the pipeline on them.
