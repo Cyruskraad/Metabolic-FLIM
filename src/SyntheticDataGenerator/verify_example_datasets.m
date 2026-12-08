@@ -2,8 +2,8 @@ function report = verify_example_datasets(workRoot, options)
 %VERIFY_EXAMPLE_DATASETS Run the pipeline on the synthetic datasets and score it.
 %
 %   REPORT = VERIFY_EXAMPLE_DATASETS(WORKROOT) runs FLIM_Pipeline on the
-%   shipped synthetic examples (examples/Synthetic_HighRes and
-%   examples/Synthetic_LargeFOV) and on datasets generated on demand
+%   regression fixtures (tests/fixtures/Synthetic_HighRes and
+%   tests/fixtures/Synthetic_LargeFOV) and on datasets generated on demand
 %   (dish design, signal sweep, fail-closed copies), and scores every run
 %   against GroundTruth with the tolerances of SYNTHETICACCEPTANCECRITERIA.
 %   Everything is written under WORKROOT:
@@ -14,7 +14,7 @@ function report = verify_example_datasets(workRoot, options)
 %       segmentationDependencyDir  folder with the U-Net code and weights;
 %                                  empty skips the high-resolution AI route
 %       runCellpose                true to run the Large_FOV Cellpose route
-%       examplesRoot               default: examples/ next to this file
+%       examplesRoot               default: tests/fixtures/ next to this file
 %
 %   Routes: 'classical' is the model-free built-in segmentation; 'reference'
 %   feeds the reference masks through REFERENCEMASKSEGMENTATIONADAPTER, so
@@ -30,7 +30,7 @@ pipelineDir = fullfile(fileparts(toolDir), 'FLIM_Pipeline');
 addpath(fullfile(toolDir, 'src'), fullfile(toolDir, 'config'));
 addpath(pipelineDir); addpath(genpath(fullfile(pipelineDir, 'functions')));
 opt = struct('segmentationDependencyDir', '', 'runCellpose', false, ...
-    'examplesRoot', fullfile(toolDir, 'examples'));
+    'examplesRoot', fullfile(toolDir, 'tests', 'fixtures'));
 fn = fieldnames(options);
 for i = 1:numel(fn); opt.(fn{i}) = options.(fn{i}); end
 crit = syntheticAcceptanceCriteria();

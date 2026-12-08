@@ -29,10 +29,14 @@ output*/
 
 /src/FLIM_Pipeline/examples/private_figure_example_dataset/
 
-# Synthetic fitted-TIFF example datasets (regenerable with fixed seeds by
-# src/SyntheticDataGenerator/generate_example_datasets.m). Datasets generated
-# on demand for verification (dish design, signal sweep) stay ignored.
-!src/SyntheticDataGenerator/examples/Synthetic_HighRes/
-!src/SyntheticDataGenerator/examples/Synthetic_HighRes/**
-!src/SyntheticDataGenerator/examples/Synthetic_LargeFOV/
-!src/SyntheticDataGenerator/examples/Synthetic_LargeFOV/**
+# Keep synthetic samples and the original regression fixtures separate.
+*.npz
+!src/SyntheticDataGenerator/realistic/huvec_v2.npz
+!src/SyntheticDataGenerator/examples/HighRes_FLIM/Sample_Datasets/*/NADH/*/*.tiff
+!src/SyntheticDataGenerator/examples/HighRes_FLIM/Sample_Datasets/*/FAD/*/*.tiff
+!src/SyntheticDataGenerator/examples/LowRes_FLIM/Sample_Datasets/NADH/*/*.tiff
+!src/SyntheticDataGenerator/examples/LowRes_FLIM/Sample_Datasets/FAD/*/*.tiff
+!src/SyntheticDataGenerator/examples/Reference/*/*/scene.npz
+!src/SyntheticDataGenerator/examples/Reference/*/*/*_tcspc.npz
+!src/SyntheticDataGenerator/tests/fixtures/Synthetic_HighRes/**
+!src/SyntheticDataGenerator/tests/fixtures/Synthetic_LargeFOV/**
