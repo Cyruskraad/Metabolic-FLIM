@@ -19,6 +19,29 @@ classdef testRunManifest < matlab.unittest.TestCase
             testCase.verifyTrue(any(strcmp({fromString.file}, fullfile('field', 'overlay.tif'))));
         end
 
+        function testArtifactIndexKeepsFilesBelowASymlinkedParent(testCase)
+            % dir() may report resolved folders when a parent of the output
+            % root is a symbolic link (for example /tmp on macOS). The produced
+            % files, including SingleCellTable.csv, must still be indexed.
+            testCase.assumeTrue(isunix, 'Symbolic links are created with ln -s.');
+            realParent = testCase.createTempOutputDir();
+            linkParent = [tempname, '_link'];
+            [status, message] = system(sprintf('ln -s "%s" "%s"', realParent, linkParent));
+            testCase.assumeEqual(status, 0, message);
+            testCase.addTeardown(@() system(sprintf('rm -f "%s"', linkParent)));
+            outDir = fullfile(linkParent, 'run');
+            mkdir(fullfile(outDir, 'field'));
+            fclose(fopen(fullfile(outDir, 'SingleCellTable.csv'), 'w'));
+            fclose(fopen(fullfile(outDir, 'field', 'field_CellLabels.tif'), 'w'));
+            artifacts = buildRunArtifactIndex(outDir, 'lowres', getDefaultConfig(), "field");
+            files = {artifacts.file};
+            testCase.verifyTrue(any(strcmp(files, 'SingleCellTable.csv')));
+            testCase.verifyTrue(any(strcmp(files, fullfile('field', 'field_CellLabels.tif'))));
+            viaRealPath = buildRunArtifactIndex(fullfile(realParent, 'run'), 'lowres', ...
+                getDefaultConfig(), "field");
+            testCase.verifyEqual(sort(files), sort({viaRealPath.file}));
+        end
+
         function testAtomicManifestRoundTripLeavesNoTemporaryFile(testCase)
             outDir = testCase.createTempOutputDir();
             manifest = struct('status', 'started', 'callback', @sin, ...

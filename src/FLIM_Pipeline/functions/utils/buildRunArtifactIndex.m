@@ -62,14 +62,22 @@ end
 % from directory contents. Nested relative paths are part of the public
 % artifact contract so presentation clients never have to guess MATLAB's
 % sanitized sample-directory names or enumerate untrusted output folders.
+% dir() can report folders with symbolic links resolved (for example when
+% an intermediate component of OUTPUTROOT is a link, such as /tmp on
+% macOS). Compare canonical paths so that such files are not dropped.
 produced = dir(fullfile(outputRoot, '**', '*'));
 knownFiles = string({artifacts.file});
+rootPrefix = [canonicalFolder(outputRoot), filesep];
+folderCache = containers.Map('KeyType', 'char', 'ValueType', 'char');
 for idx = 1:numel(produced)
     if produced(idx).isdir
         continue;
     end
-    absolutePath = fullfile(produced(idx).folder, produced(idx).name);
-    rootPrefix = [outputRoot, filesep];
+    folder = produced(idx).folder;
+    if ~isKey(folderCache, folder)
+        folderCache(folder) = canonicalFolder(folder);
+    end
+    absolutePath = fullfile(folderCache(folder), produced(idx).name);
     if ~startsWith(absolutePath, rootPrefix)
         continue;
     end
@@ -101,4 +109,9 @@ for idx = 1:numel(produced)
         'required', false, 'state', 'completed', 'reason', '', ...
         'kind', kind, 'sampleLabel', sampleLabel);
 end
+end
+
+function canonical = canonicalFolder(folder)
+% Resolve symbolic links as loadFlimRun does when it checks artifact paths.
+canonical = char(javaObject('java.io.File', char(folder)).getCanonicalPath());
 end
