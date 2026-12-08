@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, cite the release (tag) or commit you used and the
+  associated article when it is published.
+title: 'Metabolic FLIM Pipeline and synthetic data generator'
+type: software
+authors:
+  - family-names: Kazemiraad
+    given-names: Cyrus
+repository-code: 'https://github.com/Cyruskraad/Metabolic-FLIM'
+license: MIT
+version: 1.0.0
+date-released: '2026-12-08'
+keywords:
+  - fluorescence lifetime imaging
+  - NAD(P)H
+  - FAD
+  - single-cell image analysis
+  - MATLAB
+abstract: >-
+  MATLAB pipeline that checks the calibration and lifetime units of paired,
+  previously fitted NAD(P)H and FAD lifetime maps, segments cells at the
+  sampling scale of each field, measures whole cells, compartments, zones and a
+  projected NAD(P)H ridge network, links every exported value to its label mask
+  and run settings, and compares groups with field- and dish-aware statistics.
+  Includes a generator of synthetic fitted maps with known masks and values and
+  a verifier with declared acceptance criteria.

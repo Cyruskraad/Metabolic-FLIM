@@ -1,12 +1,12 @@
 # This project checkout contains large local data alongside the publishable
-# source snapshot. Only src/ and compact text traces are versioned.
+# source snapshot. Only source and the selected simulations are versioned.
 *
 !.gitignore
 !README.md
+!CITATION.cff
 !src/
 !src/**
-!traces/
-!traces/**
+/traces/
 
 # Never add generated or binary research artifacts to the lightweight repo.
 *.tif
@@ -27,11 +27,7 @@ MitoResults*/
 Results_*/
 output*/
 
-# Explicitly selected, compact private examples used to exercise both scale
-# branches of the MATLAB entry point. Other experimental/binary artifacts
-# remain ignored.
-!src/FLIM_Pipeline/examples/private_figure_example_dataset/
-!src/FLIM_Pipeline/examples/private_figure_example_dataset/**
+/src/FLIM_Pipeline/examples/private_figure_example_dataset/
 
 # Synthetic fitted-TIFF example datasets (regenerable with fixed seeds by
 # src/SyntheticDataGenerator/generate_example_datasets.m). Datasets generated

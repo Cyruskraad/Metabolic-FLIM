@@ -115,10 +115,10 @@ The machine-readable record of the paper is in the manuscript repository,
 
 ## Decisions left to the authors
 
-- No licence file covers `src/SyntheticDataGenerator`; MIT covers
-  `src/FLIM_Pipeline` only.
-- No redistribution permission is recorded for the two real example fields
-  in `src/FLIM_Pipeline/examples/private_figure_example_dataset`.
+- Resolved 8 December 2026: `src/SyntheticDataGenerator` has an MIT licence
+  like `src/FLIM_Pipeline`, and the authors released the two real example
+  fields in `src/FLIM_Pipeline/examples/private_figure_example_dataset` as
+  test files under the pipeline's MIT licence.
 - `stats.acquisitionAware.blockOnRepetitionRate` defaults to `true`.
 - Commit `3c9ce32` carries the author's name rather than Claude's. Fixing it
   needs a history rewrite and force-push, which was not done.

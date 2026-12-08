@@ -1,8 +1,8 @@
 # Metabolic-FLIM
 
-MATLAB source and compact execution traces for metabolic FLIM analysis and
+MATLAB source and synthetic examples for metabolic FLIM analysis and
 cell segmentation. This directory is also the local working project for the
-private GitHub repository:
+GitHub repository:
 
 <https://github.com/Cyruskraad/Metabolic-FLIM>
 
@@ -11,24 +11,7 @@ decisions): [`src/HANDOFF.md`](src/HANDOFF.md).
 
 ## Repository scope
 
-The tracked repository contains the `src/` source snapshot, two small paired
-real example acquisitions, two synthetic example datasets with reference masks
-and known values (`src/SyntheticDataGenerator/examples/`), and text-based
-`traces/` provenance. Large microscopy datasets, generated
-results, trained model weights, MATLAB workspaces, rendered figures,
-spreadsheets, PDFs, and other binary artifacts remain in the controlled local
-project storage and are excluded by `.gitignore`.
-
-## Layout
-
-- `src/` — MATLAB source, retaining source-relative paths where practical.
-- `traces/` — compact logs, metrics, and selected configuration records.
-- `HighRes_FLIM/`, `LowRes_FLIM/` — local data and result storage; not tracked.
-
-Scripts may require MATLAB Image Processing, Deep Learning, or other toolbox
-dependencies, plus local raw data and model files. Review each script header
-and configure paths before running a new analysis. Historical traces are
-provenance records, not independent biological validation.
+The repository contains MATLAB source and two synthetic fitted-map datasets with reference masks and known values. The [example guide](src/SyntheticDataGenerator/examples/README.md) describes both scales. Experimental inputs, run records, weights and analysis outputs are held separately. Configure local paths before using any script that requires them.
 
 ## Local project use
 
@@ -58,3 +41,9 @@ freeze from 31 August 2026.
 See the pipeline README for requirements, and
 [`src/SyntheticDataGenerator/examples`](src/SyntheticDataGenerator/examples/README.md)
 for the synthetic datasets and how to verify the pipeline on them.
+
+## Licence and citation
+
+`src/FLIM_Pipeline` and `src/SyntheticDataGenerator` (including the synthetic examples) are under the MIT licence. See the `LICENSE` file in each folder. The legacy scripts elsewhere in `src/` carry no licence. Cite the software with [`CITATION.cff`](CITATION.cff), giving the
+release tag (`v1.0.0`) or commit you used, together with the associated
+article when it is published.
