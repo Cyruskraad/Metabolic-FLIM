@@ -11,7 +11,7 @@ decisions): [`src/HANDOFF.md`](src/HANDOFF.md).
 
 ## Repository scope
 
-The [synthetic generator](src/SyntheticDataGenerator/README.md) produces paired NAD(P)H and FAD maps with adjustable Poisson counts. The [16 sample fields](src/SyntheticDataGenerator/examples/README.md) include simulated decay cubes at both scales. The [original regression fixtures](src/SyntheticDataGenerator/tests/fixtures/README.md) preserve the verification benchmarks. Experimental inputs, run records, weights and analysis outputs are held separately. Configure local paths before using any script that requires them.
+The [synthetic generator](src/SyntheticDataGenerator/README.md) produces paired NAD(P)H and FAD maps with adjustable Poisson counts. The [16 sample fields](src/SyntheticDataGenerator/examples/README.md) include simulated decay cubes at both scales. The [original regression fixtures](src/SyntheticDataGenerator/tests/fixtures/README.md) preserve the verification benchmarks. The [controlled experiments](src/SyntheticDataGenerator/CONTROLS.md) add planted effects, registration shifts, QC failures and signal sweeps. See the [paired galleries and measured results](src/SyntheticDataGenerator/examples/controls/). Experimental inputs, full run records and weights are held separately. Configure local paths before using any script that requires them.
 
 ## Local project use
 

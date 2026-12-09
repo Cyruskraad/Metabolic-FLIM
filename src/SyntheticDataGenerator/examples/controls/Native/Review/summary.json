@@ -1,0 +1,12 @@
+{
+  "analysis_jobs": 11,
+  "qc_reference_cells": 318,
+  "low_cells": 10,
+  "failed_cells": 12,
+  "flagged": 22,
+  "false_positive": 0,
+  "false_negative": 0,
+  "registration_determined": 16,
+  "registration_total": 16,
+  "registration_max_error_px": 0.050000000000000044
+}

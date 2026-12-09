@@ -1,0 +1,4 @@
+-r requirements.txt
+pandas==2.3.3
+Pillow==12.0.0
+matplotlib==3.10.6

@@ -226,7 +226,7 @@ def plan(mirror, fields, dishes):
                             yield branch, cond, f"{arm}_{cond}_PD{d}_{field:02d}"
 
 
-def write_decay(path, maps, ch, seed):
+def write_decay(path, maps, ch, seed, *, component_counts=False):
     from tcspc import simulate
 
     events = maps["Events"]
@@ -234,7 +234,8 @@ def write_decay(path, maps, ch, seed):
     alpha = np.where(valid, maps["A_rel(0)"], 0.8)
     tau1 = np.where(valid, maps["Tau[1]"].astype(float) * 1e9, 0.4)
     tau2 = np.where(valid, maps["Tau[2]"].astype(float) * 1e9, 2.6)
-    time, hist = simulate(events, alpha, tau1, tau2, ch, seed)
+    time, hist = simulate(events, alpha, tau1, tau2, ch, seed,
+                          short_counts=maps["Intensity 1"] if component_counts else None)
     np.testing.assert_array_equal(hist.sum(axis=-1), events)
     np.savez_compressed(path, time_ns=time, counts=hist)
 
@@ -347,7 +348,18 @@ def generate(
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
+    import sys
+
+    if sys.argv[1:2] == ["controls"]:
+        from controls import main
+
+        main(sys.argv[2:])
+        sys.exit(0)
+
+    cli = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use generate.py controls --help for dish, QC, registration and signal sweeps.",
+    )
     cli.add_argument(
         "--output", required=True, type=Path, help="New output directory, never overwritten"
     )
