@@ -2,6 +2,10 @@
 
 Generate paired NAD(P)H and FAD fields with the fitted-TIFF layout of a PicoQuant MicroTime 100 / SymPhoTime 64 export. The [samples](examples/) include eight high-resolution and eight large-field pairs. The bundled statistical profile lets you generate fresh scenes without experimental files.
 
+## Add a known intervention
+
+The [controlled experiments](CONTROLS.md) include dish effects, FAD shifts, low counts, failed fits, a four-level sweep and an optional closing test. See the [native and spaced samples](examples/controls/) for paired images, masks, scores and plots. The commands below describe the original no-effect mode.
+
 ## Generate a dataset
 
 From the repository root, use a Python 3.13 virtual environment and choose a new output directory.

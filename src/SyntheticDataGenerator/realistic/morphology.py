@@ -62,7 +62,7 @@ def network(rng, weight, x, y, angle):
     return blur(fiber, rng.uniform(0.76, 1.12))
 
 
-def high(rng, density, active_fraction):
+def high(rng, density, active_fraction, *, pair=None):
     n = 200
     yy, xx = np.mgrid[:n, :n]
     shape = xx.shape
@@ -80,13 +80,20 @@ def high(rng, density, active_fraction):
             if min(np.linalg.norm(c - z) for z in centers) > rng.uniform(92, 127):
                 centers.append(c)
                 break
+    if pair is not None:
+        centers = pair
     for cx, cy in centers:
         phi = rng.uniform(-np.pi, np.pi)
         cs, sn = np.cos(phi), np.sin(phi)
+        if pair is not None:
+            phi = rng.uniform(-0.20, 0.20)
+            cs, sn = np.cos(phi), np.sin(phi)
         x, y = xx - cx, yy - cy
         u, v = x * cs + y * sn, y * cs - x * sn
         size = rng.uniform(0.81, 1.17) * (0.94 + 0.49 * coverage)
         a, b = rng.uniform(72, 115) * size, rng.uniform(34, 66) * size
+        if pair is not None:
+            a, b = rng.uniform(60, 67.5), rng.uniform(26, 27.5)
         radial = np.hypot(u / a, v / b)
         theta = np.arctan2(v / b, u / a)
         rough = (
@@ -100,6 +107,9 @@ def high(rng, density, active_fraction):
         # Nuclear shadow with an irregular, smoothly varying rim.
         nu = (u + rng.uniform(-5, 5)) / rng.uniform(19, 27)
         nv = (v + rng.uniform(-4, 4)) / rng.uniform(13, 20)
+        if pair is not None:
+            nu *= 1.15
+            nv *= 1.25
         nr = np.hypot(nu, nv) + 0.062 * texture(rng, shape, 8) + 0.018 * texture(rng, shape, 2)
         outside = expit((nr - 1) * 21)
         rim = np.exp(-(((nr - 1.06) / 0.17) ** 2))
@@ -141,7 +151,7 @@ def high(rng, density, active_fraction):
     return nad, fad, labels, nuclei, (fine > 0.21) & ~nuclei & (labels > 0)
 
 
-def low(rng, active_fraction):
+def low(rng, active_fraction, *, spaced=False, gap=None):
     n = 300
     shape = (n, n)
     # Partial cells, variable spacing and local alignment are permitted.
@@ -152,12 +162,18 @@ def low(rng, active_fraction):
     labels = np.zeros(shape, "uint16")
     best = np.zeros(shape)
     nad, fad = np.zeros(shape), np.zeros(shape)
+    if spaced:
+        target = int(rng.integers(125, 151))
     centers = np.empty((target, 2))
     count = 0
     for _ in range(28 * target):
         if count >= target:
             break
         cx, cy = rng.uniform(-3, n + 3, 2)
+        if spaced:
+            cx, cy = rng.uniform(11, n - 11, 2)
+            if gap is not None and abs(cx - 150) < 24 and abs(cy - 150) < 21:
+                continue
         i, j = int(np.clip(cy, 0, n - 1)), int(np.clip(cx, 0, n - 1))
         if rng.random() > expit(0.8 + 0.75 * density[i, j]):
             continue
@@ -173,6 +189,8 @@ def low(rng, active_fraction):
         u, v = (x - cx) * cs + (y - cy) * sn, (y - cy) * cs - (x - cx) * sn
         a = rng.uniform(5.1, 10.6)
         b = rng.uniform(3.3, 5.8)
+        if spaced:
+            a, b = rng.uniform(5.1, 6.7), rng.uniform(3.8, 5.0)
         t = np.arctan2(v / b, u / a)
         r = np.hypot(u / a, v / b)
         r /= (
@@ -191,6 +209,10 @@ def low(rng, active_fraction):
         ring = np.exp(-(((nuc - 1.17) / 0.42) ** 2)) * support
         cell = signal + 0.3 * ring
         take = (r < 1) & (support > best[sl])
+        if spaced and np.any(labels[sl]):
+            from scipy.ndimage import maximum_filter
+            if np.any(maximum_filter(r < 1, size=5) & (labels[sl] != 0)):
+                continue
         if take.sum() < 5:
             continue
         centers[count] = (cx, cy)
@@ -203,6 +225,16 @@ def low(rng, active_fraction):
         granules = spot_field(rng, signal, max(1, round(signal.sum() * 0.55)), 0.48, 0.72)
         nad[sl] += br * (cell + 0.36 * granules)
         fad[sl] += br * rng.lognormal(0, 0.55) * (0.32 * cell + 0.18 * ring + 0.80 * granules)
+    if gap is not None:
+        # Reserve the crop before placement so no neighbour can obscure the pair.
+        labels[labels > 0] += 2
+        yy, xx = np.mgrid[:n, :n]
+        for k, cx in enumerate((144 - gap // 2, 155 + (gap + 1) // 2), start=1):
+            r = ((xx - cx) / 5.45)**2 + ((yy - 150) / 5.15)**2
+            inside = r <= 1
+            labels[inside] = k
+            nad[inside] = 0.85 - 0.22*r[inside]
+            fad[inside] = 0.8 - 0.18*r[inside]
     nad = np.maximum(blur(nad, 0.54) - 0.004, 0)
     fad = np.maximum(blur(fad, 0.65) - 0.004, 0)
     return nad, fad, labels, None, None

@@ -1,0 +1,36 @@
+{
+  "backend": "1.0.1",
+  "runs": 11,
+  "trained_routes": {
+    "Gallery_low_ai": "builtin-lowres-cellpose",
+    "Gallery_high_ai": "builtin-highres-unet"
+  },
+  "dish_effect_ps": 48.643031,
+  "dish_95ci_ps": [
+    7.597531,
+    89.688532
+  ],
+  "dish_df": 6,
+  "mean_fad_shift_in_field_3_yx_px": [
+    0.95,
+    0.0
+  ],
+  "qc_flagged": 22,
+  "qc_false_flags": 0,
+  "qc_missed": 0,
+  "matched_high_classical_min_iou": 0.596631,
+  "reference_high_cells": 10,
+  "reference_high_measurable": 6,
+  "reference_low_median_abs_error_ps": {
+    "NADH": 1.941265,
+    "FAD": 2.023701
+  },
+  "gallery_median_field_f1": {
+    "high/ai": 0.5,
+    "high/classical": 0.0,
+    "high/reference": 1.0,
+    "low/ai": 0.695388,
+    "low/classical": 0.058252,
+    "low/reference": 1.0
+  }
+}

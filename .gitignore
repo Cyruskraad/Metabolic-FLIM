@@ -40,3 +40,12 @@ output*/
 !src/SyntheticDataGenerator/examples/Reference/*/*/*_tcspc.npz
 !src/SyntheticDataGenerator/tests/fixtures/Synthetic_HighRes/**
 !src/SyntheticDataGenerator/tests/fixtures/Synthetic_LargeFOV/**
+
+# Synthetic controls only. Detector maps, generated truth and review plots.
+!src/SyntheticDataGenerator/examples/controls/*/Gallery/HighRes_FLIM/Sample_Datasets/*/NADH/*/*.tiff
+!src/SyntheticDataGenerator/examples/controls/*/Gallery/HighRes_FLIM/Sample_Datasets/*/FAD/*/*.tiff
+!src/SyntheticDataGenerator/examples/controls/*/Gallery/LowRes_FLIM/Sample_Datasets/NADH/*/*.tiff
+!src/SyntheticDataGenerator/examples/controls/*/Gallery/LowRes_FLIM/Sample_Datasets/FAD/*/*.tiff
+!src/SyntheticDataGenerator/examples/controls/*/Gallery/GroundTruthMasks/*/*.tif
+!src/SyntheticDataGenerator/examples/controls/*/Gallery/Reference/*/*/scene.npz
+!src/SyntheticDataGenerator/examples/controls/*/Review/*.png

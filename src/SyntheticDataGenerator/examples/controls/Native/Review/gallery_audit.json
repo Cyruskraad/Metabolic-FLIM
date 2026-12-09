@@ -1,0 +1,19 @@
+{
+  "checked": {
+    "cells": 328,
+    "channel_images": 12,
+    "fields": 6,
+    "gallery_fields": 6,
+    "tiff_maps": 216
+  },
+  "decays": false,
+  "layout": "native",
+  "negative_fixtures": "none",
+  "numpy_version": "2.3.5",
+  "preset": "gallery",
+  "root": "Native",
+  "schema": "huvec-controls/1",
+  "seeded_counts_replayed": true,
+  "status": "pass",
+  "sweep_profile": "image"
+}

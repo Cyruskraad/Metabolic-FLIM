@@ -1,5 +1,7 @@
 # Paired synthetic FLIM samples
 
+The [controlled galleries](controls/) add twelve field pairs with known interventions. The original no-effect samples are listed below.
+
 Select a folder containing both `NADH` and `FAD` in the [pipeline](../../FLIM_Pipeline/README.md#run-the-synthetic-examples) or Workbench. Each field has 18 TIFF maps per channel.
 
 | Scale | Example dataset root | Sampling | Field pairs |
