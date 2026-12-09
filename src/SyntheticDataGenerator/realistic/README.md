@@ -4,6 +4,10 @@ Generate paired NAD(P)H and FAD fields at two acquisition scales. The default ru
 
 This is an opt-in companion to the existing MATLAB generators. Keep the original examples for their prescribed treatment effects, segmentation targets and established tests. This version uses the calibrated HUVEC structures and relative brightness distributions with a controlled photon budget. The original archive has widely varying exposures. It has no prescribed treatment effect or validated organelle masks.
 
+For planted effects, registration shifts, QC failures, photon sweeps and the
+spaced layout with a known gap and tracked mitochondrial paths, use
+`generate.py controls` ([guide](../CONTROLS.md)).
+
 ## Start in Python
 
 From this `realistic` folder, use the existing Anaconda installation on the development Mac or install [the tested versions](requirements.txt) in a Python 3.13 environment. NumPy, SciPy and tifffile are the runtime dependencies. Pytest runs the checks.

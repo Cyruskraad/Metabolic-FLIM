@@ -9,8 +9,8 @@ authors:
     given-names: Cyrus
 repository-code: 'https://github.com/Cyruskraad/Metabolic-FLIM'
 license: MIT
-version: 1.0.1
-date-released: '2026-12-08'
+version: 1.0.2
+date-released: '2026-12-09'
 keywords:
   - fluorescence lifetime imaging
   - NAD(P)H

@@ -71,6 +71,7 @@ def simulate(
     irf_center_ns=IRF_CENTER_NS,
     irf_fwhm_ns=None,
     chunk_events=500_000,
+    short_counts=None,
 ):
     """Return bin centers and a uint32 histogram with shape (rows, cols, bins).
 
@@ -79,7 +80,8 @@ def simulate(
     arguments may be scalars or arrays broadcastable to the count map. Arrival
     times are sampled in continuous time, convolved with Gaussian jitter and
     folded into one laser period before binning. The same seed and settings
-    reproduce the counts.
+    reproduce the counts. If short_counts is given, the component assignments
+    have already been drawn. Only arrival times and the response are sampled.
     """
     edges, center_ns, sigma_ns = _timing(
         channel, period_ns, bin_width_ns, irf_center_ns, irf_fwhm_ns
@@ -114,6 +116,13 @@ def simulate(
             "parameters must satisfy 0 <= short_fraction <= 1 and 0 < tau1_ns < tau2_ns"
         )
     photon_short = fraction * short / (fraction * short + (1 - fraction) * long)
+    if short_counts is not None:
+        supplied = np.asarray(short_counts, dtype=float)
+        if (supplied.shape != counts.shape or not np.isfinite(supplied).all()
+                or (supplied < 0).any() or (supplied > counts).any()
+                or (supplied != np.floor(supplied)).any() or background_fraction):
+            raise ValueError("Require valid short counts and zero timing background")
+        short_counts = supplied.ravel().astype(np.int64)
     event_end = np.cumsum(counts.ravel(), dtype=np.int64)
     bin_count = edges.size - 1
     histogram = np.zeros((counts.size, bin_count), dtype=np.uint32)
@@ -122,9 +131,13 @@ def simulate(
     for start in range(0, event_end[-1], chunk_events):
         stop = min(start + chunk_events, event_end[-1])
         pixels = np.searchsorted(event_end, np.arange(start, stop), side="right")
-        lifetimes = np.where(
-            rng.random(pixels.size) < photon_short[pixels], short[pixels], long[pixels]
-        )
+        if short_counts is None:
+            choose_short = rng.random(pixels.size) < photon_short[pixels]
+        else:
+            # Allocate the last short_counts photons of each pixel, even when
+            # its events span chunks. Within-pixel order is irrelevant.
+            choose_short = event_end[pixels] - np.arange(start, stop) <= short_counts[pixels]
+        lifetimes = np.where(choose_short, short[pixels], long[pixels])
         arrivals = rng.exponential(lifetimes) + rng.normal(center_ns, sigma_ns, pixels.size)
         if background_fraction:
             ambient = rng.random(pixels.size) < background_fraction

@@ -15,15 +15,15 @@ function report = generate_realistic_datasets(outputDir, pythonExe, seed, fields
 %   mean photons per pixel over the whole image, including background, for
 %   each channel. The observed mean varies with Poisson sampling.
 %
-%   OUTPUTDIR must name a new folder. The default Python executable is
-%   /opt/anaconda3/bin/python3, SEED defaults to 20261208, FIELDS to 1,
+%   OUTPUTDIR must name a new folder. The default Python executable on PATH is
+%   python3, SEED defaults to 20261208, FIELDS to 1,
 %   DECAYS to false, RUNSELFCHECK to true, and MEANPHOTONS to 800. If
 %   OUTPUTDIR is omitted, a unique destination under TEMPDIR is selected.
 %
 %   Example:
 %       result = generate_realistic_datasets(fullfile(tempdir, ...
 %           'HUVEC_FLIM_realistic_seed42'), ...
-%           '/opt/anaconda3/bin/python3', 42, 2, true, true, 800);
+%           'python3', 42, 2, true, true, 800);
 %
 %   The output tree is:
 %       HighRes_FLIM/Sample_Datasets/P6_<confluency>_<time>/{NADH,FAD}/<label>
@@ -36,7 +36,7 @@ function report = generate_realistic_datasets(outputDir, pythonExe, seed, fields
 
 arguments
     outputDir (1,1) string = string([tempname '_HUVEC_FLIM_realistic'])
-    pythonExe (1,1) string = "/opt/anaconda3/bin/python3"
+    pythonExe (1,1) string = "python3"
     seed (1,1) double {mustBeFinite, mustBeNonnegative, mustBeInteger} = 20261208
     fields (1,1) double {mustBeFinite, mustBePositive, mustBeInteger} = 1
     decays (1,1) logical = false
@@ -79,7 +79,7 @@ if ~isfile(generatorPath)
     error('generate_realistic_datasets:GeneratorNotFound', ...
         'Expected the Python generator at: %s', generatorPath);
 end
-if ~isfile(pythonExe)
+if contains(pythonExe, '/') && ~isfile(pythonExe)
     error('generate_realistic_datasets:PythonNotFound', ...
         'Python executable was not found at: %s', pythonExe);
 end

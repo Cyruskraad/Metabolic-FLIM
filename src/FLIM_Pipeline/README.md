@@ -5,6 +5,19 @@ and extracts whole-cell or subcellular optical measurements. Spatial
 calibration routes the acquisition to its analysis branch. The run manifest
 records the effective configuration, input inventory and resulting files.
 
+## Changes in 1.0.2: controlled experiments in the realistic generator
+
+Release 1.0.2 leaves the pipeline and its public interface (API 1.0.1) unchanged.
+The realistic generator in `src/SyntheticDataGenerator/realistic` gains a
+`controls` mode ([guide](../SyntheticDataGenerator/CONTROLS.md)): a planted
+dish-level NAD(P)H difference with dish and field variability, a configurable
+FAD displacement, low-photon cells and assigned fit failures, fixed-geometry
+photon sweeps, a spaced layout with a known gap, an edge cell and tracked
+mitochondrial paths, and invalid inputs for preflight. `run_controlled_analysis.m`
+runs the backend on a complete suite and `compare_controlled_closing.m`
+repeats the closing comparison. The default no-effect mode writes the same
+files as in 1.0.1.
+
 ## Changes in 1.0.1: fit-quality summary
 
 `NADH_X2` and `FAD_X2` are now the median chi-squared of each cell's pixel
